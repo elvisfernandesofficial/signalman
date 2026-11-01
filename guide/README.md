@@ -15,6 +15,8 @@ Signalman lets Claude work through your project's to-do list like a small team. 
 - [Quick start](quick-start.md): the fastest way in.
 - [Glossary](glossary.md): every word this guide uses, in one plain sentence each.
 - [Install, update and uninstall](install.md): add Signalman to the app, and get new versions.
+- [Updating](updating.md): get a new version safely, between tickets.
+- [Coming from another setup?](switching-to-signalman.md): start a new parent and take a handover from your old manager chat.
 - [Set up a project](setup.md): run `/signalman:setup` once per project.
 - [Commands](commands.md): everything you can type to the parent, with examples.
 - [Banners, sidebar and the steps of a ticket](lifecycle.md): what each colour means and what you do.

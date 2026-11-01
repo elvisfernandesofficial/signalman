@@ -6,6 +6,17 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-01
+
+### Added
+
+- Two guide pages, with mock-up pictures: [Updating](guide/updating.md) (which version you have, the two update commands, update between tickets, your project's files are kept) and [Coming from another setup?](guide/switching-to-signalman.md) (start a new parent instead of converting an old manager chat, and take a handover through a `handover.md` that setup reads). `CLAUDE.md` gains a release rule: a release never breaks a project's existing `.claude/signalman/` files.
+
+### Changed
+
+- Simpler setup for people new to git: "None (local files only)" comes first and is recommended; setup offers to make the folder a git repository (with a first commit) instead of stopping; without a signed-in GitHub CLI it offers local merges; it asks once for a handover file from an earlier setup; new profiles use the tone "plain everyday words".
+- Every NOT LIVE / BLOCKED message ends with one clear next step, and setup and TASK STATUS say once when a newer Signalman is out, with the two update commands (`references/updates.md`). The quick start, setup and troubleshooting pages explain each, with a new picture of the repository offer.
+
 ## [0.4.1] - 2026-11-01
 
 ### Added
@@ -57,7 +68,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.4.1...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.5.0...dev
+[0.5.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.0
 [0.4.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.1
 [0.4.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.0
 [0.3.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.3.0

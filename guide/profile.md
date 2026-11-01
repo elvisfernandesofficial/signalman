@@ -167,7 +167,7 @@ When something goes wrong and you never want it again, add a dated line here. Th
 
 **Standing permissions** go into every brief. A child can't take an approval relayed from another session unless its brief says how approvals arrive, so what it may do without asking must be written down here.
 
-**Tone:** `neutral` is the default.
+**Tone:** `plain everyday words` is the default for new profiles. Older profiles keep what they say.
 
 ### Who decides what
 

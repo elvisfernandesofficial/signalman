@@ -54,6 +54,8 @@ Each one with an example: [Commands](guide/commands.md).
 - [Quick start](guide/quick-start.md)
 - [Glossary](guide/glossary.md)
 - [Install, update and uninstall](guide/install.md)
+- [Updating](guide/updating.md)
+- [Coming from another setup?](guide/switching-to-signalman.md)
 - [Set up a project](guide/setup.md)
 - [Commands](guide/commands.md)
 - [Banners, sidebar and the steps of a ticket](guide/lifecycle.md)
