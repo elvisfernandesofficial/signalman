@@ -42,6 +42,24 @@ Then open a new session: plugins load when a session starts.
 | `BEGIN NEXT TASK` | Start the next ticket. |
 | `PAUSE TASK` / `RESUME TASK` | Pause or resume the child. |
 
+## Versions and updates
+
+Each version has a number like `0.1.0`. A higher last number means fixes and small changes; a higher middle number means new features or changed behaviour. Versions stay below `1.0.0` until the public launch. You get only released versions: unreleased work never reaches your install.
+
+To update:
+
+```bash
+claude plugin marketplace update signalman
+```
+
+```bash
+claude plugin update signalman@signalman
+```
+
+The first command fetches the list of released versions, the second updates your installed copy. Then open a new session: the new version loads when a session starts.
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
 ## What's inside
 
 ```
