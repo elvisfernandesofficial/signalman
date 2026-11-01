@@ -78,8 +78,8 @@ You say yes. Add **how far** the parent may go, because it does only what your w
 | You type | The parent |
 |---|---|
 | `APPROVE TASK` | accepts this step and tells the child. Nothing is [merged](glossary.md#merge). |
-| `APPROVE TASK merge` | also merges the work into `dev`, once its checks passed. Banner: 🟢 **LIVE ON DEV**. |
-| `APPROVE TASK merge and promote` | also [promotes](glossary.md#promote) it to `main`, what your users get, then checks it really works there. Banner: **LIVE ON STABLE**. |
+| `APPROVE TASK merge` | also merges the work into `dev`, once its checks passed. Banner: 🟢 **LIVE ON DEV** (🟢 **MERGED** if your project has [only one branch](lifecycle.md#the-banners)). |
+| `APPROVE TASK merge and promote` | also [promotes](glossary.md#promote) it to `main`, what your users get, then checks it really works there. Banner: **LIVE ON STABLE**. With only one branch there is nothing to promote. |
 | `APPROVE TASK merge and close the ticket` | also marks the ticket done, with a comment that links the pull request. |
 
 > **You:** APPROVE TASK merge and close the ticket

@@ -28,13 +28,13 @@
 <rect x="846" y="72" width="146" height="43" rx="14" fill="#efede5"/>
 <text x="862" y="98" font-size="14" fill="#1f1e1b"><tspan>/signalman:setup</tspan></text>
 <text x="338" y="152.1" font-size="14" fill="#1f1e1b"><tspan>Here is what I found in your project:</tspan></text>
-<text x="360" y="181.1" font-size="14" fill="#1f1e1b"><tspan>Integration branch: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">dev</tspan><tspan> (found in CLAUDE.md)</tspan></text>
+<text x="360" y="181.1" font-size="14" fill="#1f1e1b"><tspan>Finished work goes into: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">dev</tspan><tspan> (found in CLAUDE.md)</tspan></text>
 <text x="342" y="181.1" font-size="14" fill="#6f6d66">•</text>
-<text x="360" y="206.1" font-size="14" fill="#1f1e1b"><tspan>Production branch: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">main</tspan><tspan> (found in CLAUDE.md)</tspan></text>
+<text x="360" y="206.1" font-size="14" fill="#1f1e1b"><tspan>Your users get: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">main</tspan><tspan> (found in CLAUDE.md)</tspan></text>
 <text x="342" y="206.1" font-size="14" fill="#6f6d66">•</text>
-<text x="360" y="231.1" font-size="14" fill="#1f1e1b"><tspan>Checks before a merge: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm test</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm run lint</tspan><tspan> (found in .github/workflows/ci.yml)</tspan></text>
+<text x="360" y="231.1" font-size="14" fill="#1f1e1b"><tspan>Checks that must pass: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm test</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm run lint</tspan><tspan> (found in .github/workflows/ci.yml)</tspan></text>
 <text x="342" y="231.1" font-size="14" fill="#6f6d66">•</text>
-<text x="360" y="256.1" font-size="14" fill="#1f1e1b"><tspan>Ticket branches: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">feat/{id}_{Short-name}</tspan><tspan> (guess)</tspan></text>
+<text x="360" y="256.1" font-size="14" fill="#1f1e1b"><tspan>Ticket branch names: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">ticket/{id}-{short-name}</tspan><tspan> (guess)</tspan></text>
 <text x="342" y="256.1" font-size="14" fill="#6f6d66">•</text>
 <rect x="338" y="278.0" width="654" height="266" rx="12" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
 <rect x="354" y="294.0" width="69" height="22" rx="11" fill="#e8e5da"/>
