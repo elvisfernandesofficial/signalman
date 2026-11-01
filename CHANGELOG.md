@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- A user guide in `guide/`: install, setup, every command with an example, the lifecycle with its banners and sidebar dots, a first ticket end to end, the profile field by field, child sessions, ticket systems, releases, troubleshooting, limits and an FAQ. The README links each page.
+
 ## [0.1.0] - 2026-11-01
 
 The first version: a parent session that runs a project's tickets, one child session per ticket, and the owner's approval at every gate.
