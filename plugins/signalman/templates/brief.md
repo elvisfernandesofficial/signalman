@@ -44,7 +44,7 @@ You are the Signalman child session for this ticket. Run `/signalman:child` firs
 
 ## Your messages
 
-Start every final message with the banner from `${CLAUDE_PLUGIN_ROOT}/templates/status-banner.md`, drawn with `show_widget`, then the `STATE` and `Latest:` lines. {{tone}} Write every question out in full, with the options and how to check each.
+Start every final message with the plain status line from `${CLAUDE_PLUGIN_ROOT}/templates/status-line.md`, then the `STATE` and `Latest:` lines. Never draw a banner or any widget. {{tone}} Write every question out in full, with the options and how to check each.
 
 ## Report back
 

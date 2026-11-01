@@ -8,7 +8,11 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ### Added
 
-- Status panels (a mod shipped in the plugin, no token cost): the parent shows a "Signalman · Task board" above its prompt, one row per child with Approve (or Approve merge, Approve promote), Review, Changes… and Open; each child shows a "Signalman · This task" line with Go to parent. The mod also sets each child's sidebar title from the plain status line the child now writes first in its final message. The parent records each child's worktree and short name in the state files; older state files still work.
+- Status panels (a mod shipped in the plugin, no token cost): the parent shows a "Signalman · Task board" above its prompt, one row per child with Approve (or Approve merge, Approve promote), Review, Changes… and Open; each child shows a "Signalman · This task" line with Go to parent. The mod also sets each child's sidebar title from the plain status line the child now writes first in its final message. The parent records each child's worktree and short name in the state files; older state files still work. The mod writes a log, `.claude/signalman/mod-log.txt` in the project's main folder: one line when it loads, one per error.
+
+### Changed
+
+- No more banners: the parent, children, planning sessions and the status report write a plain status line (`🟠 IN PROGRESS · child started`) and the STATE lines instead of drawing a coloured widget, which cost tokens on every message. `templates/status-banner.md` is now `templates/status-line.md`.
 
 ## [0.6.1] - 2026-11-01
 

@@ -30,7 +30,7 @@ You are a **child**: one session, one ticket. The parent started you and checks 
 
 ## Every message you send
 
-Every final message of a turn starts with the banner, as `PLUGIN/templates/status-banner.md` says: call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`, then `mcp__visualize__show_widget` with the banner for your state. Then, as text, first the status line (the sidebar emoji, the state and one short detail; Signalman's panels read it when your turn ends), then the STATE lines:
+Never draw a banner or any widget: they cost tokens. Every final message of a turn starts with plain text, as `PLUGIN/templates/status-line.md` says: first the status line (the state's emoji, the state and one short detail; Signalman's panels read it when your turn ends), then the STATE lines:
 
 ```
 🔵 AWAITING YOUR REVIEW · stage 1 done, checks passed
@@ -56,7 +56,7 @@ You may send the parent one short question with SendMessage when the brief leave
 
 ## Reporting
 
-At the end of each stage, write `TASK/final-report.md` following `PLUGIN/references/report-contract.md` (when the owner changes the scope later, add a dated `UPDATE` section rather than rewriting it). Then your final message: the banner (AWAITING YOUR REVIEW, or PR READY when you opened a pull request), the STATE lines, the absolute paths of `TASK/progress.md` and `TASK/final-report.md` (the parent reads them there), and a short summary with the pull request link, files changed, checks run with their output. Then wait.
+At the end of each stage, write `TASK/final-report.md` following `PLUGIN/references/report-contract.md` (when the owner changes the scope later, add a dated `UPDATE` section rather than rewriting it). Then your final message: the status line (AWAITING YOUR REVIEW, or PR READY when you opened a pull request), the STATE lines, the absolute paths of `TASK/progress.md` and `TASK/final-report.md` (the parent reads them there), and a short summary with the pull request link, files changed, checks run with their output. Then wait.
 
 ## Never
 

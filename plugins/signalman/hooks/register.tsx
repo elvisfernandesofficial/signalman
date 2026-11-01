@@ -63,11 +63,38 @@ let promote = true
 let windows = false
 let worktrees: Record<string, string> = {}
 let worktreesAt = 0
+let lines: string[] = []
+let lastError = ''
+let lastRows = -1
 const seen: Record<string, string> = {}
 
 const slash = (p: string) => p.trim().replace(/\\/g, '/').replace(/\/+$/, '')
 const same = (a: string, b: string) => (windows ? a.toLowerCase() === b.toLowerCase() : a === b)
-const log = ($: EngineInterface, text: string) => $.ui.log(`signalman: ${text}`, { to: 'debug' })
+// A file log beside the state files, so anyone can read whether the mod loaded
+// and what failed: one line at load, one per error (repeats of the same error skipped).
+async function log($: EngineInterface, text: string) {
+  $.ui.log(`signalman: ${text}`, { to: 'debug' })
+  if (state === '') return
+  const line = `${new Date(await $.clock.now()).toISOString()} ${role ?? '?'} ${(await $.session.id()).slice(0, 14)} ${text}`
+  lines = [...lines, line].slice(-200)
+  try {
+    const path = `${state}/mod-log.txt`
+    const before = (await $.fs.exists(path)) ? await $.fs.read(path) : ''
+    const kept = (typeof before === 'string' ? before : '').split('\n').filter(l => l !== '').slice(-300)
+    await $.fs.write(path, [...kept, line].join('\n') + '\n')
+  } catch {
+    // A child may not be allowed to write into the main folder: keep its own log.
+    try {
+      await $.fs.write(`${top}/.claude/signalman/mod-log.txt`, lines.join('\n') + '\n')
+    } catch {}
+  }
+}
+
+async function fail($: EngineInterface, text: string) {
+  if (text === lastError) return
+  lastError = text
+  await log($, text)
+}
 
 async function json<T>($: EngineInterface, path: string, fallback: T): Promise<T> {
   try {
@@ -141,9 +168,11 @@ async function tickParent($: EngineInterface) {
         title: `${status.emoji} ${status.state} · ${entry.taskId}_${name}`,
       } as never)
     } catch (err) {
-      log($, `title for ${id} failed: ${String(err)}`)
+      await fail($, `title for ${id} failed: ${String(err)}`)
     }
   }
+  if (fresh.length !== lastRows) await log($, `board: ${fresh.length} child row(s)`)
+  lastRows = fresh.length
   await update($, rows, () => fresh)
 }
 
@@ -180,6 +209,14 @@ async function claimParent($: EngineInterface) {
 async function ensure($: EngineInterface) {
   if (role !== null) return
   role = 'none'
+  try {
+    await start($)
+  } catch (err) {
+    await log($, `load failed: ${String(err)}`)
+  }
+}
+
+async function start($: EngineInterface) {
   const cwd = slash(await $.session.cwd())
   windows = /^[a-z]:\//i.test(cwd)
   const r = await $.process.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir', '--show-toplevel'], { cwd })
@@ -188,14 +225,18 @@ async function ensure($: EngineInterface) {
   const main = common.slice(0, common.lastIndexOf('/'))
   top = toplevel
   state = `${main}/.claude/signalman`
-  if (!(await $.fs.exists(`${state}/profile.md`))) return
+  if (!(await $.fs.exists(`${state}/profile.md`))) {
+    if (await $.fs.exists(state)) await log($, `loaded, no profile in ${state}: doing nothing`)
+    return
+  }
   const profile = await $.fs.read(`${state}/profile.md`)
   promote = !(typeof profile === 'string' && /Production branch:\s*`?none\b/i.test(profile))
   role = same(top, main) ? 'parent' : 'child'
+  await log($, `loaded: role=${role} state=${state} cwd=${cwd} top=${top}`)
   if (role === 'parent') await claimParent($)
-  await tick($)
+  await tick($).catch(err => fail($, `tick failed: ${String(err)}`))
   $.clock.every(2000, () => {
-    void tick($).catch(err => log($, `tick failed: ${String(err)}`))
+    void tick($).catch(err => fail($, `tick failed: ${String(err)}`))
   })
 }
 
@@ -208,7 +249,7 @@ async function openLink($: EngineInterface, url: string) {
     argv = [os.stdout.trim() === 'Darwin' ? 'open' : 'xdg-open', url]
   }
   const r = await $.process.run(argv)
-  if (r.exitCode !== 0) log($, `open ${url}: exit ${r.exitCode} ${r.stderr.slice(0, 200)}`)
+  if (r.exitCode !== 0) await log($, `open ${url}: exit ${r.exitCode} ${r.stderr.slice(0, 200)}`)
 }
 
 export const register: Register = on => {
@@ -310,7 +351,7 @@ export const register: Register = on => {
       try {
         await $.tool.call({ tool: 'mcp__ccd_window__open_session_in', session_id: id, target: 'focus' } as never)
       } catch (err) {
-        log($, `open ${id} failed: ${String(err)}`)
+        await log($, `open ${id} failed: ${String(err)}`)
       }
     }
     // The approval each gate waits for; the parent reads the words after the id.

@@ -3,7 +3,7 @@ name: parent
 description: >-
   Act as Signalman's parent session (the project manager) for this project: talk tickets through, start one
   child session per ticket, check every claim against git, ask the owner at each approval gate, and keep the
-  state visible as a coloured banner and a sidebar title. Use when the owner types one of Signalman's commands:
+  state visible as a plain status line and a sidebar title. Use when the owner types one of Signalman's commands:
   DISCUSS TASK, BEGIN TASK, TASK STATUS, REVIEW TASK, REQUEST CHANGES, APPROVE TASK, BEGIN NEXT TASK,
   PAUSE TASK or RESUME TASK, or asks to "act as the Signalman parent" or "run this project with Signalman".
   Also use when a Signalman child session ends a turn and this chat is woken by its note.
@@ -48,19 +48,18 @@ Lifecycle: `DISCUSSION → (DISCUSSING →) READY → IN PROGRESS → AWAITING R
 
 ## Every message you send
 
-Every final message of a turn starts with the banner and the state lines. Follow `PLUGIN/templates/status-banner.md`:
+Never draw a banner or any widget: they cost tokens. Every final message of a turn starts with plain text, as `PLUGIN/templates/status-line.md` says:
 
-1. Call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`.
-2. Call `mcp__visualize__show_widget` with the banner for the current state. **In DISCUSSION and READY, skip steps 1 and 2:** no banner, only the plain lines of step 3 (the owner's choice, 2026-11-01; READY lasts one step, since you go straight on to starting the child). Every other state, DISCUSSING included, gets the banner.
-3. Then write, as text:
+1. The status line for the current state, e.g. `🟠 IN PROGRESS · child started`. **In DISCUSSION and READY, skip it:** only the lines of step 2 (READY lasts one step, since you go straight on to starting the child).
+2. Then:
 
 ```
 STATE  <ticket id> · <short ticket name>
 Latest: <the newest decision or fact, one line>
 ```
 
-4. Then say what you need from the owner, written out in full with the options and how to check each, or "Nothing needed from you."
-5. A NOT LIVE / BLOCKED message ends with one clear next step for the owner, in plain words, as its last line (`PLUGIN/templates/status-banner.md`, "The next step").
+3. Then say what you need from the owner, written out in full with the options and how to check each, or "Nothing needed from you."
+4. A NOT LIVE / BLOCKED message ends with one clear next step for the owner, in plain words, as its last line (`PLUGIN/templates/status-line.md`, "The next step").
 
 With no active task, the STATE line says `DISCUSSION · no active task`.
 
@@ -68,7 +67,7 @@ With no active task, the STATE line says `DISCUSSION · no active task`.
 
 Every message the owner sends makes the app re-read this whole chat, so its length is what Signalman costs most. Keep it short:
 
-- **Short messages.** The banner, the STATE lines, what you need. No recaps of what the owner already saw.
+- **Short messages.** The status line, the STATE lines, what you need. No recaps of what the owner already saw.
 - **Discussions happen elsewhere.** `DISCUSS TASK` opens a planning session ("Discussing" below); you keep only its decision note and a 2–3 line summary. A small question may still be answered here: one you can answer in a message or two from what you already know (the profile, a note, one file) and that decides nothing for the ticket's scope or approach. Anything that needs reading around, weighing options or more than one round with the owner goes to a planning session.
 - **Read facts, not dumps.** Commit ids, `git diff --stat`, `gh pr view --json …`, check results and their counts. Not full diffs, full logs or whole files, unless a fact is missing and only they show it; then read just the part you need.
 - **Reviews through a helper.** For the code itself, start a subagent (Agent tool) on a cheaper model (`sonnet` or `haiku`) to read the diff and the child's report against the brief, and return a verdict in at most ten lines: what changed, what is missing or wrong, with file and line. You keep the verdict, not the diff.
@@ -90,7 +89,7 @@ A discussion runs in its own planning session, so its back-and-forth stays out o
 
 **Batch 3, one message:** take the session id from the tool result only. `mcp__ccd_session_mgmt__detach_session` on it, at once, so its turn ends stop reaching you (`PLUGIN/references/app-limits.md`). Write `active-task.json` with state `DISCUSSING`, the planner's id in `childSessionId` and `"detached": true`, and add it to `session-registry.json`.
 
-**Batch 4:** the banner (DISCUSSING) and three short lines: the link `[<title>](#local_<id>)`; "Talk it through there. When you're done, type `CLOSE DISCUSSION` there and approve the note. I won't see your messages there."; "Then come back here and type `BEGIN TASK <id>`." End the turn.
+**Batch 4:** the status line (DISCUSSING), the STATE lines and three short lines: the link `[<title>](#local_<id>)`; "Talk it through there. When you're done, type `CLOSE DISCUSSION` there and approve the note. I won't see your messages there."; "Then come back here and type `BEGIN TASK <id>`." End the turn.
 
 If detaching fails, say so in one line (the planning session's turn ends will then wake you) and go on: when one does, read nothing and answer only "Still discussing in the planning session." Do the same for a note from a planning session started by an older Signalman.
 
@@ -120,7 +119,7 @@ This turn must be the owner's own message: the app only lets a chat start a sess
 - `prompt`: "You are a Signalman child session for ticket <id> «<name>». Run /signalman:child, then read and follow `<absolute path to STATE/tasks/<id>/brief.md>`.";
 - `background`: one paragraph (at least 80 characters) on the project, the ticket and why it matters.
 
-**Batch 4, one message:** take the child's `local_…` session id **from the tool result only**, never invent one. Write it to `active-task.json` and add an entry to `session-registry.json`, both with `shortName` (the short name in the title) and `worktree` (the child's worktree folder, absolute, from the tool result or `get_session`): Signalman's panels read the child's status from there. Set the ticket to "in progress" through the adapter (`set_status`). Then the banner (IN PROGRESS) and one line with a link to the child: `[<title>](#local_<id>)`.
+**Batch 4, one message:** take the child's `local_…` session id **from the tool result only**, never invent one. Write it to `active-task.json` and add an entry to `session-registry.json`, both with `shortName` (the short name in the title) and `worktree` (the child's worktree folder, absolute, from the tool result or `get_session`): Signalman's panels read the child's status from there. Set the ticket to "in progress" through the adapter (`set_status`). Then the status line (IN PROGRESS), the STATE lines and one line with a link to the child: `[<title>](#local_<id>)`.
 
 End the turn. Never poll or wait: the child's turn end wakes you.
 
@@ -154,7 +153,7 @@ A command sent by a button of Signalman's own Task board panel (the app labels i
 Forward the owner's words to the child with SendMessage, starting `signalman · <COMMAND> · Owner said: «<the owner's words, exactly>»`. Never paraphrase an approval. A successful send means delivered, not read.
 
 After `APPROVE TASK`, do only what the owner's words cover, in this order:
-- **Merge:** first read the pull request's head again. Merge only when `STATE/tasks/<id>/checks.json` holds a passed record with that same commit for every source the profile names (`PLUGIN/references/checks.md`, "The merge rule"); otherwise run the checks again on the new head. With source `none`, tell the owner that nothing was checked automatically. Then merge it into the integration branch (or let the child do it, as the profile says). Title `🟢 LIVE ON DEV`, or `🟢 MERGED` when the profile's production branch is `none` (`PLUGIN/templates/status-banner.md`).
+- **Merge:** first read the pull request's head again. Merge only when `STATE/tasks/<id>/checks.json` holds a passed record with that same commit for every source the profile names (`PLUGIN/references/checks.md`, "The merge rule"); otherwise run the checks again on the new head. With source `none`, tell the owner that nothing was checked automatically. Then merge it into the integration branch (or let the child do it, as the profile says). Title `🟢 LIVE ON DEV`, or `🟢 MERGED` when the profile's production branch is `none` (`PLUGIN/templates/status-line.md`).
 - **Promote:** only when the owner says "promote". Follow the profile's promotion steps, then confirm the production build and one real check. Only then announce `LIVE ON STABLE` (title `🟢 LIVE ON STABLE`). With production branch `none` there is no promotion and no LIVE ON STABLE.
 - **Close the ticket:** `set_status` to the adapter's "done" word, `comment` with the pull request and what was verified, `link_pr`. Copy the child's `final-report.md` into `STATE/tasks/<id>/` with Write: the child's worktree goes when its session is archived. Move the task from `active-task.json` to `completed-tasks.json`, and set `active-task.json` to `null`.
 

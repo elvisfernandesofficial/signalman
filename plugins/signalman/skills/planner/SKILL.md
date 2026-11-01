@@ -56,16 +56,17 @@ The owner closes the discussion by typing `CLOSE DISCUSSION` in this session, or
 
 ## Every message you send
 
-You draw a banner **twice in the whole discussion**, as `PLUGIN/templates/status-banner.md` says: the DISCUSSING banner on your first message, and the DISCUSSION CLOSED banner on your closing message. For those two, call `mcp__visualize__read_me` once, silently, with modules `["mockup"]`, then `mcp__visualize__show_widget`, then as text:
+Never draw a banner or any widget: they cost tokens. You write a status line **twice in the whole discussion**, as `PLUGIN/templates/status-line.md` says: DISCUSSING on your first message, and DISCUSSION CLOSED on your closing message. For those two, start with:
 
 ```
+💬 DISCUSSING · <one short detail>
 STATE  <ticket id> · <short ticket name>
 Latest: <the newest decision or fact, one line>
 ```
 
-Every other message is plain text: no widget, no STATE lines, just the talk.
+Every other message is plain text: no status line, no STATE lines, just the talk.
 
-Your first message, after the banner: what you read, the first question or suggestion, and one line saying that the owner types `CLOSE DISCUSSION` here when they are done.
+Your first message, after those lines: what you read, the first question or suggestion, and one line saying that the owner types `CLOSE DISCUSSION` here when they are done.
 
 If your app asks for a wrap-up recap, start it with `STATE DISCUSSING · <ticket id>` while you talk, and `STATE DISCUSSION CLOSED · <ticket id> · approved: <absolute path of the note>` once the owner approved the note.
 
@@ -73,7 +74,7 @@ Use plain everyday words unless the profile asks for another tone.
 
 ## Reporting
 
-When the owner approved the note, your closing message: the DISCUSSION CLOSED banner, the STATE lines, the note's absolute path, the decision in two or three lines, and the last line:
+When the owner approved the note, your closing message: the status line `💬 DISCUSSION CLOSED · <one short detail>`, the STATE lines, the note's absolute path, the decision in two or three lines, and the last line:
 
 ```
 Next step: go back to the parent and type `BEGIN TASK <ticket id>`.
