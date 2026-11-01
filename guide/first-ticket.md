@@ -44,7 +44,7 @@ The parent starts a [planning session](glossary.md#planning-session) for the tic
 
 *Illustration: the parent starts a planning session, here for a different ticket.*
 
-The planning session ends with a short [decision note](glossary.md#decision-note) and asks you to approve it. Pick **Approve**, then go back to the parent. More: [Commands](commands.md#discuss-task-id).
+When you're done, type `CLOSE DISCUSSION` there. The planning session writes a short [decision note](glossary.md#decision-note) and asks you to approve it. Pick **Approve**, then go back to the parent. The parent doesn't see your talk, so you don't have to tell it anything: the next step does it. More: [Commands](commands.md#close-discussion).
 
 ## 4. Start the child
 

@@ -7,14 +7,14 @@ You can always see where a [ticket](glossary.md#ticket) stands, in two places:
 
 ## The banners
 
-![Nine coloured banners, one for each state a ticket can be in: purple DISCUSSION and DISCUSSING, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
+![Nine coloured banners: purple DISCUSSING and DISCUSSION CLOSED, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
 
 *Illustration: the nine banners, top to bottom. You see MERGED only if your project has one branch.*
 
 | Banner | Colour | Means | What you do |
 |---|---|---|---|
-| **DISCUSSION** | Purple | Just talking. Nothing changes. | `DISCUSS TASK <id>` to talk a ticket through, or `BEGIN TASK <id>`. |
-| **DISCUSSING** | Purple, light bulb | A [planning session](glossary.md#planning-session) is open for the ticket. Nothing in your project changes. | Talk there, then approve its [decision note](glossary.md#decision-note). Then `BEGIN TASK <id>` in the parent. |
+| **DISCUSSING** | Purple, light bulb | A [planning session](glossary.md#planning-session) is open for the ticket. Nothing in your project changes. You see it once in the parent and once at the top of the planning session; after that the talk is plain text. | Talk there. When you're done, type `CLOSE DISCUSSION` there. |
+| **DISCUSSION CLOSED** | Purple, tick | You closed the discussion and approved its [decision note](glossary.md#decision-note). Only the planning session shows it. | Go back to the parent and type `BEGIN TASK <id>`. |
 | **IN PROGRESS** | Amber | A [child](glossary.md#child) is working. | Nothing. Wait, or `TASK STATUS`. |
 | **AWAITING YOUR REVIEW** | Blue | A step is done and checked. | **Your turn.** Read the summary, then `APPROVE TASK …` or `REQUEST CHANGES …`. |
 | **PR READY** | Blue | A [pull request](glossary.md#pull-request) is open and ready. | **Your turn**, as above. |
@@ -78,9 +78,9 @@ Signalman tracks nine states. The banners are a little more precise, because the
 
 | State | What is happening | Banner | Sidebar |
 |---|---|---|---|
-| **DISCUSSION** | The default. No child is working; nothing changes. | DISCUSSION | no dot |
-| **DISCUSSING** | A planning session talks the ticket through with you and writes a decision note. The parent waits and keeps only the note. | DISCUSSING | 💬 |
-| **READY** | The scope is agreed (the decision note is approved) and the ticket can start. | DISCUSSION | no dot |
+| **DISCUSSION** | The default. No child is working; nothing changes. | none (two plain lines) | no dot |
+| **DISCUSSING** | A planning session talks the ticket through with you and, when you type `CLOSE DISCUSSION`, writes a decision note. The parent hears nothing until you type `BEGIN TASK`, then reads only the note. | DISCUSSING, then DISCUSSION CLOSED in the planning session | 💬 |
+| **READY** | The scope is agreed (the decision note is approved) and the ticket can start. | none (two plain lines) | no dot |
 | **IN PROGRESS** | A child is working on its own [branch](glossary.md#branch). The app wakes the parent when the child ends a turn. | IN PROGRESS | 🟠 |
 | **CHANGES REQUESTED** | Your change requests went to the child; it goes back to IN PROGRESS. | IN PROGRESS | 🟠 |
 | **AWAITING REVIEW** | The child finished a stage (an audit, a design, or the work with a pull request) and the parent checked it. | AWAITING YOUR REVIEW or PR READY | 🔵 |
@@ -88,7 +88,7 @@ Signalman tracks nine states. The banners are a little more precise, because the
 | **DONE** | The ticket is closed, its report saved, the active ticket cleared. | LIVE ON STABLE (MERGED with one branch) | 🟢 |
 | **BLOCKED** | A build or check failed, or the work is stuck on a question only you can answer. The question is written out in full, with the options and how to check each. | NOT LIVE / BLOCKED | 🔴 |
 
-With no active ticket the banner reads `DISCUSSION · no active task`.
+While you're only talking (DISCUSSION), the parent draws no banner, so plain talk stays light: you see just the two lines, for example `STATE  DISCUSSION · no active task`.
 
 Two moments have no banner of their own, to keep the list short:
 
@@ -97,14 +97,14 @@ Two moments have no banner of their own, to keep the list short:
 
 ### What a banner holds
 
-Chat text can't be coloured, so the banner is a small drawn panel. It has an icon (speech bubbles, a light bulb, a spinner, an eye with a tick, a pull request, a merge, a rocket, a warning triangle), the state in capitals, the ticket, one line of detail, and a `Latest:` line. The same state follows as plain text, so it is in the transcript too:
+Chat text can't be coloured, so the banner is a small drawn panel. It has an icon (a light bulb, a tick, a spinner, an eye with a tick, a pull request, a merge, a rocket, a warning triangle), the state in capitals, the ticket, one line of detail, and a `Latest:` line. The same state follows as plain text, so it is in the transcript too:
 
 ```
 STATE  86abc123 · Fix login on Safari
 Latest: The child opened pull request #42; all checks passed.
 ```
 
-The colours are the app's own: pro (purple) for DISCUSSION and DISCUSSING, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
+The colours are the app's own: pro (purple) for DISCUSSING and DISCUSSION CLOSED, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
 
 ### Who says LIVE ON STABLE
 

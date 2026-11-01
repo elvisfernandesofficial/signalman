@@ -36,7 +36,7 @@
 <line x1="394" y1="200" x2="976" y2="200" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
 <text x="394" y="220" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Planning session started.</tspan></text>
 <text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>I started a planning session for this ticket: </tspan><tspan fill="#2563c9" text-decoration="underline">💬 DISCUSSING · 86abc123_Fix login on Safari</tspan></text>
-<text x="338" y="293.1" font-size="14" fill="#1f1e1b"><tspan>Talk it through there. It ends with a short decision note for you to approve.</tspan></text>
-<text x="338" y="318.1" font-size="14" fill="#1f1e1b"><tspan>Then come back here: I read only the note, and we start the work.</tspan></text>
-<text x="338" y="349.1" font-size="14" fill="#1f1e1b"><tspan>Nothing needed from me until then.</tspan></text>
+<text x="338" y="293.1" font-size="14" fill="#1f1e1b"><tspan>Talk it through there. When you're done, type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">CLOSE DISCUSSION</tspan><tspan> there and approve the note.</tspan></text>
+<text x="338" y="318.1" font-size="14" fill="#1f1e1b"><tspan>I won't see your messages there.</tspan></text>
+<text x="338" y="349.1" font-size="14" fill="#1f1e1b"><tspan>Then come back here and type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">BEGIN TASK 86abc123</tspan><tspan>: I read only the note, and we start the work.</tspan></text>
 </svg>

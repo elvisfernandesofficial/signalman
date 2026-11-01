@@ -6,6 +6,12 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-11-01
+
+### Changed
+
+- Quiet planning sessions. The parent detaches each planning session right after starting it, so your talk there never wakes the parent or lengthens its chat (measured in the app, `references/app-limits.md`). You close a discussion by typing the new `CLOSE DISCUSSION` in the planning session; it writes the decision note, you approve it, and it tells you to type `BEGIN TASK <id>` in the parent, which reads the note only then. A planning session draws a banner only twice: DISCUSSING on its first message, and the new purple DISCUSSION CLOSED when you close it; everything in between is plain text. The parent draws no banner in DISCUSSION mode, only the two STATE lines. [Commands](guide/commands.md#close-discussion), [Banners](guide/lifecycle.md) and [Saving credits](guide/saving-credits.md) match, with new pictures. A planning session started by 0.6.0 still works: its notes get a one-line answer and the parent reads its note at `BEGIN TASK`.
+
 ## [0.6.0] - 2026-11-01
 
 ### Added
@@ -85,7 +91,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.6.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.6.1...dev
+[0.6.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.1
 [0.6.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.0
 [0.5.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.1
 [0.5.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.0
