@@ -1,77 +1,111 @@
 # Your first ticket, start to finish
 
-This page walks one ticket through Signalman, from an empty project to a closed ticket. It assumes you have [installed Signalman](install.md). The example project is `C:\work\my-app`, with a `dev` branch where work merges and a `main` branch your users get. The ticket system is "none", so the example works without any account; with ClickUp, only the ticket ids and the ticket step change.
+This page walks one [ticket](glossary.md#ticket) through Signalman, from setup to a finished, closed ticket. It's the [Quick start](quick-start.md) with more detail.
+
+The example project is `C:\work\my-app`. It has a `dev` [branch](glossary.md#branch) where finished work goes and a `main` branch your users get (see [dev and main](glossary.md#dev-and-main)). It uses no ticket system, so you need no account. With ClickUp, only the ticket ids and step 2 change.
+
+You need Signalman [installed](install.md) first.
 
 ## 1. Set up the project (once)
 
-1. In the app's Code tab, start a new session on `C:\work\my-app`, with the worktree option **off**.
+1. In the app's Code tab, start a new [session](glossary.md#session) on `C:\work\my-app`, with the worktree option **off**.
 2. Type `/signalman:setup`.
-3. Read what it found. Here: integration branch `dev` (*found in CLAUDE.md*), production branch `main`, checks `npm test` and `npm run lint` (*found in .github/workflows/ci.yml*).
-4. Answer its question box: ticket system **None (local files only)**, and confirm any guess.
-5. It writes `.claude/signalman/profile.md` and the state files, and says Signalman is ready.
+3. Read what it found. For example: finished work goes to `dev` (*found in CLAUDE.md*), users get `main`, and the [checks](glossary.md#checks) are `npm test` and `npm run lint` (*found in .github/workflows/ci.yml*).
+4. In its question box, pick **None (local files only)**, and confirm anything marked *guess*.
+5. It says Signalman is ready.
 
-Open `.claude/signalman/profile.md` and read it once. Fix anything that is wrong. See [The project profile](profile.md).
+![Setup listing what it found and asking which ticket system the project uses](images/setup-questions.svg)
+
+*Illustration: setup's question box.*
+
+Open `.claude/signalman/profile.md` once and fix anything wrong. See [The project profile](profile.md).
 
 ## 2. Write a ticket
 
-With no ticket system, ask the parent to write it (that is the only time it creates a ticket: when you ask):
+Ask the [parent](glossary.md#parent) (the same session) to write it:
 
 > **You:** Create a ticket: "Show the version in the footer". The footer should show the app's version from package.json.
 >
 > **Parent:** Wrote `.claude/signalman/tickets/T-001.md`, status open.
 
-With ClickUp, use a ticket that is already in the list you chose during setup, and use its ClickUp id.
+![A ticket file with its title, status, description and comments](images/ticket-file.svg)
+
+*Illustration: the ticket file.*
+
+With ClickUp, use a ticket that is already in your list, with its ClickUp id.
 
 ## 3. Talk it through
 
 > **You:** DISCUSS TASK T-001
 
-The parent reads the ticket, looks at the code, and proposes an approach, with options where there are choices. Nothing changes. Agree the scope here: what is in, what is out, how you will know it is done.
+The parent reads the ticket, looks at your code, and suggests how to do it. Nothing changes. Agree here what is in, what is out, and how you'll know it's done.
+
+![You typing DISCUSS TASK and the parent suggesting two ways to fix the ticket, under a DISCUSSION banner](images/discuss-task.svg)
+
+*Illustration: a discussion, here about a different ticket.*
 
 ## 4. Start the child
 
-Use the same session on the main folder. That session is now your parent.
-
 > **You:** BEGIN TASK T-001
 
-You see an amber **IN PROGRESS** banner and a link to the child. In the sidebar a new session appears: `🟠 IN PROGRESS · T-001_Show the version in the footer`.
+You see an amber **IN PROGRESS** banner and a link to the [child](glossary.md#child). A new session appears in the sidebar: `🟠 IN PROGRESS · T-001_Show the version in the footer`.
 
-The child works in its own worktree, on the branch `feat/T-001_Show-the-version-in-the-footer` cut from `dev`. You can open it and watch, or leave it alone. You do not need to check on it: when it ends a turn, the app wakes the parent.
+![You typing BEGIN TASK and the parent answering with an amber IN PROGRESS banner and a link to the child](images/begin-task.svg)
+
+*Illustration: starting a ticket.*
+
+The child works in its own copy of the project. You can open it and watch, or leave it alone. You don't need to check on it: when it's done, the parent hears about it.
 
 ## 5. The child reports
 
-When the child is done it pushes its branch, opens a pull request into `dev`, writes its report, and ends its turn with a blue **PR READY** banner. The parent wakes, reads the full report, and checks it against git and the pull request on its own. Then it tells you, under a blue **AWAITING YOUR REVIEW** banner, what changed, what was proven and how, and what is still unproven. The child's title becomes `🔵 AWAITING YOUR REVIEW · T-001_…`.
+When it's done, the child saves its work, opens a [pull request](glossary.md#pull-request), and ends with a blue **PR READY** banner and the output of the checks it ran.
 
-If the child had a question, the parent answers it when the brief or your project's rules settle it, and brings it to you when only you can decide.
+![A child's PR READY message with the checks it ran pasted below](images/child-report.svg)
+
+*Illustration: a child's report.*
+
+The parent then checks that work itself, and tells you under a blue **AWAITING YOUR REVIEW** banner what changed, what was proven, and what isn't proven yet. The child's dot turns 🔵.
+
+If the child had a question, the parent answers it when your project's rules settle it, and brings it to you when only you can decide.
 
 ## 6. Review
 
-Read the parent's summary. Open the pull request if you like. Then either:
+Read the parent's summary. Open the pull request if you like. Then either ask for changes:
 
 > **You:** REQUEST CHANGES Put the version on the right, in grey.
 
-The child works again, and you are back at step 5. Or:
+The child works again, and you're back at step 5. Or approve:
 
 > **You:** APPROVE TASK merge and close the ticket
 
 ## 7. Merge and close
 
-The parent merges the pull request into `dev` once its checks passed on its latest commit, sets the ticket to "done", records the pull request on the ticket, saves the child's report in `.claude/signalman/tasks/T-001/`, and clears the active ticket. The banner turns green: **LIVE ON DEV**, and the child's title `🟢 LIVE ON DEV · T-001_…`.
+The parent [merges](glossary.md#merge) the work into `dev`, marks the ticket done, saves the child's report, and the banner turns green: **LIVE ON DEV**. The child's dot turns 🟢.
 
-## 8. Promote (when you want)
+![The parent's review, you approving, and a green LIVE ON DEV banner](images/review-merge.svg)
 
-When `dev` should go to your users:
+*Illustration: review, approval and merge.*
+
+## 8. Send it to your users (when you want)
 
 > **You:** APPROVE TASK promote
 
-The parent follows the promotion steps in your profile (for example a pull request from `dev` to `main`), confirms the production build, and does one real check. Only then it says **LIVE ON STABLE**.
+The parent [promotes](glossary.md#promote) `dev` to `main` the way your profile says, checks that the live version really works, and only then says **LIVE ON STABLE**.
 
 ## 9. The next ticket
 
 > **You:** BEGIN NEXT TASK next
 
-You can archive the finished child session in the app whenever you like: its report is already saved in your state folder.
+You can archive the finished child session whenever you like: its report is already saved.
 
 ## If something goes wrong
 
-A red **NOT LIVE / BLOCKED** banner means a check failed or the work is stuck. The parent writes out the question with its options. See [Troubleshooting](troubleshooting.md).
+A red **NOT LIVE / BLOCKED** banner means a check failed or the work is stuck. The parent writes out the question with your options. See [Troubleshooting](troubleshooting.md).
+
+## For the curious
+
+- **Where the ticket lives.** `.claude/signalman/tickets/T-001.md`. The parent creates a ticket only when you ask.
+- **The child's branch.** The child works in its own [worktree](glossary.md#worktree), on the branch `feat/T-001_Show-the-version-in-the-footer`, cut from `dev`.
+- **What "the child reports" means.** It pushes its branch, opens a pull request into `dev`, writes its report, and ends its turn. The app wakes the parent, which reads the full report and checks it against git and the pull request.
+- **What the merge does.** The parent merges the pull request into `dev` once its checks passed on its latest commit, sets the ticket to "done", records the pull request on the ticket, saves the child's report in `.claude/signalman/tasks/T-001/`, and clears the active ticket.
+- **What promotion does.** The parent follows the promotion steps in your profile (for example a pull request from `dev` to `main`), confirms the production build, and does one real check.

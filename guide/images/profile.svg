@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="468" viewBox="0 0 900 468" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="899" height="467" rx="10" fill="#ffffff" stroke="#9c998f"/>
+<path d="M0.5 40V10.5A10 10 0 0 1 10.5 0.5H889.5A10 10 0 0 1 899.5 10.5V40Z" fill="#efede5"/>
+<text x="18" y="25" font-size="13" fill="#6f6d66">profile.md — C:\work\my-app\.claude\signalman</text>
+<text x="804" y="26" font-size="13" fill="#6f6d66">—</text>
+<text x="836" y="26" font-size="13" fill="#6f6d66">▢</text>
+<text x="868" y="26" font-size="13" fill="#6f6d66">✕</text>
+<text x="22" y="64" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve"># Signalman profile: my-app</text>
+<text x="22" y="85" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="106" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Ticket system</text>
+<text x="22" y="126" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- System: none</text>
+<text x="22" y="147" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- Status words: in progress = "in progress", in review = "in review", done = "done"</text>
+<text x="22" y="168" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="189" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Branches</text>
+<text x="22" y="210" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- Integration branch: dev</text>
+<text x="22" y="230" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- Production branch: main</text>
+<text x="22" y="251" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- Ticket branch pattern: feat/{id}_{Short-name}</text>
+<text x="22" y="272" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="293" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Checks before a merge</text>
+<text x="22" y="314" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- Checks source: local</text>
+<text x="22" y="334" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- `npm test`: unit tests</text>
+<text x="22" y="355" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- `npm run lint`: lint</text>
+<text x="22" y="376" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="397" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Tone</text>
+<text x="22" y="418" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- plain everyday words</text>
+</svg>

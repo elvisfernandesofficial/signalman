@@ -1,20 +1,28 @@
 # Signalman
 
-A free, shareable parent/child session workflow for the Claude desktop app, with ticket-system adapters, visible state (banners and sidebar) and owner approval gates.
+Signalman lets Claude work through your project's tickets like a small team, inside the Claude desktop app. One session plans and checks, one session per ticket does the work, and you say yes or no at every step while coloured banners and sidebar dots show where everything stands.
 
-One **parent** session turns tickets into work. It starts one **child** session per ticket, never builds anything itself, checks every claim against git, and asks you, the owner, for approval at each gate. You see the state at a glance: a coloured banner at the top of each message and a state emoji in each session's title in the sidebar.
+![A sidebar with a parent session and three children marked amber, blue and green](guide/images/sidebar.svg)
 
-Status: early development, private. Design notes: [docs/handover.md](docs/handover.md) and [docs/design-decisions.md](docs/design-decisions.md).
+*Illustration: a parent and three child sessions in the app's sidebar. 🟠 working, 🔵 waiting for you, 🟢 finished.*
+
+Status: early development, private.
+
+## Start here
+
+**[Quick start](guide/quick-start.md)**: from nothing to your first finished ticket in eight steps.
 
 ## Requirements
 
 - The Claude desktop app, Code tab.
-- A git repository with at least one commit.
-- Setup and the parent run in a session opened on the project's **main folder**, with the app's worktree option off. In a worktree session the app blocks writes to the main folder and will not move the session there, so Signalman stops at once and tells you how to start the right session.
+- A project that is a git repository with at least one commit.
+- Setup and the parent run in a session on the project's **main folder**, with the app's worktree option **off**. Signalman checks this and tells you what to do if it's wrong.
 - For ClickUp: the ClickUp connector, connected in the app.
-- While the repository is private: git access to it on your machine (`gh auth login`, then `gh auth setup-git`, or an SSH key).
+- While this repository is private: access to it from your computer (`gh auth login`, then `gh auth setup-git`, or an SSH key).
 
 ## Install
+
+In a terminal:
 
 ```bash
 claude plugin marketplace add elvisfernandesofficial/signalman
@@ -24,36 +32,31 @@ claude plugin marketplace add elvisfernandesofficial/signalman
 claude plugin install signalman@signalman --scope user
 ```
 
-Then open a new session: plugins load when a session starts.
+Then open a new session in the app. More, including updates: [Install, update and uninstall](guide/install.md).
 
-## Use
+## The commands
 
-The full walk-through is in the [user guide](guide/README.md), starting with [your first ticket](guide/first-ticket.md). In short:
-
-1. Start a session on your project's main folder, with the worktree option off. There, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
-2. In the session that will be the parent (also on the main folder, not a worktree), type `/signalman:parent`, or just type one of the commands below: either way loads the parent's instructions.
-3. Talk to the parent with these commands:
-
-| Command | Meaning |
+| Type | What happens |
 |---|---|
 | `DISCUSS TASK <id>` | Talk a ticket through. Nothing changes. |
 | `BEGIN TASK <id>` | Start a child session for the ticket. |
 | `TASK STATUS` | Where things stand. Nothing changes. |
-| `REVIEW TASK` | The parent checks the child's work against git and the pull request. |
-| `REQUEST CHANGES` | Send your change requests to the child. |
-| `APPROVE TASK` | Approve. The parent may then merge, promote and close the ticket, as far as your words go. |
+| `REVIEW TASK` | The parent checks the child's work. |
+| `REQUEST CHANGES` | Send your changes to the child. |
+| `APPROVE TASK` | Say yes, and how far the parent may go (merge, promote, close the ticket). |
 | `BEGIN NEXT TASK` | Start the next ticket. |
 | `PAUSE TASK` / `RESUME TASK` | Pause or resume the child. |
 
-Each command, with an example: [guide/commands.md](guide/commands.md).
+Each one with an example: [Commands](guide/commands.md).
 
-## Documentation
+## The guide
 
-- [User guide index](guide/README.md)
+- [Quick start](guide/quick-start.md)
+- [Glossary](guide/glossary.md)
 - [Install, update and uninstall](guide/install.md)
 - [Set up a project](guide/setup.md)
 - [Commands](guide/commands.md)
-- [The lifecycle, banners and sidebar](guide/lifecycle.md)
+- [Banners, sidebar and the steps of a ticket](guide/lifecycle.md)
 - [Your first ticket, start to finish](guide/first-ticket.md)
 - [The project profile](guide/profile.md)
 - [Child sessions](guide/children.md)
@@ -63,25 +66,11 @@ Each command, with an example: [guide/commands.md](guide/commands.md).
 - [Limits](guide/limits.md)
 - [FAQ](guide/faq.md)
 
-## Versions and updates
-
-Each version has a number like `0.1.0`. A higher last number means fixes and small changes; a higher middle number means new features or changed behaviour. Versions stay below `1.0.0` until the public launch. You get only released versions: unreleased work never reaches your install.
-
-To update:
-
-```bash
-claude plugin marketplace update signalman
-```
-
-```bash
-claude plugin update signalman@signalman
-```
-
-The first command fetches the list of released versions, the second updates your installed copy. Then open a new session: the new version loads when a session starts.
-
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
-## What's inside
+## For the curious
+
+Design notes for people working on Signalman: [docs/handover.md](docs/handover.md) and [docs/design-decisions.md](docs/design-decisions.md).
 
 ```
 .claude-plugin/marketplace.json   the marketplace
@@ -90,9 +79,6 @@ plugins/signalman/
   references/  rules, authority, report contract, app limits
   templates/   banner, brief, progress, final report, profile
   adapters/    contract, clickup, none
+guide/         the user guide (not shipped)
 docs/          design notes (not shipped)
 ```
-
-## Limits
-
-See [guide/limits.md](guide/limits.md).

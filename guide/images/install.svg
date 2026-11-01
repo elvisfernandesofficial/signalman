@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="385" viewBox="0 0 900 385" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="899" height="384" rx="10" fill="#1e1f22" stroke="#9c998f"/>
+<path d="M0.5 40V10.5A10 10 0 0 1 10.5 0.5H889.5A10 10 0 0 1 899.5 10.5V40Z" fill="#2d2e32"/>
+<text x="18" y="25" font-size="13" fill="#c9c9c4">Terminal</text>
+<text x="804" y="26" font-size="13" fill="#a9a9a4">—</text>
+<text x="836" y="26" font-size="13" fill="#a9a9a4">▢</text>
+<text x="868" y="26" font-size="13" fill="#a9a9a4">✕</text>
+<text x="22" y="64" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#8fb8f0" xml:space="preserve">PS C:\Users\you&gt; claude plugin marketplace add elvisfernandesofficial/signalman</text>
+<text x="22" y="86" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve">Adding marketplace…</text>
+<text x="22" y="109" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#7fd18b" xml:space="preserve">✔ Successfully added marketplace: signalman</text>
+<text x="22" y="131" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve"></text>
+<text x="22" y="154" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#8fb8f0" xml:space="preserve">PS C:\Users\you&gt; claude plugin install signalman@signalman --scope user</text>
+<text x="22" y="176" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve">Installing plugin "signalman@signalman"…</text>
+<text x="22" y="198" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#7fd18b" xml:space="preserve">✔ Successfully installed plugin: signalman@signalman (scope: user)</text>
+<text x="22" y="221" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve"></text>
+<text x="22" y="243" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#8fb8f0" xml:space="preserve">PS C:\Users\you&gt; claude plugin details signalman</text>
+<text x="22" y="266" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve">signalman 0.3.0</text>
+<text x="22" y="288" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve">Skills: parent, child, setup, status</text>
+<text x="22" y="310" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#e6e6e3" xml:space="preserve"></text>
+<text x="22" y="333" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="14" fill="#8fb8f0" xml:space="preserve">PS C:\Users\you&gt; █</text>
+</svg>

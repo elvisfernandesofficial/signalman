@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="636" viewBox="0 0 1040 636" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect width="1040" height="636" rx="12" fill="#faf9f5" stroke="#cfccc2"/>
+<path d="M0.5 44V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V44Z" fill="#efede5"/>
+<line x1="0" y1="44" x2="1040" y2="44" stroke="#e3e0d6"/>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#1f1e1b">Claude</text>
+<text x="416.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Chat</text>
+<text x="488.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Cowork</text>
+<rect x="564.0" y="10" width="56" height="25" rx="7" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="576.0" y="27" font-size="13" fill="#1f1e1b" font-weight="600">Code</text>
+<text x="944" y="28" font-size="13" fill="#6f6d66">—</text>
+<text x="976" y="28" font-size="13" fill="#6f6d66">▢</text>
+<text x="1008" y="28" font-size="13" fill="#6f6d66">✕</text>
+<rect x="0.5" y="44.5" width="290" height="591" fill="#f3f1ea"/>
+<path d="M0.5 624A11.5 11.5 0 0 0 12 635H290V616" fill="#f3f1ea"/>
+<line x1="290.5" y1="44" x2="290.5" y2="636" stroke="#e3e0d6"/>
+<rect x="14" y="60" width="262" height="34" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
+<text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
+<text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="400">Signalman parent · my-app</text><text x="24" y="170" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<rect x="12" y="184" width="266" height="46" rx="8" fill="#e8e5da"/><circle cx="28" cy="201" r="5.5" fill="#f08a24"/><text x="42" y="206" font-size="13" fill="#1f1e1b" font-weight="600">IN PROGRESS · 86abc123_Fix login …</text><text x="42" y="222" font-size="11" fill="#6f6d66">sm-86abc123</text>
+<rect x="330" y="543.55" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<text x="348" y="571.55" font-size="14" fill="#a3a199">Reply…</text>
+<rect x="344" y="583.55" width="342" height="22" rx="6" fill="#f4f2ec"/>
+<text x="354" y="598.55" font-size="12" fill="#6f6d66">▣ C:\work\my-app\.claude\worktrees\sm-86abc123</text>
+<rect x="696" y="583.55" width="118" height="22" rx="6" fill="#f4f2ec"/>
+<text x="706" y="598.55" font-size="12" fill="#6f6d66">Worktree: on</text>
+<circle cx="974" cy="593.55" r="13" fill="#d97757"/>
+<path d="M974 599.55V587.55M969 592.55L974 587.55L979 592.55" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="338.5" y="72.5" width="653" height="99" rx="8" fill="#e9edfc" stroke="#8ea2ec" stroke-width="1"/>
+<g transform="translate(354,86) scale(1.1)" fill="none" stroke="#2a3f9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="M14 9l-3-3 3-3"/></g>
+<text x="394" y="105" font-size="16" font-weight="600" letter-spacing="0.6" fill="#2a3f9e">PR READY</text>
+<text x="487" y="105" font-size="14" fill="#2a3f9e">86abc123 · Fix login on Safari</text>
+<text x="394" y="124" font-size="13" fill="#2a3f9e"><tspan>Pull request #42 is open into dev.</tspan></text>
+<line x1="394" y1="135" x2="976" y2="135" stroke="#2a3f9e" stroke-opacity="0.45" stroke-width="0.7"/>
+<text x="394" y="155" font-size="13" fill="#2a3f9e"><tspan font-weight="600">Latest:</tspan><tspan> All checks passed on commit a1b2c3d.</tspan></text>
+<rect x="338" y="188" width="654" height="60" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="213.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  86abc123 · Fix login on Safari</text>
+<text x="352" y="233.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Pull request #42 is open; all checks passed.</text>
+<text x="338" y="279.4" font-size="14" fill="#1f1e1b"><tspan>Pull request: </tspan><tspan fill="#2563c9" text-decoration="underline">github.com/acme/my-app/pull/42</tspan><tspan>. Changed: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan> (+3 −1).</tspan></text>
+<text x="338" y="308.4" font-size="14" fill="#1f1e1b"><tspan>Checks, run on commit </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">a1b2c3d</tspan><tspan>:</tspan></text>
+<rect x="338" y="322.3" width="654" height="121" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="347.4" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm test</text>
+<text x="352" y="367.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Tests: 214 passed, 214 total</text>
+<text x="352" y="387.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="352" y="407.9" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm run lint</text>
+<text x="352" y="428.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">✔ 0 problems</text>
+<text x="338" y="473.1" font-size="13" fill="#6f6d66"><tspan>My notes and report: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="12" fill="#a23a2a">.claude\signalman\tasks\86abc123\</tspan><tspan> in this worktree.</tspan></text>
+<text x="338" y="501.7" font-size="14" fill="#1f1e1b"><tspan>Nothing needed. Waiting for the parent's review.</tspan></text>
+</svg>
