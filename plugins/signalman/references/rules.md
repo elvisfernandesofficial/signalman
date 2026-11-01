@@ -24,3 +24,7 @@ A pause says which hold it means: "stop and wait" or "keep working, do not push"
 ## Write first, then act
 
 Findings, decisions and answers go into the task's `progress.md` before anyone acts on them. A chat can compact; the files stay.
+
+## Where the state folder lives
+
+STATE is `.claude/signalman/` in the project's main folder: the parent directory of `git rev-parse --path-format=absolute --git-common-dir`. That gives the same folder whether the command runs in the main folder or in a worktree. Never use `git rev-parse --show-toplevel` for it: in a worktree that is the worktree, and a worktree's untracked files are lost when it is archived. Setup keeps STATE out of git with the line `/.claude/signalman/` in `<git-common-dir>/info/exclude`, which every checkout of the repository shares. A child reads STATE only by the absolute paths in its brief, and keeps its own notes in its worktree (D-20, D-22).

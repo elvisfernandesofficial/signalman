@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- The state folder `.claude/signalman/` is always in the project's main folder, found from `git rev-parse --git-common-dir`, never inside a worktree, where it would be lost when the worktree is archived. Defined once in `references/rules.md`; every skill and the brief template point to it (D-22).
+
 ## [0.1.0] - 2026-11-01
 
 The first version: a parent session that runs a project's tickets, one child session per ticket, and the owner's approval at every gate.

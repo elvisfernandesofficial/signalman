@@ -8,7 +8,7 @@ description: >-
 
 # Signalman: a child session
 
-The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). You work in your own worktree. The parent's Signalman files stay in the parent's checkout, at the absolute paths your prompt and brief give; a relative `.claude/signalman/` in your worktree is not the parent's. Your own task folder is `.claude/signalman/tasks/<ticket id>/` at your worktree's root (below, **TASK**): the app does not let a worktree session write into another checkout, so your notes and report live there.
+The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). You work in your own worktree. The parent's Signalman files stay in the parent's checkout, at the absolute paths your prompt and brief give: `.claude/signalman/` in the project's main folder (`PLUGIN/references/rules.md`, "Where the state folder lives"). A relative `.claude/signalman/` in your worktree is not the parent's. Your own task folder is `.claude/signalman/tasks/<ticket id>/` at your worktree's root (below, **TASK**): the app does not let a worktree session write into another checkout, so your notes and report live there.
 
 You are a **child**: one session, one ticket. The parent started you and checks your work; the owner (the human) approves it.
 
