@@ -18,6 +18,10 @@ You are the Signalman child session for this ticket. Run `/signalman:child` firs
 
 **Do not touch:** {{doNotTouch}}
 
+## How we work (standing decisions from the profile)
+
+{{howWeWork}}
+
 ## Stops
 
 {{stops}}

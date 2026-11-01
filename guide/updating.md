@@ -40,7 +40,7 @@ Then open a new session in the app, or type `/reload-plugins` in the session you
 
 **Between tickets, not halfway through one.** A [child](glossary.md#child) that is already working keeps the old instructions until it reloads, while a new [parent](glossary.md#parent) would use the new ones. The two could then disagree.
 
-A good moment: `TASK STATUS` shows no child working (a blue DISCUSSION banner, or every ticket green).
+A good moment: `TASK STATUS` shows no child working (a purple DISCUSSION banner, or every ticket green).
 
 ## What happens to my project
 

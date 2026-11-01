@@ -26,7 +26,7 @@ A little. Under "Authority" in your [profile](profile.md#authority) you can hand
 Yes, open it and type. But send approvals and changes through the parent (`APPROVE TASK`, `REQUEST CHANGES`), so they are recorded and reach the child as your own words.
 
 **What does `DISCUSS TASK` change?**
-Nothing: no files, no settings, no tickets, no sessions.
+Nothing in your project: no code, no settings, no tickets. It starts a [planning session](glossary.md#planning-session), which writes one short note of what you decided.
 
 **Does it work without a ticket system?**
 Yes. Pick "None" in setup and tickets are small text files. See [Ticket systems](tickets.md#none-tickets-as-text-files).

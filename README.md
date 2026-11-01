@@ -38,7 +38,7 @@ Then open a new session in the app. More, including updates: [Install, update an
 
 | Type | What happens |
 |---|---|
-| `DISCUSS TASK <id>` | Talk a ticket through. Nothing changes. |
+| `DISCUSS TASK <id>` | Talk a ticket through in a planning session that ends with a short decision note. Nothing changes. |
 | `BEGIN TASK <id>` | Start a child session for the ticket. |
 | `TASK STATUS` | Where things stand. Nothing changes. |
 | `REVIEW TASK` | The parent checks the child's work. |
@@ -65,6 +65,7 @@ Each one with an example: [Commands](guide/commands.md).
 - [Ticket systems](guide/tickets.md)
 - [Versions and releases](guide/releases.md)
 - [Troubleshooting](guide/troubleshooting.md)
+- [Saving credits](guide/saving-credits.md)
 - [Limits](guide/limits.md)
 - [FAQ](guide/faq.md)
 
@@ -77,7 +78,7 @@ Design notes for people working on Signalman: [docs/handover.md](docs/handover.m
 ```
 .claude-plugin/marketplace.json   the marketplace
 plugins/signalman/
-  skills/      parent, child, setup, status
+  skills/      parent, child, planner, setup, status
   references/  rules, authority, report contract, app limits
   templates/   banner, brief, progress, final report, profile
   adapters/    contract, clickup, none

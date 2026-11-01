@@ -61,7 +61,8 @@ The worktree is created by the app under `.claude/worktrees/` in your project. T
 The parent writes the brief to `.claude/signalman/tasks/<id>/brief.md` in your main folder, and gives the child its full path. It holds:
 
 - the ticket link and which ticket system to read it through;
-- the scope and the approach, as you agreed them in `DISCUSS TASK`;
+- the scope and the approach, from the [decision note](glossary.md#decision-note) you approved in `DISCUSS TASK`;
+- your profile's "How we work" section: what you decided once for every ticket;
 - what not to touch, and when to stop and ask;
 - where to work: the branch name, the integration branch, the parent's folder (read only);
 - your project's rule files, the checks to run, and the child's standing permissions (from your [profile](profile.md));

@@ -17,6 +17,7 @@
 <text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
 <text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
 <rect x="12" y="132" width="266" height="46" rx="8" fill="#e8e5da"/><text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="600">Signalman parent · my-app</text><text x="24" y="170" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<rect x="12" y="186" width="266" height="46" rx="8" fill="none"/><text x="24" y="208" font-size="13" fill="#1f1e1b">💬 DISCUSSING · 86abc123_Fix log…</text><text x="24" y="224" font-size="11" fill="#6f6d66">planning session · sm-plan-86abc123</text>
 <rect x="330" y="416.0" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
 <text x="348" y="444.0" font-size="14" fill="#a3a199">Reply…</text>
 <rect x="344" y="456.0" width="132" height="22" rx="6" fill="#f4f2ec"/>
@@ -28,17 +29,14 @@
 <rect x="810" y="72" width="182" height="43" rx="14" fill="#efede5"/>
 <text x="826" y="98" font-size="14" fill="#1f1e1b"><tspan>DISCUSS TASK 86abc123</tspan></text>
 <rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#f3ebfd" stroke="#c2a3ee" stroke-width="1"/>
-<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
-<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSION</text>
-<text x="507" y="170" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
-<text x="394" y="189" font-size="13" fill="#5a2a9e"><tspan>Talking only. Nothing changes.</tspan></text>
+<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/></g>
+<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSING</text>
+<text x="505" y="170" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
+<text x="394" y="189" font-size="13" fill="#5a2a9e"><tspan>A planning session is open. Nothing in your project changes.</tspan></text>
 <line x1="394" y1="200" x2="976" y2="200" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="220" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Two ways to fix it; I suggest the first.</tspan></text>
-<text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>The ticket says Safari users are logged out after the sign-in redirect. The likely cause is</tspan></text>
-<text x="338" y="289.1" font-size="14" fill="#1f1e1b"><tspan>the cookie setting in </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan>. Two ways to fix it:</tspan></text>
-<text x="360" y="318.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">(a)</tspan><tspan> Change the cookie setting. Small. You can check it by logging in on Safari.</tspan></text>
-<text x="342" y="318.1" font-size="14" fill="#6f6d66">•</text>
-<text x="360" y="343.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">(b)</tspan><tspan> Move the redirect to the same site. Bigger.</tspan></text>
-<text x="342" y="343.1" font-size="14" fill="#6f6d66">•</text>
-<text x="338" y="374.1" font-size="14" fill="#1f1e1b"><tspan>I suggest (a). Nothing changed.</tspan></text>
+<text x="394" y="220" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Planning session started.</tspan></text>
+<text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>I started a planning session for this ticket: </tspan><tspan fill="#2563c9" text-decoration="underline">💬 DISCUSSING · 86abc123_Fix login on Safari</tspan></text>
+<text x="338" y="293.1" font-size="14" fill="#1f1e1b"><tspan>Talk it through there. It ends with a short decision note for you to approve.</tspan></text>
+<text x="338" y="318.1" font-size="14" fill="#1f1e1b"><tspan>Then come back here: I read only the note, and we start the work.</tspan></text>
+<text x="338" y="349.1" font-size="14" fill="#1f1e1b"><tspan>Nothing needed from me until then.</tspan></text>
 </svg>

@@ -6,6 +6,14 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- Lean parent mode, to save credits: `DISCUSS TASK` (or "Let's discuss …") now starts a planning session (`/signalman:planner`) that talks the ticket through, changes nothing, and ends with a short decision note you approve. The parent keeps only the note. New purple DISCUSSING banner (💬 in the sidebar), a decision note template, and a "How we work" section in the profile for standing decisions, which every brief carries. New guide page [Saving credits](guide/saving-credits.md), with pictures.
+
+### Changed
+
+- The parent is lean by default: short messages, facts instead of full diffs and logs, code reviews by a helper on a cheaper model, smaller models for simple tickets, and an offer to hand over to a fresh parent after each release. [Commands](guide/commands.md#discuss-task-id) and [Banners, sidebar and the steps of a ticket](guide/lifecycle.md) explain DISCUSSING. Existing profiles without "How we work" keep working: the brief then says "None yet."
+
 ## [0.5.1] - 2026-11-01
 
 ### Fixed
