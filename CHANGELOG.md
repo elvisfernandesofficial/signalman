@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- Quiet planning sessions. The parent detaches each planning session right after starting it, so your talk there never wakes the parent or lengthens its chat (measured in the app, `references/app-limits.md`). You close a discussion by typing the new `CLOSE DISCUSSION` in the planning session; it writes the decision note, you approve it, and it tells you to type `BEGIN TASK <id>` in the parent, which reads the note only then. A planning session draws a banner only twice: DISCUSSING on its first message, and the new purple DISCUSSION CLOSED when you close it; everything in between is plain text. The parent draws no banner in DISCUSSION mode, only the two STATE lines. [Commands](guide/commands.md#close-discussion), [Banners](guide/lifecycle.md) and [Saving credits](guide/saving-credits.md) match, with new pictures. A planning session started by 0.6.0 still works: its notes get a one-line answer and the parent reads its note at `BEGIN TASK`.
+
 ## [0.6.0] - 2026-11-01
 
 ### Added

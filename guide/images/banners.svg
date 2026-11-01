@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="1068" viewBox="0 0 820 1068" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
 <rect x="0.5" y="0.5" width="819" height="1067" rx="12" fill="#ffffff" stroke="#cfccc2"/>
 <rect x="20.5" y="20.5" width="779" height="99" rx="8" fill="#f3ebfd" stroke="#c2a3ee" stroke-width="1"/>
-<g transform="translate(36,34) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
-<text x="76" y="53" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSION</text>
-<text x="189" y="53" font-size="14" fill="#5a2a9e">no active task</text>
-<text x="76" y="72" font-size="13" fill="#5a2a9e"><tspan>Talking only. Nothing changes.</tspan></text>
+<g transform="translate(36,34) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/></g>
+<text x="76" y="53" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSING</text>
+<text x="187" y="53" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
+<text x="76" y="72" font-size="13" fill="#5a2a9e"><tspan>A planning session is open. Type CLOSE DISCUSSION there when you're done.</tspan></text>
 <line x1="76" y1="83" x2="784" y2="83" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="76" y="103" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> We agreed to fix the cookie setting.</tspan></text>
+<text x="76" y="103" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Planning session started.</tspan></text>
 <rect x="20.5" y="136.5" width="779" height="99" rx="8" fill="#f3ebfd" stroke="#c2a3ee" stroke-width="1"/>
-<g transform="translate(36,150) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><path d="M9.7 17h4.6"/></g>
-<text x="76" y="169" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSING</text>
-<text x="187" y="169" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
-<text x="76" y="188" font-size="13" fill="#5a2a9e"><tspan>A planning session is open. It ends with a decision note.</tspan></text>
+<g transform="translate(36,150) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4-4"/></g>
+<text x="76" y="169" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSION CLOSED</text>
+<text x="262" y="169" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
+<text x="76" y="188" font-size="13" fill="#5a2a9e"><tspan>Decision note approved. Next: BEGIN TASK 86abc123 in the parent.</tspan></text>
 <line x1="76" y1="199" x2="784" y2="199" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="76" y="219" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Waiting for you to approve the note.</tspan></text>
+<text x="76" y="219" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> You approved the note.</tspan></text>
 <rect x="20.5" y="252.5" width="779" height="99" rx="8" fill="#fbefd9" stroke="#e9a23b" stroke-width="1"/>
 <g transform="translate(36,266) scale(1.1)" fill="none" stroke="#7c4a06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/></g>
 <text x="76" y="285" font-size="16" font-weight="600" letter-spacing="0.6" fill="#7c4a06">IN PROGRESS</text>

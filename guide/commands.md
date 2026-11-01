@@ -14,6 +14,12 @@ You run Signalman by typing short commands to the [parent](glossary.md#parent) s
 | [`PAUSE TASK`](#pause-task-and-resume-task) | Pause the child | Yes: the child stops or holds |
 | [`RESUME TASK`](#pause-task-and-resume-task) | Let the child go on | Yes: the child goes on |
 
+One command goes in a [planning session](glossary.md#planning-session), not the parent:
+
+| Type this | What happens | Changes anything? |
+|---|---|---|
+| [`CLOSE DISCUSSION`](#close-discussion) | End the talk: the planning session writes the decision note for you to approve | No: only the note is written |
+
 Two more:
 
 - `/signalman:parent` wakes the parent without a command. It answers with the current [banner](glossary.md#banner).
@@ -29,17 +35,23 @@ Talk a ticket through before any work starts. **Nothing in your project changes.
 
 The parent doesn't hold the talk in its own chat. It starts a **[planning session](glossary.md#planning-session)** for it: a new session in the sidebar with a 💬 and a purple **DISCUSSING** banner. Click it and talk there. It reads the ticket and your code, suggests a way, and answers your questions.
 
+The talk is quiet: after its first message, the planning session answers in plain text, with no banner. And the parent hears nothing of it, so your messages there never wake the parent or make its chat longer.
+
 ![The parent answering DISCUSS TASK with a purple banner and a link to the new planning session](images/discuss-task.svg)
 
 *Illustration: the parent starts a planning session.*
 
-When you agree, the planning session writes a short **[decision note](glossary.md#decision-note)**: what you decided, why, how the work will go, and what is still open. Then it asks you to approve it:
+### CLOSE DISCUSSION
 
-![A planning session with a DISCUSSING banner, a decision note, and the question "Approve this decision note?" with the answers Approve and Change something](images/discuss-planning.svg)
+When you're done talking, type `CLOSE DISCUSSION` **in the planning session**. Only you can close it. The planning session then writes a short **[decision note](glossary.md#decision-note)**: what you decided, why, how the work will go, and what is still open. Then it asks you to approve it:
 
-*Illustration: the planning session ends with a note for you to approve.*
+![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a purple DISCUSSION CLOSED banner that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
 
-Pick **Approve**, or **Change something** and say what. Once you approve, go back to the parent: it reads only the note, sums it up in two or three lines, and asks whether to start the work (`BEGIN TASK`).
+*Illustration: you close the discussion, approve the note, and the planning session sends you back to the parent.*
+
+Pick **Approve**, or **Change something** and say what. Once you approve, the planning session shows a purple **DISCUSSION CLOSED** banner and tells you the next step: go back to the parent and type `BEGIN TASK <id>`. The parent reads only the note, sums it up in two or three lines, and starts the work.
+
+If you type `BEGIN TASK` before closing, the parent starts nothing and tells you to close the discussion first.
 
 Why a separate session? Every message you send makes the parent re-read its whole chat. A long talk there makes every later message cost more. See [Saving credits](saving-credits.md).
 
@@ -129,7 +141,7 @@ If the child session is gone (archived or deleted), the parent says so and offer
 
 ### How every answer starts
 
-Every answer from the parent starts with a banner, then two lines like these, then what it needs from you (or "Nothing needed from you."):
+Every answer from the parent starts with a banner, then two lines like these, then what it needs from you (or "Nothing needed from you."). The one exception is plain talk with no ticket under way (DISCUSSION): then you get just the two lines, no banner.
 
 ```
 STATE  86abc123 · Fix login on Safari
@@ -140,7 +152,7 @@ See [Banners, sidebar and the steps of a ticket](lifecycle.md).
 
 ### What each command does in detail
 
-**`DISCUSS TASK`** starts a planning session in its own [worktree](glossary.md#worktree), named `sm-plan-86abc123` and titled `💬 DISCUSSING · 86abc123_Fix login on Safari`. The planning session changes no code, settings or tickets; the only file it writes is `.claude/signalman/tasks/86abc123/decision.md`. When it ends, the parent reads that note, not the talk, and adds anything you decided for every ticket to your [profile](profile.md)'s "How we work" section (it shows you the lines). The brief for the child is then built from the note.
+**`DISCUSS TASK`** starts a planning session in its own [worktree](glossary.md#worktree), named `sm-plan-86abc123` and titled `💬 DISCUSSING · 86abc123_Fix login on Safari`. The planning session changes no code, settings or tickets; the only file it writes is `.claude/signalman/tasks/86abc123/decision.md`, after you type `CLOSE DISCUSSION`. Right after starting it, the parent *detaches* it (the app's "Detach to top level"): the planning session stops being nested under the parent in the sidebar, and the app stops telling the parent each time it answers you. At `BEGIN TASK`, the parent reads the note, not the talk, renames the planning session `💬 CLOSED · 86abc123_Fix login on Safari`, and adds anything you decided for every ticket to your [profile](profile.md)'s "How we work" section (it shows you the lines). The brief for the child is then built from the note.
 
 **`BEGIN TASK`** works only on these exact words, typed by you: the app only lets a chat start a session in a turn you typed yourself. The parent:
 
