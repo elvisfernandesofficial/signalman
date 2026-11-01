@@ -12,7 +12,7 @@ Written by `/signalman:setup`. Everything specific to this project lives here, n
 
 - Integration branch: <e.g. dev, or main when there is only one>
 - Production branch: <e.g. stable, main, or none>
-- Ticket branch pattern: <e.g. feat/{id}_{Short-name}>
+- Ticket branch pattern: <e.g. feat/{id}_{Short-name}; ticket/{id}-{short-name} when the project has no rule>
 - Pull requests: <yes, through gh | no, local merges>
 
 ## Checks before a merge
@@ -33,8 +33,17 @@ Written by `/signalman:setup`. Everything specific to this project lives here, n
 
 ## Standing permissions (children may, without asking)
 
+With pull requests (`yes, through gh`):
+
 - Push to their own ticket branch
 - Open a pull request into the integration branch
+
+With local merges (`no, local merges`), instead:
+
+- Commit to their own ticket branch
+
+Keep the form that fits, then add any more:
+
 - <more>
 
 ## Authority
