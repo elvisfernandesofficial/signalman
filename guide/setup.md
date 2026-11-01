@@ -63,7 +63,7 @@ Run `/signalman:setup` again whenever your branches, checks or ticket list chang
 
 ## What setup writes
 
-Everything goes into `.claude/signalman/` in your project's main folder:
+Everything goes into `.claude/signalman/` in your project's main folder: the folder you cloned, not a worktree. Signalman finds it from `git rev-parse --git-common-dir`, so every session, in the main folder or in a worktree, points at the same place. It never goes inside a worktree, because the app deletes a worktree's files when it archives the session, and Signalman's state would go with them.
 
 | File | What it holds |
 |---|---|

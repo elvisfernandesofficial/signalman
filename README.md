@@ -17,7 +17,7 @@ Status: early development, private. Design notes: [docs/handover.md](docs/handov
 ## Install
 
 ```bash
-claude plugin marketplace add <owner>/signalman
+claude plugin marketplace add elvisfernandesofficial/signalman
 ```
 
 ```bash
