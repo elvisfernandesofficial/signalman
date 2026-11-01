@@ -10,6 +10,7 @@ Status: early development, private. Design notes: [docs/handover.md](docs/handov
 
 - The Claude desktop app, Code tab.
 - A git repository with at least one commit.
+- Setup and the parent run in a session opened on the project's **main folder**, with the app's worktree option off. In a worktree session the app blocks writes to the main folder and will not move the session there, so Signalman stops at once and tells you how to start the right session.
 - For ClickUp: the ClickUp connector, connected in the app.
 - While the repository is private: git access to it on your machine (`gh auth login`, then `gh auth setup-git`, or an SSH key).
 
@@ -27,8 +28,8 @@ Then open a new session: plugins load when a session starts.
 
 ## Use
 
-1. In your project, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
-2. In the session that will be the parent, type `/signalman:parent`, or just type one of the commands below: either way loads the parent's instructions.
+1. Start a session on your project's main folder, with the worktree option off. There, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
+2. In the session that will be the parent (also on the main folder, not a worktree), type `/signalman:parent`, or just type one of the commands below: either way loads the parent's instructions.
 3. Talk to the parent with these commands:
 
 | Command | Meaning |
