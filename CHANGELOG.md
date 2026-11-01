@@ -10,6 +10,11 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 - Two guide pages, with mock-up pictures: [Updating](guide/updating.md) (which version you have, the two update commands, update between tickets, your project's files are kept) and [Coming from another setup?](guide/switching-to-signalman.md) (start a new parent instead of converting an old manager chat, and take a handover through a `handover.md` that setup reads). `CLAUDE.md` gains a release rule: a release never breaks a project's existing `.claude/signalman/` files.
 
+### Changed
+
+- Simpler setup for people new to git: "None (local files only)" comes first and is recommended; setup offers to make the folder a git repository (with a first commit) instead of stopping; without a signed-in GitHub CLI it offers local merges; it asks once for a handover file from an earlier setup; new profiles use the tone "plain everyday words".
+- Every NOT LIVE / BLOCKED message ends with one clear next step, and setup and TASK STATUS say once when a newer Signalman is out, with the two update commands (`references/updates.md`). The quick start, setup and troubleshooting pages explain each, with a new picture of the repository offer.
+
 ## [0.4.1] - 2026-11-01
 
 ### Added

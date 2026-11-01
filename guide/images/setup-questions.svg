@@ -43,12 +43,12 @@
 <rect x="354" y="330.0" width="622" height="44" rx="8" fill="#fdf3ee" stroke="#d97757"/>
 <circle cx="374" cy="352.0" r="7" fill="none" stroke="#d97757" stroke-width="1.5"/>
 <circle cx="374" cy="352.0" r="3.5" fill="#d97757"/>
-<text x="392" y="350.0" font-size="14" font-weight="600" fill="#1f1e1b">ClickUp</text>
-<text x="392" y="366.0" font-size="12" fill="#6f6d66">Read and update tickets in a ClickUp list, through the ClickUp connector</text>
+<text x="392" y="350.0" font-size="14" font-weight="600" fill="#1f1e1b">None (local files only) (Recommended)</text>
+<text x="392" y="366.0" font-size="12" fill="#6f6d66">Tickets are small text files on this computer. The simplest.</text>
 <rect x="354" y="382.0" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
 <circle cx="374" cy="404.0" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
-<text x="392" y="402.0" font-size="14" font-weight="600" fill="#1f1e1b">None (local files only)</text>
-<text x="392" y="418.0" font-size="12" fill="#6f6d66">Keep tickets as small text files in this project, on this computer</text>
+<text x="392" y="402.0" font-size="14" font-weight="600" fill="#1f1e1b">ClickUp</text>
+<text x="392" y="418.0" font-size="12" fill="#6f6d66">Read and update tickets in a ClickUp list, through the ClickUp connector</text>
 <rect x="354" y="434.0" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
 <circle cx="374" cy="456.0" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
 <text x="392" y="454.0" font-size="14" font-weight="600" fill="#1f1e1b">Other</text>

@@ -7,8 +7,9 @@ From nothing to your first finished ticket in about five minutes (plus however l
 You need:
 
 - **The Claude desktop app**, with its **Code** tab.
-- **A project that is a git [repository](glossary.md#repository)** with at least one saved [commit](glossary.md#commit). Not sure? Open a normal session on your project in the app and ask: *"Is this folder a git repository with at least one commit? If not, make it one."*
-- **The GitHub CLI, signed in**, if your project lives on GitHub. Again, you can ask Claude: *"Is the GitHub CLI installed and signed in?"*
+- **A folder with your project in it.** If it isn't a git [repository](glossary.md#repository) yet, Signalman offers to make it one in step 4. You just say yes.
+
+That's all. The GitHub CLI is optional: without it, Signalman puts finished work into your project on your computer instead of through GitHub.
 
 Steps 1 and 2 happen in a [terminal](glossary.md#terminal). On Windows, open the Start menu and type **Terminal**. On a Mac, press Cmd+Space and type **Terminal**.
 
@@ -57,11 +58,17 @@ Type:
 /signalman:setup
 ```
 
-Signalman looks at your project, tells you what it found, and asks which ticket system you use. The simplest answer is **None (local files only)**: your tickets are then small text files on your computer. Pick **ClickUp** if your tickets are there and the ClickUp connector is connected in the app.
+Signalman looks at your project, tells you what it found, and asks a question or two. For each one, the first answer, marked **(Recommended)**, is the simple choice: just pick it.
+
+- **Which ticket system?** Pick **None (local files only) (Recommended)**: your tickets are then small text files on your computer. Pick **ClickUp** only if your tickets are there and the ClickUp connector is connected in the app.
+- **Make this folder a git repository?** Only asked if it isn't one yet. Pick **Yes**.
+- **A handover file from an earlier setup?** Pick **No**, unless you have one.
 
 ![Setup listing what it found and asking which ticket system the project uses](images/setup-questions.svg)
 
 *Illustration: setup's question about the ticket system.*
+
+If something goes wrong later, Signalman shows a red banner, and its last line always says what to do next.
 
 ## 5. Write your first ticket
 
