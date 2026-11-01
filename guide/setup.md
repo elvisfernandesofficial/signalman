@@ -4,7 +4,9 @@ You set Signalman up once per project. It takes a minute: Signalman looks at you
 
 ## 1. Open the right session
 
-Setup must run in a [session](glossary.md#session) on your project's **[main folder](glossary.md#main-folder)**, with the **worktree option off**:
+Setup must run in a [session](glossary.md#session) on your project's **[main folder](glossary.md#main-folder)**, with the **worktree option off**.
+
+If the session you're in already is one, just use it: any such session can be the parent. Otherwise, start one:
 
 1. In the Claude app, open the **Code** tab and start a new session.
 2. Pick your project's own folder, for example `C:\work\my-app`. Not a folder inside `.claude\worktrees\`.

@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- The quick start and setup say the session you are in can be the parent when it is on the main folder with the worktree option off.
+
 ## [0.4.0] - 2026-11-01
 
 ### Changed
