@@ -55,6 +55,8 @@ A marketplace added from a local path loads the plugin in place: edits apply at 
 
 Ticket branches merge into `dev`. A release is a pull request from `dev` into `main`, and `main` is what users install. Versions follow semantic versioning, below `1.0.0` while the repository is private, `1.0.0` at public launch (D-21). Only a release changes `version`; children never do.
 
+A release never breaks the files a project already has in `.claude/signalman/` (profile, state files, tickets, reports). If a release changes their shape, the skills still read the old shape, and the version's `CHANGELOG.md` section says so.
+
 Below, `X.Y.Z` is the new version. Work in a worktree of your own, never in `C:\work\signalman` (the plugin loads from there, D-20).
 
 The first release, 0.1.0, starts at step 6: `plugin.json` already says `0.1.0` and `CHANGELOG.md` already has its dated section.
