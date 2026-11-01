@@ -1,0 +1,27 @@
+# Changelog
+
+What changed in each version of the Signalman plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): below 1.0.0 while the plugin is private, 1.0.0 at public launch.
+
+Every ticket adds a line under **Unreleased**. A release moves those lines into a dated version section.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-01
+
+The first version: a parent session that runs a project's tickets, one child session per ticket, and the owner's approval at every gate.
+
+### Added
+
+- Four skills, run as `/signalman:<name>`:
+  - `parent`: the project manager. Talks tickets through, starts one child per ticket, checks every claim against git and the pull request, asks the owner at each gate, and shows the state as a coloured banner and a sidebar title. Starts with `/signalman:parent` or a command word (`DISCUSS TASK`, `BEGIN TASK`, `TASK STATUS`, `REVIEW TASK`, `REQUEST CHANGES`, `APPROVE TASK`, `BEGIN NEXT TASK`, `PAUSE TASK`, `RESUME TASK`) (D-19).
+  - `child`: does one ticket on its own branch, following the parent's brief, and reports with real evidence.
+  - `setup`: asks which ticket system the project uses, fills a project profile, and creates the git-excluded `.claude/signalman/` state folder.
+  - `status`: shows where things stand without changing anything.
+- References: the shared rules, the authority table, the report contract, and the app limits found so far.
+- Templates: status banner, brief, progress, final report, project profile, and the state files (`active-task.json`, `completed-tasks.json`, `session-registry.json`).
+- Ticket-system adapters: the five-action contract, ClickUp, and "none".
+- Every child gets its own worktree, cut from the integration branch, so children never overwrite each other's files or switch the branch a plugin loads from (D-20).
+- The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
+
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.1.0...dev
+[0.1.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.1.0
