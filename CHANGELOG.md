@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Fixed
+
+- Setup in an empty folder: the first commit uses `--allow-empty` when nothing is staged, and the `/.claude/signalman/` exclude line is written right after `git init`, before anything is added, so an existing state folder is never committed. Setup's findings are in plain words, it suggests `ticket/{id}-{short-name}` when a project has no branch rule, and the profile's standing permissions fit local merges ("Commit to their own ticket branch") as well as pull requests. [Set up a project](guide/setup.md) and its picture match.
+
 ## [0.5.0] - 2026-11-01
 
 ### Added

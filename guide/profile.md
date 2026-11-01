@@ -165,7 +165,7 @@ When something goes wrong and you never want it again, add a dated line here. Th
 - **Rule files:** where your rules live. Every brief tells the child to read them first; where they and the brief disagree, your rules win and the child says so in its report.
 - **Also:** anything agents tend to miss.
 
-**Standing permissions** go into every brief. A child can't take an approval relayed from another session unless its brief says how approvals arrive, so what it may do without asking must be written down here.
+**Standing permissions** go into every brief. A child can't take an approval relayed from another session unless its brief says how approvals arrive, so what it may do without asking must be written down here. The example above is for a project that uses pull requests. If finished work is merged on your computer instead (no GitHub), setup writes just one line: "Commit to their own ticket branch".
 
 **Tone:** `plain everyday words` is the default for new profiles. Older profiles keep what they say.
 
