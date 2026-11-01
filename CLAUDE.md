@@ -37,6 +37,8 @@ claude plugin validate . --strict
 claude plugin validate ./plugins/signalman --strict
 ```
 
+CI (`.github/workflows/validate.yml`) runs the same two commands on every pull request into `dev` and `main`, as the `validate` check.
+
 ## Trying it locally
 
 ```bash
