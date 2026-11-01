@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect width="1040" height="680" rx="12" fill="#faf9f5" stroke="#cfccc2"/>
+<path d="M0.5 44V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V44Z" fill="#efede5"/>
+<line x1="0" y1="44" x2="1040" y2="44" stroke="#e3e0d6"/>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#1f1e1b">Claude</text>
+<text x="416.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Chat</text>
+<text x="488.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Cowork</text>
+<rect x="564.0" y="10" width="56" height="25" rx="7" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="576.0" y="27" font-size="13" fill="#1f1e1b" font-weight="600">Code</text>
+<text x="944" y="28" font-size="13" fill="#6f6d66">—</text>
+<text x="976" y="28" font-size="13" fill="#6f6d66">▢</text>
+<text x="1008" y="28" font-size="13" fill="#6f6d66">✕</text>
+<rect x="0.5" y="44.5" width="290" height="635" fill="#f3f1ea"/>
+<path d="M0.5 668A11.5 11.5 0 0 0 12 680H290V660" fill="#f3f1ea"/>
+<line x1="290.5" y1="44" x2="290.5" y2="680" stroke="#e3e0d6"/>
+<rect x="14" y="60" width="262" height="34" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
+<text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
+<rect x="12" y="132" width="266" height="46" rx="8" fill="#e8e5da"/><text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="600">Set up Signalman</text><text x="24" y="170" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<rect x="330" y="588.0" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<text x="348" y="616.0" font-size="14" fill="#a3a199">Reply…</text>
+<rect x="344" y="628.0" width="132" height="22" rx="6" fill="#f4f2ec"/>
+<text x="354" y="643.0" font-size="12" fill="#6f6d66">▣ C:\work\my-app</text>
+<rect x="486" y="628.0" width="118" height="22" rx="6" fill="#f4f2ec"/>
+<text x="496" y="643.0" font-size="12" fill="#6f6d66">Worktree: off</text>
+<circle cx="974" cy="638.0" r="13" fill="#d97757"/>
+<path d="M974 644.0V632.0M969 637.0L974 632.0L979 637.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="846" y="72" width="146" height="43" rx="14" fill="#efede5"/>
+<text x="862" y="98" font-size="14" fill="#1f1e1b"><tspan>/signalman:setup</tspan></text>
+<text x="338" y="152.1" font-size="14" fill="#1f1e1b"><tspan>Here is what I found in your project:</tspan></text>
+<text x="360" y="181.1" font-size="14" fill="#1f1e1b"><tspan>Integration branch: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">dev</tspan><tspan> (found in CLAUDE.md)</tspan></text>
+<text x="342" y="181.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="206.1" font-size="14" fill="#1f1e1b"><tspan>Production branch: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">main</tspan><tspan> (found in CLAUDE.md)</tspan></text>
+<text x="342" y="206.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="231.1" font-size="14" fill="#1f1e1b"><tspan>Checks before a merge: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm test</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm run lint</tspan><tspan> (found in .github/workflows/ci.yml)</tspan></text>
+<text x="342" y="231.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="256.1" font-size="14" fill="#1f1e1b"><tspan>Ticket branches: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">feat/{id}_{Short-name}</tspan><tspan> (guess)</tspan></text>
+<text x="342" y="256.1" font-size="14" fill="#6f6d66">•</text>
+<rect x="338" y="278.0" width="654" height="266" rx="12" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<rect x="354" y="294.0" width="69" height="22" rx="11" fill="#e8e5da"/>
+<text x="364" y="309.0" font-size="12" fill="#6f6d66">Tickets</text>
+<text x="437" y="310.0" font-size="15" font-weight="600" fill="#1f1e1b">Which ticket system does this project use?</text>
+<rect x="354" y="330.0" width="622" height="44" rx="8" fill="#fdf3ee" stroke="#d97757"/>
+<circle cx="374" cy="352.0" r="7" fill="none" stroke="#d97757" stroke-width="1.5"/>
+<circle cx="374" cy="352.0" r="3.5" fill="#d97757"/>
+<text x="392" y="350.0" font-size="14" font-weight="600" fill="#1f1e1b">ClickUp</text>
+<text x="392" y="366.0" font-size="12" fill="#6f6d66">Read and update tickets in a ClickUp list, through the ClickUp connector</text>
+<rect x="354" y="382.0" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<circle cx="374" cy="404.0" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
+<text x="392" y="402.0" font-size="14" font-weight="600" fill="#1f1e1b">None (local files only)</text>
+<text x="392" y="418.0" font-size="12" fill="#6f6d66">Keep tickets as small text files in this project, on this computer</text>
+<rect x="354" y="434.0" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<circle cx="374" cy="456.0" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
+<text x="392" y="454.0" font-size="14" font-weight="600" fill="#1f1e1b">Other</text>
+<text x="392" y="470.0" font-size="12" fill="#6f6d66">Type your own answer</text>
+<rect x="880" y="490.0" width="96" height="32" rx="8" fill="#1f1e1b"/>
+<text x="928" y="511.0" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Submit</text>
+</svg>

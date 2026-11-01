@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="508" viewBox="0 0 1040 508" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect width="1040" height="508" rx="12" fill="#faf9f5" stroke="#cfccc2"/>
+<path d="M0.5 44V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V44Z" fill="#efede5"/>
+<line x1="0" y1="44" x2="1040" y2="44" stroke="#e3e0d6"/>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#1f1e1b">Claude</text>
+<text x="416.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Chat</text>
+<text x="488.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Cowork</text>
+<rect x="564.0" y="10" width="56" height="25" rx="7" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="576.0" y="27" font-size="13" fill="#1f1e1b" font-weight="600">Code</text>
+<text x="944" y="28" font-size="13" fill="#6f6d66">—</text>
+<text x="976" y="28" font-size="13" fill="#6f6d66">▢</text>
+<text x="1008" y="28" font-size="13" fill="#6f6d66">✕</text>
+<rect x="0.5" y="44.5" width="290" height="463" fill="#f3f1ea"/>
+<path d="M0.5 496A11.5 11.5 0 0 0 12 508H290V488" fill="#f3f1ea"/>
+<line x1="290.5" y1="44" x2="290.5" y2="508" stroke="#e3e0d6"/>
+<rect x="14" y="60" width="262" height="34" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
+<text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
+<rect x="12" y="132" width="266" height="46" rx="8" fill="#e8e5da"/><text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="600">Signalman parent · my-app</text><text x="24" y="170" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<rect x="330" y="416.0" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<text x="348" y="444.0" font-size="14" fill="#a3a199">Reply…</text>
+<rect x="344" y="456.0" width="132" height="22" rx="6" fill="#f4f2ec"/>
+<text x="354" y="471.0" font-size="12" fill="#6f6d66">▣ C:\work\my-app</text>
+<rect x="486" y="456.0" width="118" height="22" rx="6" fill="#f4f2ec"/>
+<text x="496" y="471.0" font-size="12" fill="#6f6d66">Worktree: off</text>
+<circle cx="974" cy="466.0" r="13" fill="#d97757"/>
+<path d="M974 472.0V460.0M969 465.0L974 460.0L979 465.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="810" y="72" width="182" height="43" rx="14" fill="#efede5"/>
+<text x="826" y="98" font-size="14" fill="#1f1e1b"><tspan>DISCUSS TASK 86abc123</tspan></text>
+<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#e7f0fa" stroke="#8db6e4" stroke-width="1"/>
+<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#164a7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
+<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#164a7e">DISCUSSION</text>
+<text x="507" y="170" font-size="14" fill="#164a7e">86abc123 · Fix login on Safari</text>
+<text x="394" y="189" font-size="13" fill="#164a7e"><tspan>Talking only. Nothing changes.</tspan></text>
+<line x1="394" y1="200" x2="976" y2="200" stroke="#164a7e" stroke-opacity="0.45" stroke-width="0.7"/>
+<text x="394" y="220" font-size="13" fill="#164a7e"><tspan font-weight="600">Latest:</tspan><tspan> Two ways to fix it; I suggest the first.</tspan></text>
+<text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>The ticket says Safari users are logged out after the sign-in redirect. The likely cause is</tspan></text>
+<text x="338" y="289.1" font-size="14" fill="#1f1e1b"><tspan>the cookie setting in </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan>. Two ways to fix it:</tspan></text>
+<text x="360" y="318.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">(a)</tspan><tspan> Change the cookie setting. Small. You can check it by logging in on Safari.</tspan></text>
+<text x="342" y="318.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="343.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">(b)</tspan><tspan> Move the redirect to the same site. Bigger.</tspan></text>
+<text x="342" y="343.1" font-size="14" fill="#6f6d66">•</text>
+<text x="338" y="374.1" font-size="14" fill="#1f1e1b"><tspan>I suggest (a). Nothing changed.</tspan></text>
+</svg>

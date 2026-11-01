@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="406" viewBox="0 0 900 406" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="899" height="405" rx="10" fill="#ffffff" stroke="#9c998f"/>
+<path d="M0.5 40V10.5A10 10 0 0 1 10.5 0.5H889.5A10 10 0 0 1 899.5 10.5V40Z" fill="#efede5"/>
+<text x="18" y="25" font-size="13" fill="#6f6d66">T-001.md — C:\work\my-app\.claude\signalman\tickets</text>
+<text x="804" y="26" font-size="13" fill="#6f6d66">—</text>
+<text x="836" y="26" font-size="13" fill="#6f6d66">▢</text>
+<text x="868" y="26" font-size="13" fill="#6f6d66">✕</text>
+<text x="22" y="64" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve"># T-001 · Show the version in the footer</text>
+<text x="22" y="85" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="106" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Status: open</text>
+<text x="22" y="126" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Created: 2026-11-01</text>
+<text x="22" y="147" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Parent: none</text>
+<text x="22" y="168" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Pull request: none</text>
+<text x="22" y="189" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="210" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Description</text>
+<text x="22" y="230" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="251" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">The footer should show the app's version from package.json.</text>
+<text x="22" y="272" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Done when the footer on every page shows the same number as package.json.</text>
+<text x="22" y="293" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="314" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#9a3b1e" xml:space="preserve">## Comments</text>
+<text x="22" y="334" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="22" y="355" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">- 2026-11-01: Agreed in discussion: right-aligned, grey.</text>
+</svg>

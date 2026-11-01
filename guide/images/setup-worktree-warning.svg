@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="534" viewBox="0 0 1040 534" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect width="1040" height="534" rx="12" fill="#faf9f5" stroke="#cfccc2"/>
+<path d="M0.5 44V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V44Z" fill="#efede5"/>
+<line x1="0" y1="44" x2="1040" y2="44" stroke="#e3e0d6"/>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#1f1e1b">Claude</text>
+<text x="416.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Chat</text>
+<text x="488.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Cowork</text>
+<rect x="564.0" y="10" width="56" height="25" rx="7" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="576.0" y="27" font-size="13" fill="#1f1e1b" font-weight="600">Code</text>
+<text x="944" y="28" font-size="13" fill="#6f6d66">—</text>
+<text x="976" y="28" font-size="13" fill="#6f6d66">▢</text>
+<text x="1008" y="28" font-size="13" fill="#6f6d66">✕</text>
+<rect x="0.5" y="44.5" width="290" height="489" fill="#f3f1ea"/>
+<path d="M0.5 522A11.5 11.5 0 0 0 12 534H290V514" fill="#f3f1ea"/>
+<line x1="290.5" y1="44" x2="290.5" y2="534" stroke="#e3e0d6"/>
+<rect x="14" y="60" width="262" height="34" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
+<text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
+<rect x="12" y="132" width="266" height="46" rx="8" fill="#e8e5da"/><text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="600">brave-curie-1a2b3c</text><text x="24" y="170" font-size="11" fill="#6f6d66">my-app\.claude\worktrees\…</text>
+<rect x="330" y="442.0" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<text x="348" y="470.0" font-size="14" fill="#a3a199">Reply…</text>
+<rect x="344" y="482.0" width="391" height="22" rx="6" fill="#f4f2ec"/>
+<text x="354" y="497.0" font-size="12" fill="#6f6d66">▣ C:\work\my-app\.claude\worktrees\brave-curie-1a2b3c</text>
+<rect x="745" y="482.0" width="118" height="22" rx="6" fill="#f4f2ec"/>
+<text x="755" y="497.0" font-size="12" fill="#6f6d66">Worktree: on</text>
+<circle cx="974" cy="492.0" r="13" fill="#d97757"/>
+<path d="M974 498.0V486.0M969 491.0L974 486.0L979 491.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="846" y="72" width="146" height="43" rx="14" fill="#efede5"/>
+<text x="862" y="98" font-size="14" fill="#1f1e1b"><tspan>/signalman:setup</tspan></text>
+<text x="338" y="152.1" font-size="14" fill="#1f1e1b"><tspan>This session runs in a worktree (</tspan></text>
+<text x="338" y="173.1" font-size="14" fill="#1f1e1b"><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">C:\work\my-app\.claude\worktrees\brave-curie-1a2b3c</tspan><tspan>), not in the project's main</tspan></text>
+<text x="338" y="194.1" font-size="14" fill="#1f1e1b"><tspan>folder (</tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">C:\work\my-app</tspan><tspan>). Signalman's setup and parent must run in the main folder. The</tspan></text>
+<text x="338" y="215.1" font-size="14" fill="#1f1e1b"><tspan>app will not let this session write there or move there, so you need to start one yourself:</tspan></text>
+<text x="360" y="244.1" font-size="14" fill="#1f1e1b"><tspan>In the Claude desktop app, start a new session in the Code tab.</tspan></text>
+<text x="342" y="244.1" font-size="14" fill="#6f6d66">1.</text>
+<text x="360" y="269.1" font-size="14" fill="#1f1e1b"><tspan>Pick the folder </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">C:\work\my-app</tspan><tspan>.</tspan></text>
+<text x="342" y="269.1" font-size="14" fill="#6f6d66">2.</text>
+<text x="360" y="294.1" font-size="14" fill="#1f1e1b"><tspan>Make sure the worktree option is off.</tspan></text>
+<text x="342" y="294.1" font-size="14" fill="#6f6d66">3.</text>
+<text x="360" y="319.1" font-size="14" fill="#1f1e1b"><tspan>In that session, type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">/signalman:setup</tspan><tspan>.</tspan></text>
+<text x="342" y="319.1" font-size="14" fill="#6f6d66">4.</text>
+<text x="338" y="350.1" font-size="14" fill="#1f1e1b"><tspan>Meanwhile this session can still run </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">/signalman:setup --show</tspan><tspan>, which only reads and</tspan></text>
+<text x="338" y="371.1" font-size="14" fill="#1f1e1b"><tspan>writes nothing.</tspan></text>
+<text x="338" y="400.1" font-size="14" fill="#6f6d66"><tspan font-weight="600">Nothing was changed.</tspan></text>
+</svg>
