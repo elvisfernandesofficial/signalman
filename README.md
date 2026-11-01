@@ -28,6 +28,8 @@ Then open a new session: plugins load when a session starts.
 
 ## Use
 
+The full walk-through is in the [user guide](guide/README.md), starting with [your first ticket](guide/first-ticket.md). In short:
+
 1. Start a session on your project's main folder, with the worktree option off. There, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
 2. In the session that will be the parent (also on the main folder, not a worktree), type `/signalman:parent`, or just type one of the commands below: either way loads the parent's instructions.
 3. Talk to the parent with these commands:
@@ -42,6 +44,24 @@ Then open a new session: plugins load when a session starts.
 | `APPROVE TASK` | Approve. The parent may then merge, promote and close the ticket, as far as your words go. |
 | `BEGIN NEXT TASK` | Start the next ticket. |
 | `PAUSE TASK` / `RESUME TASK` | Pause or resume the child. |
+
+Each command, with an example: [guide/commands.md](guide/commands.md).
+
+## Documentation
+
+- [User guide index](guide/README.md)
+- [Install, update and uninstall](guide/install.md)
+- [Set up a project](guide/setup.md)
+- [Commands](guide/commands.md)
+- [The lifecycle, banners and sidebar](guide/lifecycle.md)
+- [Your first ticket, start to finish](guide/first-ticket.md)
+- [The project profile](guide/profile.md)
+- [Child sessions](guide/children.md)
+- [Ticket systems](guide/tickets.md)
+- [Versions and releases](guide/releases.md)
+- [Troubleshooting](guide/troubleshooting.md)
+- [Limits](guide/limits.md)
+- [FAQ](guide/faq.md)
 
 ## Versions and updates
 
@@ -75,4 +95,4 @@ docs/          design notes (not shipped)
 
 ## Limits
 
-See [docs/limits.md](docs/limits.md).
+See [guide/limits.md](guide/limits.md).

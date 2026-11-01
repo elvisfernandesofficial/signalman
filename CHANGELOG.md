@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- A user guide in `guide/`: install, setup, every command with an example, the lifecycle with its banners and sidebar dots, a first ticket end to end, the profile field by field, child sessions, ticket systems, releases, troubleshooting, limits and an FAQ. The README links each page.
+
 ### Changed
 
 - The state folder `.claude/signalman/` is always in the project's main folder, found from `git rev-parse --git-common-dir`, never inside a worktree, where it would be lost when the worktree is archived. Defined once in `references/rules.md`; every skill and the brief template point to it (D-22).
