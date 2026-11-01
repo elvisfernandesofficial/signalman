@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="531" viewBox="0 0 900 531" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="899" height="530" rx="10" fill="#ffffff" stroke="#9c998f"/>
+<path d="M0.5 76V10.5A10 10 0 0 1 10.5 0.5H889.5A10 10 0 0 1 899.5 10.5V76Z" fill="#efede5"/>
+<rect x="16" y="10" width="220" height="26" rx="7" fill="#ffffff"/>
+<text x="28" y="28" font-size="12" fill="#1f1e1b">Release Signalman 0.3.0</text>
+<rect x="16" y="42" width="868" height="26" rx="13" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="32" y="60" font-size="12" fill="#6f6d66">github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.3.0</text>
+<text x="40" y="112" font-size="13" fill="#6f6d66">elvisfernandesofficial / signalman  ›  Releases</text>
+<rect x="40" y="132" width="820" height="371" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="64" y="176" font-size="26" font-weight="600" fill="#1f1e1b">Signalman 0.3.0</text>
+<rect x="290" y="156" width="56" height="24" rx="12" fill="none" stroke="#3fa34d"/>
+<text x="318" y="173" font-size="12" fill="#2f7a3a" text-anchor="middle">Latest</text>
+<text x="64" y="206" font-size="13" fill="#6f6d66">⌂ signalman--v0.3.0     ●  released on 1 Nov 2026</text>
+<line x1="40" y1="226" x2="860" y2="226" stroke="#e3e0d6"/>
+<text x="64" y="255.4" font-size="18" fill="#1f1e1b"><tspan font-weight="600">Added</tspan></text>
+<text x="86" y="286.1" font-size="14" fill="#1f1e1b"><tspan>A checks contract: before a merge the parent confirms the checks passed on the exact latest commit, from</tspan></text>
+<text x="86" y="307.1" font-size="14" fill="#1f1e1b"><tspan>the source the profile names (</tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">local</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">github</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">local + github</tspan><tspan> or </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">none</tspan><tspan>), and records the result in</tspan></text>
+<text x="86" y="328.1" font-size="14" fill="#1f1e1b"><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">checks.json</tspan><tspan>.</tspan></text>
+<text x="68" y="286.1" font-size="14" fill="#6f6d66">•</text>
+<text x="86" y="353.1" font-size="14" fill="#1f1e1b"><tspan>Setup suggests a source; "no checks reported" never counts as a pass.</tspan></text>
+<text x="68" y="353.1" font-size="14" fill="#6f6d66">•</text>
+<text x="64" y="389.2" font-size="15" fill="#1f1e1b"><tspan font-weight="600">Assets</tspan><tspan>  2</tspan></text>
+<rect x="64" y="403.5" width="772" height="36" rx="6" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="78" y="426.5" font-size="13" fill="#2563c9">Source code (zip)</text>
+<rect x="64" y="447.5" width="772" height="36" rx="6" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="78" y="470.5" font-size="13" fill="#2563c9">Source code (tar.gz)</text>
+</svg>

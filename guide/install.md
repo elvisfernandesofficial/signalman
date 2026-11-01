@@ -2,16 +2,16 @@
 
 ## What you need
 
-- **The Claude desktop app**, with its **Code** tab. Signalman uses the app's own tools to start sessions, draw banners and set sidebar titles, so it does not work in a plain terminal yet (see [Limits](limits.md)).
-- **The `claude` command** in a terminal, to add and update the plugin. It comes with Claude Code.
-- **A git repository with at least one commit** for each project you want to run with Signalman.
-- **The GitHub CLI (`gh`)**, signed in, if your project uses pull requests. Children open pull requests with it, and the parent checks them with it.
-- **For ClickUp:** the ClickUp connector, connected in the app. Signalman never asks for a ClickUp token; the connector holds its own sign-in. Without a ticket system you need nothing extra (see [Ticket systems](tickets.md)).
-- **While the Signalman repository is private:** git access to it on your machine. Either run `gh auth login` and then `gh auth setup-git`, or use an SSH key that GitHub knows.
+- **The Claude desktop app**, with its **Code** tab. Signalman doesn't work in a plain [terminal](glossary.md#terminal) yet.
+- **The `claude` command** in a terminal. It comes with Claude Code.
+- **A project that is a git [repository](glossary.md#repository)** with at least one [commit](glossary.md#commit).
+- **The GitHub CLI (`gh`), signed in**, if your project uses [pull requests](glossary.md#pull-request) on GitHub.
+- **For ClickUp:** the ClickUp [connector](glossary.md#connector), connected in the app. Signalman never asks for your ClickUp password or token. Without a ticket system you need nothing extra.
+- **While Signalman's repository is private:** access to it from your computer. Ask Claude to *"sign the GitHub CLI in and set it up for git"*, or run `gh auth login` and then `gh auth setup-git` yourself.
 
 ## Install
 
-In a terminal, add the Signalman marketplace (the list of Signalman versions), then install the plugin from it:
+Open a terminal (on Windows: Start menu, type **Terminal**; on a Mac: Cmd+Space, type **Terminal**). Paste these two commands, one at a time:
 
 ```bash
 claude plugin marketplace add elvisfernandesofficial/signalman
@@ -21,28 +21,26 @@ claude plugin marketplace add elvisfernandesofficial/signalman
 claude plugin install signalman@signalman --scope user
 ```
 
-`--scope user` installs it for you in every project. Signalman itself does nothing in a project until you run its setup there.
+Each one ends with a "Successfully" line.
 
-Then **open a new session** in the app. Plugins load when a session starts, so a session that was already open does not see Signalman.
+![A terminal after adding the marketplace and installing the plugin, each with a success line](images/install.svg)
+
+*Illustration: the terminal after a successful install.*
+
+Then **open a new session** in the app. Sessions that were already open don't see Signalman.
+
+Installing does nothing to your projects by itself. Signalman only starts working in a project after you run its [setup](setup.md) there.
 
 ### Check that it worked
 
-```bash
-claude plugin details signalman
-```
+In a new session, type `/signalman:`. The app should offer four choices: `parent`, `child`, `setup` and `status`.
 
-It should list four skills: `parent`, `child`, `setup` and `status`. In a new session, typing `/signalman:` should offer the same four.
+### "Filename too long" on Windows
 
-### On Windows: "Filename too long"
-
-If adding the marketplace fails with `Filename too long`, git hit Windows' old limit on path length (your Claude config folder can be deep). Turn on long paths for git, then add the marketplace again:
+Run this once, then the first install command again:
 
 ```bash
 git config --global core.longpaths true
-```
-
-```bash
-claude plugin marketplace add elvisfernandesofficial/signalman
 ```
 
 ## Update
@@ -55,9 +53,7 @@ claude plugin marketplace update signalman
 claude plugin update signalman@signalman
 ```
 
-The first command fetches the list of released versions, the second updates your installed copy. Then open a new session: the new version loads when a session starts. Sessions already running keep the old version until you start a new one.
-
-You only ever get released versions. Work in progress never reaches your install. See [Versions and releases](releases.md) for what the numbers mean and where to read what changed.
+Then open a new session. You only ever get finished, released versions. See [Versions and releases](releases.md).
 
 ## Uninstall
 
@@ -69,8 +65,18 @@ claude plugin uninstall signalman@signalman
 claude plugin marketplace remove signalman
 ```
 
-The first removes the plugin, the second forgets the marketplace. Your projects keep their `.claude/signalman/` folders (profile, briefs, reports). They are not part of your repository (see [Set up a project](setup.md)), so you can delete them by hand when you no longer want them, or keep them in case you install again.
+Your projects keep their Signalman notes (the `.claude/signalman/` folder). Delete that folder by hand if you don't want them any more.
 
 ## Next
 
 [Set up a project](setup.md).
+
+## For the curious
+
+- **What the two install commands do.** The first adds Signalman's [marketplace](glossary.md#marketplace) (the list of Signalman versions). The second installs the [plugin](glossary.md#plugin) from it. `--scope user` installs it for you in every project.
+- **Why the desktop app.** Signalman uses the app's own tools to start sessions, draw banners and set sidebar titles (see [Limits](limits.md)).
+- **Checking from a terminal.** `claude plugin details signalman` should list the four skills `parent`, `child`, `setup` and `status`.
+- **Why "Filename too long".** Git on Windows has an old limit on path length, and your Claude config folder can be deep. `core.longpaths` lifts it.
+- **Private repository access.** Either `gh auth login` followed by `gh auth setup-git`, or an SSH key that GitHub knows.
+- **Updating.** The first update command fetches the list of released versions, the second updates your installed copy. Sessions already running keep the old version until you start a new one.
+- **Uninstalling.** The first command removes the plugin, the second forgets the marketplace. The `.claude/signalman/` folders are not part of your repository (see [Set up a project](setup.md#for-the-curious)), so you can delete them or keep them in case you install again.
