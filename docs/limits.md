@@ -9,4 +9,5 @@ These go into the README at launch.
 - **Messages and wake-ups are capped** per word from the owner (see `plugins/signalman/references/app-limits.md`).
 - **Idle sessions can be expensive to message.** A cost guard can block a message to a session idle for over a day; Signalman sets the final state when it changes.
 - **Banner colours rely on the app's CSS variables.**
+- **Setup and the parent need the main folder.** A session the app put in a worktree cannot write the main folder or move there, and sessions it starts land in worktrees too. Signalman spots this and tells the owner to start a session on the main folder themselves.
 - **Ticket systems:** ClickUp and "none" in version 1. GitHub Issues, Jira and Monday.com are planned.
