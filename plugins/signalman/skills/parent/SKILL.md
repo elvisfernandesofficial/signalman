@@ -51,7 +51,7 @@ Lifecycle: `DISCUSSION → (DISCUSSING →) READY → IN PROGRESS → AWAITING R
 Every final message of a turn starts with the banner and the state lines. Follow `PLUGIN/templates/status-banner.md`:
 
 1. Call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`.
-2. Call `mcp__visualize__show_widget` with the banner for the current state. **In DISCUSSION, skip steps 1 and 2:** no banner, only the plain lines of step 3 (the owner's choice, 2026-11-01). Every other state, DISCUSSING included, gets the banner.
+2. Call `mcp__visualize__show_widget` with the banner for the current state. **In DISCUSSION and READY, skip steps 1 and 2:** no banner, only the plain lines of step 3 (the owner's choice, 2026-11-01; READY lasts one step, since you go straight on to starting the child). Every other state, DISCUSSING included, gets the banner.
 3. Then write, as text:
 
 ```
