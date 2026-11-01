@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Fixed
+
+- Banners: DISCUSSION now uses the app's purple `pro` colour (the `info` it named does not exist, so it drew without colour); projects with only one branch see a green MERGED banner instead of LIVE ON DEV and never LIVE ON STABLE; "changes requested" shows IN PROGRESS and "needs decision" shows AWAITING YOUR REVIEW, written down. The guide's lifecycle page and banner pictures match.
+
 ## [0.5.0] - 2026-11-01
 
 ### Added

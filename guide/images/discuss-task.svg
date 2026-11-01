@@ -27,13 +27,13 @@
 <path d="M974 472.0V460.0M969 465.0L974 460.0L979 465.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
 <rect x="810" y="72" width="182" height="43" rx="14" fill="#efede5"/>
 <text x="826" y="98" font-size="14" fill="#1f1e1b"><tspan>DISCUSS TASK 86abc123</tspan></text>
-<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#e7f0fa" stroke="#8db6e4" stroke-width="1"/>
-<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#164a7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
-<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#164a7e">DISCUSSION</text>
-<text x="507" y="170" font-size="14" fill="#164a7e">86abc123 · Fix login on Safari</text>
-<text x="394" y="189" font-size="13" fill="#164a7e"><tspan>Talking only. Nothing changes.</tspan></text>
-<line x1="394" y1="200" x2="976" y2="200" stroke="#164a7e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="220" font-size="13" fill="#164a7e"><tspan font-weight="600">Latest:</tspan><tspan> Two ways to fix it; I suggest the first.</tspan></text>
+<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#f3ebfd" stroke="#c2a3ee" stroke-width="1"/>
+<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
+<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSION</text>
+<text x="507" y="170" font-size="14" fill="#5a2a9e">86abc123 · Fix login on Safari</text>
+<text x="394" y="189" font-size="13" fill="#5a2a9e"><tspan>Talking only. Nothing changes.</tspan></text>
+<line x1="394" y1="200" x2="976" y2="200" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
+<text x="394" y="220" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Two ways to fix it; I suggest the first.</tspan></text>
 <text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>The ticket says Safari users are logged out after the sign-in redirect. The likely cause is</tspan></text>
 <text x="338" y="289.1" font-size="14" fill="#1f1e1b"><tspan>the cookie setting in </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan>. Two ways to fix it:</tspan></text>
 <text x="360" y="318.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">(a)</tspan><tspan> Change the cookie setting. Small. You can check it by logging in on Safari.</tspan></text>

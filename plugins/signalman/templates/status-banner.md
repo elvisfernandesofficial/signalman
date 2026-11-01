@@ -30,13 +30,20 @@ No emoji inside the widget.
 
 | State | Meaning | Variables (`--bg-*`, `--text-*`, `--border-*`) | Border | Icon (Tabler) | Sidebar emoji |
 |---|---|---|---|---|---|
-| DISCUSSION | No child working; talking only | `info` | 1px | `ti-messages` | none |
+| DISCUSSION | No child working; talking only | `pro` (purple) | 1px | `ti-messages` | none |
 | IN PROGRESS | A child is working | `warning` | 1px | `ti-loader-2` | 🟠 |
 | AWAITING YOUR REVIEW | A stage is finished; the owner must look | `accent` | 1px | `ti-eye-check` | 🔵 |
 | PR READY | A pull request is open | `accent` | 1px | `ti-git-pull-request` | 🔵 |
 | LIVE ON DEV | Merged into the integration branch | `success` | 1px | `ti-git-merge` | 🟢 |
+| MERGED | One-branch projects only: merged into the only branch | `success` | 1px | `ti-git-merge` | 🟢 |
 | LIVE ON STABLE | Promoted, production build confirmed, one real check passed, ticket complete | `success` | 2px | `ti-rocket` | 🟢 |
 | NOT LIVE / BLOCKED | A build or check failed, or the work is stuck | `danger` | 1px | `ti-alert-triangle` | 🔴 |
+
+The colour variables are the app's role colours: `accent`, `danger`, `success`, `warning` and `pro`. Use no other name: an unknown one (such as `info`) draws the banner without colour.
+
+**One-branch projects** (profile "Production branch: none"): MERGED replaces LIVE ON DEV, and LIVE ON STABLE is never used, since there is nothing to promote. The sidebar title is `🟢 MERGED · <ticket id>_<short ticket name>`.
+
+**States without a banner of their own.** CHANGES REQUESTED shows IN PROGRESS: the child is working again. A child report whose status is `needs decision` shows AWAITING YOUR REVIEW, with the question in the detail line: it is the owner's turn, and nothing failed. A report whose status is `blocked` shows NOT LIVE / BLOCKED.
 
 A child's own "promoted" only means promoted and handed back. The **parent** announces LIVE ON STABLE, after the production build is confirmed and one real check passes.
 
