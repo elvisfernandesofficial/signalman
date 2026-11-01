@@ -6,6 +6,8 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-01
+
 ### Fixed
 
 - Setup in an empty folder: the first commit uses `--allow-empty` when nothing is staged, and the `/.claude/signalman/` exclude line is written right after `git init`, before anything is added, so an existing state folder is never committed. Setup's findings are in plain words, it suggests `ticket/{id}-{short-name}` when a project has no branch rule, and the profile's standing permissions fit local merges ("Commit to their own ticket branch") as well as pull requests. [Set up a project](guide/setup.md) and its picture match.
@@ -73,7 +75,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.5.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.5.1...dev
+[0.5.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.1
 [0.5.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.0
 [0.4.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.1
 [0.4.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.0
