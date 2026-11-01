@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="724" viewBox="0 0 1040 724" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect width="1040" height="724" rx="12" fill="#faf9f5" stroke="#cfccc2"/>
+<path d="M0.5 44V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V44Z" fill="#efede5"/>
+<line x1="0" y1="44" x2="1040" y2="44" stroke="#e3e0d6"/>
+<text x="20" y="28" font-size="14" font-weight="600" fill="#1f1e1b">Claude</text>
+<text x="416.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Chat</text>
+<text x="488.0" y="27" font-size="13" fill="#6f6d66" font-weight="400">Cowork</text>
+<rect x="564.0" y="10" width="56" height="25" rx="7" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="576.0" y="27" font-size="13" fill="#1f1e1b" font-weight="600">Code</text>
+<text x="944" y="28" font-size="13" fill="#6f6d66">—</text>
+<text x="976" y="28" font-size="13" fill="#6f6d66">▢</text>
+<text x="1008" y="28" font-size="13" fill="#6f6d66">✕</text>
+<rect x="0.5" y="44.5" width="290" height="679" fill="#f3f1ea"/>
+<path d="M0.5 712A11.5 11.5 0 0 0 12 724H290V704" fill="#f3f1ea"/>
+<line x1="290.5" y1="44" x2="290.5" y2="724" stroke="#e3e0d6"/>
+<rect x="14" y="60" width="262" height="34" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="28" y="82" font-size="13" fill="#1f1e1b">＋  New session</text>
+<text x="22" y="122" font-size="11" fill="#6f6d66" letter-spacing="0.5">SESSIONS</text>
+<rect x="12" y="132" width="266" height="46" rx="8" fill="#e8e5da"/><text x="24" y="154" font-size="13" fill="#1f1e1b" font-weight="600">Signalman parent · my-app</text><text x="24" y="170" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<text x="24" y="206" font-size="13" fill="#1f1e1b" font-weight="400">My app manager (old)</text><text x="24" y="222" font-size="11" fill="#6f6d66">C:\work\my-app</text>
+<rect x="330" y="632.0" width="670" height="72" rx="14" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<text x="348" y="660.0" font-size="14" fill="#a3a199">Reply…</text>
+<rect x="344" y="672.0" width="132" height="22" rx="6" fill="#f4f2ec"/>
+<text x="354" y="687.0" font-size="12" fill="#6f6d66">▣ C:\work\my-app</text>
+<rect x="486" y="672.0" width="118" height="22" rx="6" fill="#f4f2ec"/>
+<text x="496" y="687.0" font-size="12" fill="#6f6d66">Worktree: off</text>
+<circle cx="974" cy="682.0" r="13" fill="#d97757"/>
+<path d="M974 688.0V676.0M969 681.0L974 676.0L979 681.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="846" y="72" width="146" height="43" rx="14" fill="#efede5"/>
+<text x="862" y="98" font-size="14" fill="#1f1e1b"><tspan>/signalman:setup</tspan></text>
+<rect x="338" y="137" width="654" height="266" rx="12" fill="#ffffff" stroke="#e3e0d6" stroke-width="1.2"/>
+<rect x="354" y="153" width="76" height="22" rx="11" fill="#e8e5da"/>
+<text x="364" y="168" font-size="12" fill="#6f6d66">Handover</text>
+<text x="444" y="169" font-size="15" font-weight="600" fill="#1f1e1b">Do you have a handover file from an earlier setup?</text>
+<rect x="354" y="189" width="622" height="44" rx="8" fill="#fdf3ee" stroke="#d97757"/>
+<circle cx="374" cy="211" r="7" fill="none" stroke="#d97757" stroke-width="1.5"/>
+<circle cx="374" cy="211" r="3.5" fill="#d97757"/>
+<text x="392" y="209" font-size="14" font-weight="600" fill="#1f1e1b">Yes: C:\work\my-app\handover.md</text>
+<text x="392" y="225" font-size="12" fill="#6f6d66">Read it to fill the profile's rules and the open work</text>
+<rect x="354" y="241" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<circle cx="374" cy="263" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
+<text x="392" y="261" font-size="14" font-weight="600" fill="#1f1e1b">No</text>
+<text x="392" y="277" font-size="12" fill="#6f6d66">Start fresh from the project's own files</text>
+<rect x="354" y="293" width="622" height="44" rx="8" fill="#ffffff" stroke="#e3e0d6"/>
+<circle cx="374" cy="315" r="7" fill="none" stroke="#6f6d66" stroke-width="1.5"/>
+<text x="392" y="313" font-size="14" font-weight="600" fill="#1f1e1b">Other</text>
+<text x="392" y="329" font-size="12" fill="#6f6d66">Type your own answer</text>
+<rect x="880" y="349" width="96" height="32" rx="8" fill="#1f1e1b"/>
+<text x="928" y="370" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Submit</text>
+<text x="338" y="434.1" font-size="14" fill="#1f1e1b"><tspan>I read </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">handover.md</tspan><tspan>. Here is what I took from it:</tspan></text>
+<text x="360" y="463.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Checks before a merge:</tspan><tspan> </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm test</tspan><tspan>, </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">npm run lint</tspan><tspan> (into the profile)</tspan></text>
+<text x="342" y="463.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="488.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Rule:</tspan><tspan> never push to </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">main</tspan><tspan> directly (into the profile)</tspan></text>
+<text x="342" y="488.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="513.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Open work:</tspan><tspan> 86abc123 · Fix login on Safari, pull request #42; 86abc126 · Faster search</tspan></text>
+<text x="360" y="534.1" font-size="14" fill="#1f1e1b"><tspan>page</tspan></text>
+<text x="342" y="513.1" font-size="14" fill="#6f6d66">•</text>
+<text x="360" y="559.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Open question:</tspan><tspan> should the footer show the build date too?</tspan></text>
+<text x="342" y="559.1" font-size="14" fill="#6f6d66">•</text>
+<text x="338" y="590.1" font-size="14" fill="#1f1e1b"><tspan>Is this right? Say what to change, or yes to save it.</tspan></text>
+</svg>

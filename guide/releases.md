@@ -20,17 +20,7 @@ claude plugin list
 
 ## Getting the newest version
 
-```bash
-claude plugin marketplace update signalman
-```
-
-```bash
-claude plugin update signalman@signalman
-```
-
-Then open a new session. Sessions already open keep the old version.
-
-Update between tickets, not while a child is working: the parent and its children should run the same version.
+Two commands and a new session: see [Updating](updating.md). Do it between tickets, not while a child is working.
 
 You only ever get finished releases. Work in progress never reaches you, so an update never gives you something half-done.
 

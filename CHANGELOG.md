@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- Two guide pages, with mock-up pictures: [Updating](guide/updating.md) (which version you have, the two update commands, update between tickets, your project's files are kept) and [Coming from another setup?](guide/switching-to-signalman.md) (start a new parent instead of converting an old manager chat, and take a handover through a `handover.md` that setup reads). `CLAUDE.md` gains a release rule: a release never breaks a project's existing `.claude/signalman/` files.
+
 ## [0.4.1] - 2026-11-01
 
 ### Added
