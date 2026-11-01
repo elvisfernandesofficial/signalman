@@ -14,6 +14,8 @@ If the session you're in already is one, just use it: any such session can be th
 
 This is the same session you will use as the [parent](glossary.md#parent) later.
 
+Coming from another parent-child setup? See [Switching to Signalman](switching-to-signalman.md).
+
 If you get it wrong, Signalman stops before changing anything and tells you exactly what to do:
 
 ![Signalman's message in a worktree session, telling you to open the main folder instead](images/setup-worktree-warning.svg)
@@ -28,11 +30,19 @@ If you get it wrong, Signalman stops before changing anything and tells you exac
 
 ## 3. Answer its questions
 
-Signalman tells you, in a few short lines, what it found in your project: which [branch](glossary.md#branch) finished work goes to, which branch your users get, how ticket branches are named, and which [checks](glossary.md#checks) must pass. Each line says *found in* a file, or *guess*.
+Every question puts the simple choice first, marked **(Recommended)**. If you're not sure, pick that one.
+
+**If your folder isn't a git repository yet,** Signalman asks first whether to make it one. Pick **Yes**: it runs `git init` and saves everything in the folder as a first version, leaving out passwords, keys and big generated folders. It never does this without your yes.
+
+![Setup saying the folder isn't a git repository yet and offering to make it one](images/setup-make-repo.svg)
+
+*Illustration: setup offering to make your folder a git repository.*
+
+Then Signalman tells you, in a few short lines, what it found in your project: which [branch](glossary.md#branch) finished work goes to, which branch your users get, how ticket branches are named, and which [checks](glossary.md#checks) must pass. Each line says *found in* a file, or *guess*.
 
 Then it asks, in one question box, only what it could not find. It always asks which ticket system you use:
 
-- **None (local files only)**: the simplest. Tickets are small text files on your computer.
+- **None (local files only) (Recommended)**: the simplest. Tickets are small text files on your computer.
 - **ClickUp**: if your tickets are in ClickUp and the ClickUp [connector](glossary.md#connector) is connected in the app. Signalman then asks which ClickUp list holds your tickets, and which of its statuses mean "in progress", "in review" and "done".
 
 ![Setup listing what it found and asking which ticket system the project uses](images/setup-questions.svg)
@@ -41,9 +51,17 @@ Then it asks, in one question box, only what it could not find. It always asks w
 
 GitHub Issues, Jira and Monday.com are planned. If you name one, Signalman says it isn't supported yet and offers None for now.
 
+The same box can hold a few more questions:
+
+- **Do you have a handover file from an earlier setup?** Asked only the first time. If you used another way of running Claude sessions before and it left notes (often `handover.md`), pick **Yes**, or give its path under Other. Signalman reads it for your branches, checks and rules, lists the open work it mentions, and shows you what it took before writing anything. It never starts work or changes tickets from it. Otherwise pick **No**.
+- **How should finished work go into your project?** Asked only when your project is on GitHub but the GitHub CLI isn't installed or signed in. Pick **Merge on this computer (Recommended)**: no pull requests, everything happens on your computer. You can switch later.
+- Anything it only guessed, such as a branch name.
+
 ## 4. Done
 
 Setup ends with one line: Signalman is ready. Start with `DISCUSS TASK <id>` or `BEGIN TASK <id>`.
+
+If a newer Signalman is out, setup also says so once, with the two lines to paste into a terminal. See [Troubleshooting](troubleshooting.md#a-newer-signalman-is-out).
 
 It's worth opening the settings file it wrote once, `.claude/signalman/profile.md`, and fixing anything that looks wrong. See [The project profile](profile.md).
 
@@ -61,7 +79,7 @@ This works in any session, even in a worktree.
 
 ## What setup never does
 
-It only reads your project. It never runs your checks or builds, never changes `CLAUDE.md`, your settings, hooks or rule files, and writes nothing outside its own folder (plus one line in git's exclude file, below).
+It only reads your project. It never runs your checks or builds, never changes `CLAUDE.md`, your settings, hooks or rule files, and writes nothing outside its own folder (plus one line in git's exclude file, below). The one exception is making your folder a git repository, and only when you say yes.
 
 ## Next
 
@@ -81,13 +99,14 @@ A session the app put in a worktree can't do the parent's job. The app doesn't l
 
 ### Everything setup does, in order
 
-1. **Checks the repository.** It needs a git repository with at least one commit. Without one it says "Signalman needs a git repository with at least one commit" and stops.
-2. **Reads your project** in one go: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/`, `.claude/settings.json`, `package.json` (or your stack's equivalent), `.github/workflows/`, your branches and remotes, and an existing profile if there is one.
-3. **Tells you what it found**, each line marked *found in &lt;file&gt;* or *guess*: the integration branch (where ticket branches merge) and the production branch (what "promote" means), or that you have only one; how ticket branches are named; the checks that must pass before a merge; how you promote, and how you confirm a production build; project rules the children must keep.
-4. **Asks you, in one question box,** only what it could not find, and always the ticket system.
-5. **For ClickUp:** lists your workspace's spaces, folders and lists, asks which list holds this project's tickets, then reads that list's statuses and asks which mean "in progress", "in review" (or none) and "done". See [Ticket systems](tickets.md).
-6. **Writes the [state folder](glossary.md#state-folder)** (below).
-7. **Closes** with one line saying Signalman is ready.
+1. **Checks the repository.** It needs a git repository with at least one commit. Without one it offers to make it: `git init`, a `.gitignore` for secrets and generated folders if needed, and a first commit of what's there. Only on your yes; on no, it stops.
+2. **Reads your project** in one go: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/`, `.claude/settings.json`, `package.json` (or your stack's equivalent), `.github/workflows/`, your branches and remotes, whether the GitHub CLI is signed in (`gh auth status`), and an existing profile if there is one. It also checks, once, whether a newer Signalman is out: it compares `claude plugin details signalman` with the latest release tag on GitHub.
+3. **Tells you what it found**, each line marked *found in &lt;file&gt;* or *guess*: the integration branch (where ticket branches merge) and the production branch (what "promote" means), or that you have only one; how ticket branches are named; the checks that must pass before a merge; whether work goes in through pull requests or local merges; how you promote, and how you confirm a production build; project rules the children must keep.
+4. **Asks you, in one question box,** only what it could not find, and always the ticket system. The first time, it also asks about a handover file.
+5. **Reads the handover file**, if you have one, as notes only: it fills the profile from it where your project's files left a guess, lists the open work, and shows you what it took before writing.
+6. **For ClickUp:** lists your workspace's spaces, folders and lists, asks which list holds this project's tickets, then reads that list's statuses and asks which mean "in progress", "in review" (or none) and "done". See [Ticket systems](tickets.md).
+7. **Writes the [state folder](glossary.md#state-folder)** (below). A new profile's tone is `plain everyday words`.
+8. **Closes** with one line saying Signalman is ready, plus the update notice if there is one.
 
 An existing profile keeps every value you set; setup changes only what you agree to and names each change in one line.
 

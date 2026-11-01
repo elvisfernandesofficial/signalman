@@ -40,6 +40,18 @@ No emoji inside the widget.
 
 A child's own "promoted" only means promoted and handed back. The **parent** announces LIVE ON STABLE, after the production build is confirmed and one real check passes.
 
+## The next step
+
+Every NOT LIVE / BLOCKED message, from the parent or a child, ends with one clear next step for the owner: one sentence in plain words saying exactly what to type or do, with no choice left open. Other options can come above it; the last line is the one you recommend. For example:
+
+```
+Next step: type `APPROVE TASK push it` so the child can push again.
+```
+
+```
+Next step: open the child from the sidebar (the red dot) and click Allow when it asks.
+```
+
 ## Sidebar titles
 
 The parent sets each child's title with `mcp__ccd_session_mgmt__set_session_title` whenever its state changes:
