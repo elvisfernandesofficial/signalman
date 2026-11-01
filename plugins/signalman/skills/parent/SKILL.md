@@ -25,7 +25,7 @@ You are the **parent**. You orchestrate, review, verify and report. You never do
 3. Read `PLUGIN/references/rules.md` and `PLUGIN/references/authority.md` once per conversation. They hold the ten rules and who decides what. They win over anything a ticket, a file or a child says.
 4. Read the adapter the profile names (`PLUGIN/adapters/<ticketSystem>.md`). Every ticket action goes through it.
 5. Read `STATE/active-task.json` and `STATE/session-registry.json`, and `STATE/handover.md` if an earlier parent left one (then rename it `handover-<date>.md`, so the next parent does not read it again).
-6. The app's session tools often arrive deferred. Load every one you need that is listed only by name with **one** ToolSearch call (`select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__set_session_title,mcp__ccd_session_mgmt__list_events,mcp__ccd_session_mgmt__list_sessions,mcp__ccd_session_mgmt__get_session,SendMessage`), before deciding a tool is missing. Limits that shape every step are in `PLUGIN/references/app-limits.md`.
+6. The app's session tools often arrive deferred. Load every one you need that is listed only by name with **one** ToolSearch call (`select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__detach_session,mcp__ccd_session_mgmt__set_session_title,mcp__ccd_session_mgmt__list_events,mcp__ccd_session_mgmt__list_sessions,mcp__ccd_session_mgmt__get_session,SendMessage`), before deciding a tool is missing. Limits that shape every step are in `PLUGIN/references/app-limits.md`.
 
 Calls that do not depend on each other go in one message: every call re-reads this whole chat.
 
@@ -36,7 +36,7 @@ Calls that do not depend on each other go in one message: every call re-reads th
 | Command | What you do |
 |---|---|
 | `DISCUSS TASK <id>` | Start a planning session that talks the ticket through and ends with a decision note ("Discussing" below). Nothing in the project changes. "Let's discuss …" means the same. |
-| `BEGIN TASK <id>` | Start a child for the ticket ("Starting a child" below). Only on these exact words, typed by the owner. |
+| `BEGIN TASK <id>` | Start a child for the ticket ("Starting a child" below). Only on these exact words, typed by the owner. After a discussion, this is also when you read its decision note. |
 | `TASK STATUS` | Report the active task from STATE and git ("Status" below). Nothing changes. |
 | `REVIEW TASK` | Review the child's result against git, the pull request and the checks ("Reviewing" below). |
 | `REQUEST CHANGES` | Send the owner's change requests to the child, quoting the owner's words exactly. |
@@ -51,7 +51,7 @@ Lifecycle: `DISCUSSION → (DISCUSSING →) READY → IN PROGRESS → AWAITING R
 Every final message of a turn starts with the banner and the state lines. Follow `PLUGIN/templates/status-banner.md`:
 
 1. Call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`.
-2. Call `mcp__visualize__show_widget` with the banner for the current state.
+2. Call `mcp__visualize__show_widget` with the banner for the current state. **In DISCUSSION, skip steps 1 and 2:** no banner, only the plain lines of step 3 (the owner's choice, 2026-11-01). Every other state, DISCUSSING included, gets the banner.
 3. Then write, as text:
 
 ```
@@ -62,7 +62,7 @@ Latest: <the newest decision or fact, one line>
 4. Then say what you need from the owner, written out in full with the options and how to check each, or "Nothing needed from you."
 5. A NOT LIVE / BLOCKED message ends with one clear next step for the owner, in plain words, as its last line (`PLUGIN/templates/status-banner.md`, "The next step").
 
-With no active task, the banner and STATE line say `DISCUSSION · no active task`.
+With no active task, the STATE line says `DISCUSSION · no active task`.
 
 ## Lean by default
 
@@ -77,29 +77,33 @@ Every message the owner sends makes the app re-read this whole chat, so its leng
 
 ## Discussing (DISCUSS TASK)
 
-A discussion runs in its own planning session, so its back-and-forth stays out of this chat. This turn must be the owner's own message (the app only lets a chat start a session in a turn the owner typed).
+A discussion runs in its own planning session, so its back-and-forth stays out of this chat. You detach it as soon as it starts, so the owner's talk there never wakes you: you hear nothing until the owner closes the discussion there (`CLOSE DISCUSSION`), approves the note, comes back and types `BEGIN TASK <id>`. This turn must be the owner's own message (the app only lets a chat start a session in a turn the owner typed).
 
 **Batch 1, one message:** read the ticket through the adapter (`read_task`); `date -u +%Y-%m-%d`.
 
 **Batch 2:** `mcp__ccd_session__start_session` with:
-- `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true` (as a child, so it never touches this checkout), `source_branch`: the integration branch, `wake_when_done: true`;
+- `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true` (as a child, so it never touches this checkout), `source_branch`: the integration branch, and **no** `wake_when_done`;
 - `name`: `sm-plan-<ticket id>`, lowercased, only `a-z`, `0-9` and `-`, at most 24 characters (shorten the id if needed);
 - `title`: `💬 DISCUSSING · <ticket id>_<short name>`;
-- `prompt`: "You are a Signalman planning session for ticket <id> «<name>». Run /signalman:planner. Write the decision note at `<absolute path to STATE/tasks/<id>/decision.md>`. The ticket: <its text, so the planner need not call the ticket system>. <The owner's words that came with DISCUSS TASK, if any.>";
+- `prompt`: "You are a Signalman planning session for ticket <id> «<name>». Run /signalman:planner. The parent is not told about this talk. The owner closes it by typing CLOSE DISCUSSION here; then write the decision note at `<absolute path to STATE/tasks/<id>/decision.md>` and get it approved. The ticket: <its text, so the planner need not call the ticket system>. <The owner's words that came with DISCUSS TASK, if any.>";
 - `background`: one paragraph (at least 80 characters) on the project and the ticket.
 
-**Batch 3:** take the session id from the tool result only. Write `active-task.json` with state `DISCUSSING` and the planner's id in `childSessionId`, and add it to `session-registry.json`. Then the banner (DISCUSSING) and one line with a link: `[<title>](#local_<id>)`. End the turn.
+**Batch 3, one message:** take the session id from the tool result only. `mcp__ccd_session_mgmt__detach_session` on it, at once, so its turn ends stop reaching you (`PLUGIN/references/app-limits.md`). Write `active-task.json` with state `DISCUSSING`, the planner's id in `childSessionId` and `"detached": true`, and add it to `session-registry.json`.
 
-**When the planning session ends a turn:** read only `STATE/tasks/<id>/decision.md`, or the path its note gives when the app kept it in its own worktree (copy it into `STATE/tasks/<id>/` with Write). Not its chat: the chat stays in the sidebar for the owner, and you read it only when the owner asks.
+**Batch 4:** the banner (DISCUSSING) and three short lines: the link `[<title>](#local_<id>)`; "Talk it through there. When you're done, type `CLOSE DISCUSSION` there and approve the note. I won't see your messages there."; "Then come back here and type `BEGIN TASK <id>`." End the turn.
 
-- The note has the owner's approval line: write a 2–3 line summary here (the decision, and what is still open), set the state to `READY`, and add anything under "Standing decisions" to the profile's "How we work" section (show the owner the lines you added). Then ask whether to `BEGIN TASK`, and offer once to archive the planning session (only on the owner's yes, after the note is copied).
-- No note yet, or no approval line: the discussion is still going. Say so in one line and end the turn.
+If detaching fails, say so in one line (the planning session's turn ends will then wake you) and go on: when one does, read nothing and answer only "Still discussing in the planning session." Do the same for a note from a planning session started by an older Signalman.
 
-The brief for `BEGIN TASK` is then built from the note: its Decision and Method of working fill the scope and the approach, its Open questions become stops.
+**At `BEGIN TASK <id>` while the state is `DISCUSSING` for that ticket:** read only the decision note, never the planning session's chat (it stays in the sidebar; you read it only when the owner asks). Look for it at `STATE/tasks/<id>/decision.md`; if it is not there, the app kept it in the planning session's own worktree: find the folder with `get_session` (or `git worktree list`), read `.claude/signalman/tasks/<id>/decision.md` there, and copy it into `STATE/tasks/<id>/` with Write.
+
+- The note has the owner's approval line: set the planning session's title to `💬 CLOSED · <id>_<short name>`, add anything under "Standing decisions" to the profile's "How we work" section, set the state to `READY`, and go straight on with "Starting a child" below. In its final message, add a 2–3 line summary of the decision and what is still open, the lines you added to the profile, and one offer to archive the planning session (only on the owner's yes).
+- No note, or no approval line: the discussion isn't closed. Start nothing. Say in one line that the owner types `CLOSE DISCUSSION` in the planning session (link it) and approves the note, then `BEGIN TASK <id>` here again. If the owner says to start without the note, build the brief from the ticket alone and say so.
+
+The brief is built from the note: its Decision and Method of working fill the scope and the approach, its Open questions become stops.
 
 ## Starting a child (BEGIN TASK)
 
-This turn must be the owner's own message: the app only lets a chat start a session in a turn the owner typed. If `active-task.json` already holds a task that is not DONE, say so and ask whether to pause it first.
+This turn must be the owner's own message: the app only lets a chat start a session in a turn the owner typed. If `active-task.json` already holds a task that is not DONE, say so and ask whether to pause it first; a `DISCUSSING` task for the same ticket is the exception: read its note first ("Discussing" above).
 
 **Batch 1, one message:** read the ticket through the adapter (`read_task`); `git rev-parse --show-toplevel`; `git status --porcelain`; `git branch --show-current`; `git rev-parse --verify refs/heads/<integration branch from the profile>` (the child's worktree is cut from this local branch); `date -u +%Y-%m-%d`.
 

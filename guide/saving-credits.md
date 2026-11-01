@@ -12,13 +12,13 @@ The [parent](glossary.md#parent) lives for many tickets, so its chat is the one 
 
 Signalman keeps the parent's chat short. This is called **lean mode**, and it is on by default.
 
-- **Discussions happen somewhere else.** `DISCUSS TASK` starts a [planning session](glossary.md#planning-session). All the back-and-forth happens there. At the end, it writes a short [decision note](glossary.md#decision-note) and you approve it. The parent keeps only that note and two or three lines about it.
+- **Discussions happen somewhere else.** `DISCUSS TASK` starts a [planning session](glossary.md#planning-session). All the back-and-forth happens there, and the parent isn't told about any of it. When you type `CLOSE DISCUSSION`, it writes a short [decision note](glossary.md#decision-note) and you approve it. The parent reads only that note, when you type `BEGIN TASK`, and keeps two or three lines about it.
 - **Decisions you make once are written down once.** Things you decide for every ticket ("every page gets a picture") go into your [profile](profile.md)'s "How we work" section. Every child gets them, so nobody has to ask again.
 - **The parent reads facts, not piles of text.** It looks at which files changed and whether the [checks](glossary.md#checks) passed, not at every line of code.
 - **A cheaper helper reads the code.** When a child is done, a helper on a smaller model reads the changes and gives the parent a short verdict.
-- **Short messages.** The banner, two lines, and what the parent needs from you.
+- **Short messages.** The banner, two lines, and what the parent needs from you. While you're only talking, not even the banner.
 
-![A planning session with a DISCUSSING banner, a decision note, and the question "Approve this decision note?" with the answers Approve and Change something](images/discuss-planning.svg)
+![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a purple DISCUSSION CLOSED banner that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
 
 *Illustration: the talk stays in the planning session; only the note goes to the parent.*
 
@@ -50,3 +50,4 @@ A child can't run on a bigger model than its parent, so keep the parent on the m
 - **Where the note lives.** `.claude/signalman/tasks/<ticket id>/decision.md` in your main folder. If the app doesn't let the planning session write there, it keeps the note in its own folder and the parent copies it over.
 - **What counts as "a quick question".** One the parent can answer in a message or two from what it already has (the profile, a note, one file), and that doesn't decide what the ticket will do or how.
 - **The planning session's chat isn't lost.** It stays in the sidebar. The parent reads it only if you ask.
+- **Why the parent hears nothing.** Normally, each time a session the parent started finishes answering, the app sends the parent a short note, and every note makes the parent's chat longer. Right after starting a planning session, the parent *detaches* it, and from then on the app sends no notes about it. (If that ever stopped working, the other way would be for you to start the planning session yourself, as a new session on your main folder, typing `/signalman:planner <ticket id>`. Signalman doesn't need that today.)

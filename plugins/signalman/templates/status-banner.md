@@ -1,6 +1,9 @@
 # The status banner
 
-Every final message of a turn, from the parent and from each child, starts with this banner, drawn with the app's `mcp__visualize__show_widget` tool. Chat text cannot be coloured, so the banner is a widget.
+Every final message of a turn, from the parent and from each child, starts with this banner, drawn with the app's `mcp__visualize__show_widget` tool. Chat text cannot be coloured, so the banner is a widget. Two exceptions keep talk quiet:
+
+- **The parent in DISCUSSION** draws no banner. It writes only the two plain lines of step 3 (`STATE  DISCUSSION · no active task` or the ticket, and `Latest:`). Every other state of the parent, DISCUSSING included, gets the banner.
+- **A planning session** draws a banner only twice: DISCUSSING on its first message, and DISCUSSION CLOSED on its closing message, after the owner typed `CLOSE DISCUSSION` and approved the decision note. Every other message of a planning session is plain text, with no banner and no STATE lines.
 
 1. Once per conversation, silently: `mcp__visualize__read_me` with modules `["mockup"]`.
 2. At the start of the final message: `show_widget` with the HTML below, changing STATE, TASK, the detail line, LATEST, the three colour variables and the icon.
@@ -30,8 +33,9 @@ No emoji inside the widget.
 
 | State | Meaning | Variables (`--bg-*`, `--text-*`, `--border-*`) | Border | Icon (Tabler) | Sidebar emoji |
 |---|---|---|---|---|---|
-| DISCUSSION | No child working; talking only | `pro` (purple) | 1px | `ti-messages` | none |
-| DISCUSSING | A planning session is open for the ticket; it ends with a decision note | `pro` (purple) | 1px | `ti-bulb` | 💬 |
+| DISCUSSION | No child working; talking only. **No banner**: the parent writes the plain STATE lines only | — | — | — | none |
+| DISCUSSING | A planning session is open for the ticket; it ends with a decision note. Drawn by the parent, and by the planning session on its first message | `pro` (purple) | 1px | `ti-bulb` | 💬 |
+| DISCUSSION CLOSED | The owner closed the discussion and approved the note; next is `BEGIN TASK` in the parent. Drawn only by the planning session, once, on its closing message | `pro` (purple) | 1px | `ti-circle-check` | 💬 (the parent changes it at `BEGIN TASK`) |
 | IN PROGRESS | A child is working | `warning` | 1px | `ti-loader-2` | 🟠 |
 | AWAITING YOUR REVIEW | A stage is finished; the owner must look | `accent` | 1px | `ti-eye-check` | 🔵 |
 | PR READY | A pull request is open | `accent` | 1px | `ti-git-pull-request` | 🔵 |
@@ -46,7 +50,7 @@ The colour variables are the app's role colours: `accent`, `danger`, `success`, 
 
 **States without a banner of their own.** CHANGES REQUESTED shows IN PROGRESS: the child is working again. A child report whose status is `needs decision` shows AWAITING YOUR REVIEW, with the question in the detail line: it is the owner's turn, and nothing failed. A report whose status is `blocked` shows NOT LIVE / BLOCKED.
 
-**DISCUSSING** is shown by the parent while a planning session is open, and by the planning session itself. Its sidebar title is `💬 DISCUSSING · <ticket id>_<short ticket name>`.
+**DISCUSSING** is shown by the parent while a planning session is open, and by the planning session on its first message. Its sidebar title is `💬 DISCUSSING · <ticket id>_<short ticket name>`. The parent is not told when the discussion closes (it detached the planning session), so the title stays until the owner types `BEGIN TASK`; the parent then sets it to `💬 CLOSED · <ticket id>_<short ticket name>`.
 
 A child's own "promoted" only means promoted and handed back. The **parent** announces LIVE ON STABLE, after the production build is confirmed and one real check passes.
 

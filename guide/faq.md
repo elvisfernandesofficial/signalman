@@ -26,7 +26,10 @@ A little. Under "Authority" in your [profile](profile.md#authority) you can hand
 Yes, open it and type. But send approvals and changes through the parent (`APPROVE TASK`, `REQUEST CHANGES`), so they are recorded and reach the child as your own words.
 
 **What does `DISCUSS TASK` change?**
-Nothing in your project: no code, no settings, no tickets. It starts a [planning session](glossary.md#planning-session), which writes one short note of what you decided.
+Nothing in your project: no code, no settings, no tickets. It starts a [planning session](glossary.md#planning-session), which writes one short note of what you decided when you type `CLOSE DISCUSSION` there.
+
+**Does the parent see what I say in a planning session?**
+No. The parent isn't told about the talk at all. It reads only the decision note, when you come back and type `BEGIN TASK`.
 
 **Does it work without a ticket system?**
 Yes. Pick "None" in setup and tickets are small text files. See [Ticket systems](tickets.md#none-tickets-as-text-files).

@@ -38,7 +38,7 @@ Then open a new session in the app. More, including updates: [Install, update an
 
 | Type | What happens |
 |---|---|
-| `DISCUSS TASK <id>` | Talk a ticket through in a planning session that ends with a short decision note. Nothing changes. |
+| `DISCUSS TASK <id>` | Talk a ticket through in a planning session. The parent hears nothing until you type `CLOSE DISCUSSION` there, approve the short decision note, and come back with `BEGIN TASK`. Nothing changes. |
 | `BEGIN TASK <id>` | Start a child session for the ticket. |
 | `TASK STATUS` | Where things stand. Nothing changes. |
 | `REVIEW TASK` | The parent checks the child's work. |

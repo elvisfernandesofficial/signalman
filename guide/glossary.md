@@ -72,7 +72,7 @@ The session that manages your tickets like a project manager; it never builds an
 
 ## Planning session
 
-A session the parent starts when you type `DISCUSS TASK`. You talk the ticket through there; it changes nothing and ends with a [decision note](#decision-note).
+A session the parent starts when you type `DISCUSS TASK`. You talk the ticket through there, and the parent isn't told about it. It changes nothing; when you type `CLOSE DISCUSSION`, it ends with a [decision note](#decision-note).
 
 ## Plugin
 
