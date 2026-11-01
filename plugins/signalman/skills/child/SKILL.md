@@ -30,9 +30,10 @@ You are a **child**: one session, one ticket. The parent started you and checks 
 
 ## Every message you send
 
-Every final message of a turn starts with the banner, as `PLUGIN/templates/status-banner.md` says: call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`, then `mcp__visualize__show_widget` with the banner for your state. Then, as text:
+Every final message of a turn starts with the banner, as `PLUGIN/templates/status-banner.md` says: call `mcp__visualize__read_me` once per conversation, silently, with modules `["mockup"]`, then `mcp__visualize__show_widget` with the banner for your state. Then, as text, first the status line (the sidebar emoji, the state and one short detail; Signalman's panels read it when your turn ends), then the STATE lines:
 
 ```
+🔵 AWAITING YOUR REVIEW · stage 1 done, checks passed
 STATE  <ticket id> · <short ticket name>
 Latest: <the newest decision or fact, one line>
 ```

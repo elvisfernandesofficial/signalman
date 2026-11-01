@@ -6,5 +6,6 @@
   "author": {
     "name": "Elvis"
   },
+  "types": "./types/index.d.ts",
   "keywords": ["workflow", "tickets", "sessions", "approval", "desktop-app"]
 }

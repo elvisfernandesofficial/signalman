@@ -6,6 +6,8 @@
   "branch": "feat/ABC-123_Short-name",
   "childSessionId": "local_<uuid from the start_session result>",
   "childName": "sm-abc-123",
+  "shortName": "Short name",
+  "worktree": "C:/work/project/.claude/worktrees/<name>",
   "startedAt": "2026-11-01",
   "note": "Anything the parent must remember."
 }

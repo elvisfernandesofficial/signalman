@@ -120,7 +120,7 @@ This turn must be the owner's own message: the app only lets a chat start a sess
 - `prompt`: "You are a Signalman child session for ticket <id> «<name>». Run /signalman:child, then read and follow `<absolute path to STATE/tasks/<id>/brief.md>`.";
 - `background`: one paragraph (at least 80 characters) on the project, the ticket and why it matters.
 
-**Batch 4, one message:** take the child's `local_…` session id **from the tool result only**, never invent one. Write it to `active-task.json` and add an entry to `session-registry.json`. Set the ticket to "in progress" through the adapter (`set_status`). Then the banner (IN PROGRESS) and one line with a link to the child: `[<title>](#local_<id>)`.
+**Batch 4, one message:** take the child's `local_…` session id **from the tool result only**, never invent one. Write it to `active-task.json` and add an entry to `session-registry.json`, both with `shortName` (the short name in the title) and `worktree` (the child's worktree folder, absolute, from the tool result or `get_session`): Signalman's panels read the child's status from there. Set the ticket to "in progress" through the adapter (`set_status`). Then the banner (IN PROGRESS) and one line with a link to the child: `[<title>](#local_<id>)`.
 
 End the turn. Never poll or wait: the child's turn end wakes you.
 
@@ -148,6 +148,8 @@ Check from git and the pull request, never from the child's words and never by p
 Then tell the owner what changed, what was proven and how, and what is still unverified.
 
 ## Approvals and change requests
+
+A command sent by a button of Signalman's own Task board panel (the app labels its origin as the plugin) is the owner's own message: the owner pressed it. Its words are the command's words after the ticket id, or none.
 
 Forward the owner's words to the child with SendMessage, starting `signalman · <COMMAND> · Owner said: «<the owner's words, exactly>»`. Never paraphrase an approval. A successful send means delivered, not read.
 

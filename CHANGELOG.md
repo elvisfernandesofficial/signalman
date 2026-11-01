@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- Status panels (a mod shipped in the plugin, no token cost): the parent shows a "Signalman · Task board" above its prompt, one row per child with Approve (or Approve merge, Approve promote), Review, Changes… and Open; each child shows a "Signalman · This task" line with Go to parent. The mod also sets each child's sidebar title from the plain status line the child now writes first in its final message. The parent records each child's worktree and short name in the state files; older state files still work.
+
 ## [0.6.1] - 2026-11-01
 
 ### Changed
