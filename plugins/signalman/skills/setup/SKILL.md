@@ -38,6 +38,7 @@ With `--show`: say what you found and the profile you would write, and write not
    - integration branch (where ticket branches merge) and production branch (what "promote" means), or that the project has only one;
    - branch name pattern for ticket branches;
    - the check commands that must pass before a merge;
+   - the checks source (`PLUGIN/references/checks.md`): suggest `local + github` when `.github/workflows/` exists, otherwise `local`;
    - how promotion works and how a production build is confirmed;
    - project rules the children must keep.
 4. **Ask, in one AskUserQuestion call**, only what you could not find:

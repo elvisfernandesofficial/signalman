@@ -77,6 +77,32 @@ The parent does not take the child's word for anything. It checks:
 - **The pull request matches.** The pull request's latest commit equals the reported commit, and CI actually ran the relevant jobs on it, not just "nothing failed".
 - **Pushback reaches you.** If the child disagreed with the approach (what the tests run against, whether a design should exist at all), that is under "Decisions needed", and the parent brings it to you.
 
+## How the parent confirms the checks
+
+The child's pasted output tells the parent what the child saw. Before a merge, the parent gets its own proof, from the checks source in your [profile](profile.md#checks-before-a-merge):
+
+- **local:** the parent takes the pull request's latest commit, unpacks a clean copy of it (`git archive`) into `.claude/signalman/tasks/<id>/run/`, and runs your check commands there, one by one. Never in the child's folder, which may hold changes that were not committed, and never in your main folder.
+- **github:** the parent starts `gh pr checks <n> --watch` in the background and ends its turn. When the checks finish, the app wakes it. It then confirms that the checks ran on the latest commit, and that there were checks at all: "no checks reported" is never a pass.
+- **local + github:** both, on the same commit.
+- **none:** nothing runs. The parent says so in its review and again when it asks you to merge.
+
+Each result goes into `.claude/signalman/tasks/<id>/checks.json`: the commit, each command or check, its exit code, the end of its output, and when it ran. For example:
+
+```json
+[
+  {
+    "sha": "4f2c9a1e…",
+    "source": "local",
+    "runs": [
+      { "command": "npm test", "exit": 0, "outputTail": "Tests: 128 passed, 128 total", "ranAt": "2026-11-03T10:42:07Z" }
+    ],
+    "passed": true
+  }
+]
+```
+
+The parent merges only when that file shows a pass, from every source your profile names, for the commit that is the pull request's latest right now. If anyone pushed after the checks ran, they run again. Nothing is installed for this: the parent uses git, the GitHub CLI and your own commands.
+
 ## How the child talks to you
 
 Every final message from a child starts with its banner, then:

@@ -18,6 +18,8 @@ A child's report is `.claude/signalman/tasks/<ticket id>/final-report.md`, shape
 
 ## What the parent checks
 
+The parent confirms the checks itself, from the source the profile names, as `references/checks.md` says. The points below are what it looks for in the report.
+
 - "Verified" lists commands that ran in the child's session on the reported commit. A pass remembered from earlier is not evidence.
 - Each check runs exactly as the project's CI runs it: the same command, paths and flags. A lint or type check over the touched files only is not a pass.
 - A claim about something a person sees (a page, an error, an output) comes from a real run. A fake or harness run is labelled as one.

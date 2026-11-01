@@ -6,6 +6,12 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-01
+
+### Added
+
+- A checks contract (`references/checks.md`): before a merge the parent confirms the checks passed on the exact head commit, from the source the profile names (`local`, `github`, `local + github` or `none`), and records the result in `checks.json`. Setup suggests a source; "no checks reported" never counts as a pass (D-23).
+
 ## [0.2.0] - 2026-11-01
 
 ### Added
@@ -34,6 +40,7 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.2.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.3.0...dev
+[0.3.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.3.0
 [0.2.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.2.0
 [0.1.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.1.0
