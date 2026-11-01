@@ -25,6 +25,7 @@ Numbered, newest at the bottom. Each says what was decided, by whom, and why. Se
 - **D-16 · The child's wrap-up recap starts with `STATE <state> · <id>`,** because the parent's note quotes only the first 400 characters.
 - **D-17 · `version` in `plugin.json` from the start (`0.1.0`), bumped for every change testers should get.** Leaving it out would let installs follow commits, but `claude plugin validate --strict` fails without it, and a strict check is worth more. Never also set in the marketplace entry.
 - **D-18 · No code and no hooks in version 1.** Hooks come with the Mod.
+- **D-19 · The parent starts either way: `/signalman:parent`, or a command word such as `DISCUSS TASK`.** The owner left the choice to Claude (2026-11-01). Chosen over "slash command only" (`disable-model-invocation: true`) for three reasons. The extra context cost is small: every plugin skill's name and description is listed in each session anyway, so only the longer description is added. The parent is often woken by a child's note after its chat has compacted, and it must be able to reload its own instructions then. And typing a command word should just work, without remembering a setup step. Revisit if the command words ever trigger the skill in sessions where Signalman isn't set up: the skill already stops there and points to `/signalman:setup`.
 
 ## Borrowed, and from where
 
