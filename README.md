@@ -2,4 +2,57 @@
 
 A free, shareable parent/child session workflow for the Claude desktop app, with ticket-system adapters, visible state (banners and sidebar) and owner approval gates.
 
-Status: planning. Start with [docs/handover.md](docs/handover.md).
+One **parent** session turns tickets into work. It starts one **child** session per ticket, never builds anything itself, checks every claim against git, and asks you, the owner, for approval at each gate. You see the state at a glance: a coloured banner at the top of each message and a state emoji in each session's title in the sidebar.
+
+Status: early development, private. Design notes: [docs/handover.md](docs/handover.md) and [docs/design-decisions.md](docs/design-decisions.md).
+
+## Requirements
+
+- The Claude desktop app, Code tab.
+- A git repository with at least one commit.
+- For ClickUp: the ClickUp connector, connected in the app.
+- While the repository is private: git access to it on your machine (`gh auth login`, then `gh auth setup-git`, or an SSH key).
+
+## Install
+
+```bash
+claude plugin marketplace add <owner>/signalman
+```
+
+```bash
+claude plugin install signalman@signalman --scope user
+```
+
+Then open a new session: plugins load when a session starts.
+
+## Use
+
+1. In your project, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
+2. Talk to the parent with these commands:
+
+| Command | Meaning |
+|---|---|
+| `DISCUSS TASK <id>` | Talk a ticket through. Nothing changes. |
+| `BEGIN TASK <id>` | Start a child session for the ticket. |
+| `TASK STATUS` | Where things stand. Nothing changes. |
+| `REVIEW TASK` | The parent checks the child's work against git and the pull request. |
+| `REQUEST CHANGES` | Send your change requests to the child. |
+| `APPROVE TASK` | Approve. The parent may then merge, promote and close the ticket, as far as your words go. |
+| `BEGIN NEXT TASK` | Start the next ticket. |
+| `PAUSE TASK` / `RESUME TASK` | Pause or resume the child. |
+
+## What's inside
+
+```
+.claude-plugin/marketplace.json   the marketplace
+plugins/signalman/
+  skills/      parent, child, setup, status
+  references/  rules, authority, report contract, app limits
+  templates/   banner, brief, progress, final report, profile
+  adapters/    contract, clickup, none
+docs/          design notes (not shipped)
+```
+
+## Limits
+
+See [docs/limits.md](docs/limits.md).

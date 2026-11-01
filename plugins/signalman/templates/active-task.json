@@ -1,0 +1,11 @@
+{
+  "taskId": "ABC-123",
+  "taskName": "Short ticket name",
+  "taskUrl": "https://tracker.example/ABC-123",
+  "state": "IN PROGRESS (Step 1: audit only)",
+  "branch": "feat/ABC-123_Short-name",
+  "childSessionId": "local_<uuid from the start_session result>",
+  "childName": "sm-abc-123",
+  "startedAt": "2026-11-01",
+  "note": "Anything the parent must remember."
+}

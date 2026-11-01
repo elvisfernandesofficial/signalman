@@ -1,0 +1,33 @@
+# Design decisions
+
+Numbered, newest at the bottom. Each says what was decided, by whom, and why. Sections 2 and 4 of `handover.md` hold the decisions made before this repository existed; they are summarised as D-01 to D-08.
+
+## Before the repository (owner, 2026-11-01)
+
+- **D-01 · Free for everyone.** Licence MIT recommended, Apache 2.0 the alternative; decided at launch. No `LICENSE` file until then.
+- **D-02 · Private GitHub repository first, public on launch.**
+- **D-03 · Desktop app first** (Claude desktop app, Code tab). Terminal support later.
+- **D-04 · A plugin of skills is the core.** An optional Mod (automatic sidebar state, hooks that enforce the hard rules) comes later. Not an MCP server (it cannot add the app's session tools) and not an agent (children are separate sessions).
+- **D-05 · Ticket systems through adapters,** never in the core.
+- **D-06 · State per project,** in the project's own folder, git-excluded. Nothing global.
+- **D-07 · Name: Signalman.** "Claude" never first in the name. Launch checks still open: the `/plugin` list, a domain, a trademark search.
+- **D-08 · Generic core, project profile.** Everything specific to one project goes in its profile.
+
+## Scaffolding (2026-11-01)
+
+- **D-09 · The repository is its own marketplace, the plugin in a subfolder.** `.claude-plugin/marketplace.json` at the root points at `./plugins/signalman`. Only the plugin folder is copied to users, and the repository keeps its own `CLAUDE.md` and `docs/` (a `CLAUDE.md` at a plugin root is not loaded and fails strict validation). Install id: `signalman@signalman`. Proposed after reading baton and orchestrate and the current plugin docs; accepted by the owner.
+- **D-10 · State folder `.claude/signalman/`,** not `.claude/orchestration/` as in fernandes.studio, so it cannot clash with other tools. Excluded in `<git-common-dir>/info/exclude`, not the shared `.gitignore`.
+- **D-11 · Four skills:** `parent`, `child`, `setup`, `status`. Shorter than the handover's `parent-session` and `child-session`. `status` is separate so `TASK STATUS` can never change anything.
+- **D-12 · Approvals travel quoted.** The parent forwards the owner's approvals as `signalman · APPROVE TASK · Owner said: «…»`. From orchestrate's lesson: a worker rightly refused an approval that came from another session and not from the human.
+- **D-13 · A report contract with required sections** (`references/report-contract.md`), from orchestrate. The parent sends back any report with a missing section. This turns "real test evidence" into something the parent can check.
+- **D-14 · An authority table with ids** (`references/authority.md`), from baton. The profile can allow or add rows; `credentials`, `settings` and `destructive` are never delegated.
+- **D-15 · Child names `sm-<ticket id>`,** lowercased, at most 24 characters, because the app's session `name` allows only `a-z`, `0-9` and `-` (reported by baton, not re-measured).
+- **D-16 · The child's wrap-up recap starts with `STATE <state> · <id>`,** because the parent's note quotes only the first 400 characters.
+- **D-17 · `version` in `plugin.json` from the start (`0.1.0`), bumped for every change testers should get.** Leaving it out would let installs follow commits, but `claude plugin validate --strict` fails without it, and a strict check is worth more. Never also set in the marketplace entry.
+- **D-18 · No code and no hooks in version 1.** Hooks come with the Mod.
+
+## Borrowed, and from where
+
+- From **baton** (andrey342/baton, MIT): marketplace-in-repo packaging, the app limits it measured, one ToolSearch for deferred tools, Write/Edit for state files on Windows, batching independent calls, the authority table.
+- From **orchestrate** (tstanmay13/orchestrate, MIT): the report contract, "reports are claims", approvals relayed from another session, naming the hold, write findings before acting.
+- Ideas only; no text or code copied.
