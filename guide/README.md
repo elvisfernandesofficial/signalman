@@ -2,9 +2,9 @@
 
 Signalman lets Claude work through your project's to-do list like a small team. One [session](glossary.md#session), the **parent**, acts as the project manager. For each [ticket](glossary.md#ticket) it starts a **child** session that does the work. You, the **owner**, type short commands and say yes or no at each step. Coloured [banners](glossary.md#banner) and dots in the sidebar always show you where things stand.
 
-![Seven coloured banners, one for each state a ticket can be in](images/banners.svg)
+![Nine coloured banners, one for each state a ticket can be in](images/banners.svg)
 
-*Illustration: the seven banners you will see.*
+*Illustration: the nine banners you will see.*
 
 ## Start here
 
@@ -26,6 +26,7 @@ Signalman lets Claude work through your project's to-do list like a small team. 
 - [Ticket systems](tickets.md): ClickUp, or tickets as text files.
 - [Versions and releases](releases.md): version numbers and updates.
 - [Troubleshooting](troubleshooting.md): when something goes wrong.
+- [Saving credits](saving-credits.md): why a long parent chat costs more, and how Signalman keeps it short.
 - [Limits](limits.md): what Signalman can't do yet.
 - [FAQ](faq.md): short answers to common questions.
 

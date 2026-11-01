@@ -38,11 +38,13 @@ With ClickUp, use a ticket that is already in your list, with its ClickUp id.
 
 > **You:** DISCUSS TASK T-001
 
-The parent reads the ticket, looks at your code, and suggests how to do it. Nothing changes. Agree here what is in, what is out, and how you'll know it's done.
+The parent starts a [planning session](glossary.md#planning-session) for the ticket: a new session in the sidebar with a 💬. Open it and talk there. It reads the ticket, looks at your code, and suggests how to do it. Nothing changes. Agree what is in, what is out, and how you'll know it's done.
 
-![You typing DISCUSS TASK and the parent suggesting two ways to fix the ticket, under a DISCUSSION banner](images/discuss-task.svg)
+![You typing DISCUSS TASK and the parent answering with a purple DISCUSSING banner and a link to the planning session](images/discuss-task.svg)
 
-*Illustration: a discussion, here about a different ticket.*
+*Illustration: the parent starts a planning session, here for a different ticket.*
+
+The planning session ends with a short [decision note](glossary.md#decision-note) and asks you to approve it. Pick **Approve**, then go back to the parent. More: [Commands](commands.md#discuss-task-id).
 
 ## 4. Start the child
 

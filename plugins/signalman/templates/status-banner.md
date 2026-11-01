@@ -31,6 +31,7 @@ No emoji inside the widget.
 | State | Meaning | Variables (`--bg-*`, `--text-*`, `--border-*`) | Border | Icon (Tabler) | Sidebar emoji |
 |---|---|---|---|---|---|
 | DISCUSSION | No child working; talking only | `pro` (purple) | 1px | `ti-messages` | none |
+| DISCUSSING | A planning session is open for the ticket; it ends with a decision note | `pro` (purple) | 1px | `ti-bulb` | 💬 |
 | IN PROGRESS | A child is working | `warning` | 1px | `ti-loader-2` | 🟠 |
 | AWAITING YOUR REVIEW | A stage is finished; the owner must look | `accent` | 1px | `ti-eye-check` | 🔵 |
 | PR READY | A pull request is open | `accent` | 1px | `ti-git-pull-request` | 🔵 |
@@ -44,6 +45,8 @@ The colour variables are the app's role colours: `accent`, `danger`, `success`, 
 **One-branch projects** (profile "Production branch: none"): MERGED replaces LIVE ON DEV, and LIVE ON STABLE is never used, since there is nothing to promote. The sidebar title is `🟢 MERGED · <ticket id>_<short ticket name>`.
 
 **States without a banner of their own.** CHANGES REQUESTED shows IN PROGRESS: the child is working again. A child report whose status is `needs decision` shows AWAITING YOUR REVIEW, with the question in the detail line: it is the owner's turn, and nothing failed. A report whose status is `blocked` shows NOT LIVE / BLOCKED.
+
+**DISCUSSING** is shown by the parent while a planning session is open, and by the planning session itself. Its sidebar title is `💬 DISCUSSING · <ticket id>_<short ticket name>`.
 
 A child's own "promoted" only means promoted and handed back. The **parent** announces LIVE ON STABLE, after the production build is confirmed and one real check passes.
 

@@ -4,7 +4,7 @@ You run Signalman by typing short commands to the [parent](glossary.md#parent) s
 
 | Type this | What happens | Changes anything? |
 |---|---|---|
-| [`DISCUSS TASK <id>`](#discuss-task-id) | Talk a [ticket](glossary.md#ticket) through | No |
+| [`DISCUSS TASK <id>`](#discuss-task-id) | Talk a [ticket](glossary.md#ticket) through, in a [planning session](glossary.md#planning-session) | No: only a short note is written |
 | [`BEGIN TASK <id>`](#begin-task-id) | Start a [child](glossary.md#child) to do the ticket | Yes: starts a child |
 | [`TASK STATUS`](#task-status) | Where things stand | No |
 | [`REVIEW TASK`](#review-task) | The parent checks the child's work | No |
@@ -25,11 +25,25 @@ The examples below use a ClickUp ticket `86abc123` named «Fix login on Safari»
 
 ## DISCUSS TASK &lt;id&gt;
 
-Talk a ticket through before any work starts. The parent reads it, looks at your code, and suggests how to do it. **Nothing changes.** Agree here what is in, what is out, and how you'll know it's done.
+Talk a ticket through before any work starts. **Nothing in your project changes.** You can also just write "Let's discuss 86abc123".
 
-![You typing DISCUSS TASK and the parent suggesting two ways to fix the ticket, under a DISCUSSION banner](images/discuss-task.svg)
+The parent doesn't hold the talk in its own chat. It starts a **[planning session](glossary.md#planning-session)** for it: a new session in the sidebar with a 💬 and a purple **DISCUSSING** banner. Click it and talk there. It reads the ticket and your code, suggests a way, and answers your questions.
 
-*Illustration: a discussion. Nothing changed.*
+![The parent answering DISCUSS TASK with a purple banner and a link to the new planning session](images/discuss-task.svg)
+
+*Illustration: the parent starts a planning session.*
+
+When you agree, the planning session writes a short **[decision note](glossary.md#decision-note)**: what you decided, why, how the work will go, and what is still open. Then it asks you to approve it:
+
+![A planning session with a DISCUSSING banner, a decision note, and the question "Approve this decision note?" with the answers Approve and Change something](images/discuss-planning.svg)
+
+*Illustration: the planning session ends with a note for you to approve.*
+
+Pick **Approve**, or **Change something** and say what. Once you approve, go back to the parent: it reads only the note, sums it up in two or three lines, and asks whether to start the work (`BEGIN TASK`).
+
+Why a separate session? Every message you send makes the parent re-read its whole chat. A long talk there makes every later message cost more. See [Saving credits](saving-credits.md).
+
+**Quick questions are fine in the parent.** "Which ticket is next?" or "what did we decide about the footer?" get a short answer right there. Anything that needs weighing options, or more than a message or two, goes to a planning session.
 
 ## BEGIN TASK &lt;id&gt;
 
@@ -126,7 +140,7 @@ See [Banners, sidebar and the steps of a ticket](lifecycle.md).
 
 ### What each command does in detail
 
-**`DISCUSS TASK`** is the parent's default mode. No files, no settings, no ticket status, no child change.
+**`DISCUSS TASK`** starts a planning session in its own [worktree](glossary.md#worktree), named `sm-plan-86abc123` and titled `💬 DISCUSSING · 86abc123_Fix login on Safari`. The planning session changes no code, settings or tickets; the only file it writes is `.claude/signalman/tasks/86abc123/decision.md`. When it ends, the parent reads that note, not the talk, and adds anything you decided for every ticket to your [profile](profile.md)'s "How we work" section (it shows you the lines). The brief for the child is then built from the note.
 
 **`BEGIN TASK`** works only on these exact words, typed by you: the app only lets a chat start a session in a turn you typed yourself. The parent:
 

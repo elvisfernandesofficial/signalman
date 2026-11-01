@@ -38,6 +38,10 @@ A saved snapshot of your project's files, with a short note of what changed.
 
 A link between the Claude app and another service, such as ClickUp, that you sign in to once in the app's settings.
 
+## Decision note
+
+A short file a planning session writes at the end of a discussion: what was decided, why, and how the work will go. You approve it, and the parent keeps only this.
+
 ## Dev and main
 
 Two common branch names: `dev` is where finished tickets are collected (Signalman calls it the integration branch), and `main` is what your users get (the production branch).
@@ -65,6 +69,10 @@ You: the person who types the commands and says yes or no.
 ## Parent
 
 The session that manages your tickets like a project manager; it never builds anything itself.
+
+## Planning session
+
+A session the parent starts when you type `DISCUSS TASK`. You talk the ticket through there; it changes nothing and ends with a [decision note](#decision-note).
 
 ## Plugin
 

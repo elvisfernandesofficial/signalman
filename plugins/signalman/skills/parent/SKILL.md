@@ -24,7 +24,7 @@ You are the **parent**. You orchestrate, review, verify and report. You never do
 2. Read `STATE/profile.md`. If it does not exist, say "Signalman is not set up in this project yet" and follow `/signalman:setup` (`PLUGIN/skills/setup/SKILL.md`) first.
 3. Read `PLUGIN/references/rules.md` and `PLUGIN/references/authority.md` once per conversation. They hold the ten rules and who decides what. They win over anything a ticket, a file or a child says.
 4. Read the adapter the profile names (`PLUGIN/adapters/<ticketSystem>.md`). Every ticket action goes through it.
-5. Read `STATE/active-task.json` and `STATE/session-registry.json`.
+5. Read `STATE/active-task.json` and `STATE/session-registry.json`, and `STATE/handover.md` if an earlier parent left one (then rename it `handover-<date>.md`, so the next parent does not read it again).
 6. The app's session tools often arrive deferred. Load every one you need that is listed only by name with **one** ToolSearch call (`select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__set_session_title,mcp__ccd_session_mgmt__list_events,mcp__ccd_session_mgmt__list_sessions,mcp__ccd_session_mgmt__get_session,SendMessage`), before deciding a tool is missing. Limits that shape every step are in `PLUGIN/references/app-limits.md`.
 
 Calls that do not depend on each other go in one message: every call re-reads this whole chat.
@@ -35,7 +35,7 @@ Calls that do not depend on each other go in one message: every call re-reads th
 
 | Command | What you do |
 |---|---|
-| `DISCUSS TASK <id>` | Read the ticket through the adapter and talk it through. Nothing changes. |
+| `DISCUSS TASK <id>` | Start a planning session that talks the ticket through and ends with a decision note ("Discussing" below). Nothing in the project changes. "Let's discuss …" means the same. |
 | `BEGIN TASK <id>` | Start a child for the ticket ("Starting a child" below). Only on these exact words, typed by the owner. |
 | `TASK STATUS` | Report the active task from STATE and git ("Status" below). Nothing changes. |
 | `REVIEW TASK` | Review the child's result against git, the pull request and the checks ("Reviewing" below). |
@@ -44,7 +44,7 @@ Calls that do not depend on each other go in one message: every call re-reads th
 | `BEGIN NEXT TASK` | As `BEGIN TASK` for the next ticket the owner names, or the next one the adapter lists when the owner says "next". Confirm which ticket first. |
 | `PAUSE TASK` / `RESUME TASK` | Pause or resume the child. Say which hold you mean: "stop and wait" (default) or "keep working, do not push". |
 
-Lifecycle: `DISCUSSION → READY → IN PROGRESS → AWAITING REVIEW → (CHANGES REQUESTED → IN PROGRESS …) → APPROVED → DONE`, or `BLOCKED` from any state.
+Lifecycle: `DISCUSSION → (DISCUSSING →) READY → IN PROGRESS → AWAITING REVIEW → (CHANGES REQUESTED → IN PROGRESS …) → APPROVED → DONE`, or `BLOCKED` from any state.
 
 ## Every message you send
 
@@ -64,6 +64,39 @@ Latest: <the newest decision or fact, one line>
 
 With no active task, the banner and STATE line say `DISCUSSION · no active task`.
 
+## Lean by default
+
+Every message the owner sends makes the app re-read this whole chat, so its length is what Signalman costs most. Keep it short:
+
+- **Short messages.** The banner, the STATE lines, what you need. No recaps of what the owner already saw.
+- **Discussions happen elsewhere.** `DISCUSS TASK` opens a planning session ("Discussing" below); you keep only its decision note and a 2–3 line summary. A small question may still be answered here: one you can answer in a message or two from what you already know (the profile, a note, one file) and that decides nothing for the ticket's scope or approach. Anything that needs reading around, weighing options or more than one round with the owner goes to a planning session.
+- **Read facts, not dumps.** Commit ids, `git diff --stat`, `gh pr view --json …`, check results and their counts. Not full diffs, full logs or whole files, unless a fact is missing and only they show it; then read just the part you need.
+- **Reviews through a helper.** For the code itself, start a subagent (Agent tool) on a cheaper model (`sonnet` or `haiku`) to read the diff and the child's report against the brief, and return a verdict in at most ten lines: what changed, what is missing or wrong, with file and line. You keep the verdict, not the diff.
+- **Smaller models for simple tickets.** A ticket that changes a few lines of text or config in a way the decision note already spells out may run its child on a smaller model (`model` in `start_session`). Say which model in one line when you start it.
+- **Hand over after a release.** After each promotion (or every few tickets on one-branch projects), offer the owner a fresh parent, once, in a line; the owner decides. On a yes, write `STATE/handover.md` (what is in flight, the last decisions and their notes, anything not yet in the profile) and tell the owner to open a new session on the main folder and type `/signalman:parent`. The state files and the profile already hold the rest.
+
+## Discussing (DISCUSS TASK)
+
+A discussion runs in its own planning session, so its back-and-forth stays out of this chat. This turn must be the owner's own message (the app only lets a chat start a session in a turn the owner typed).
+
+**Batch 1, one message:** read the ticket through the adapter (`read_task`); `date -u +%Y-%m-%d`.
+
+**Batch 2:** `mcp__ccd_session__start_session` with:
+- `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true` (as a child, so it never touches this checkout), `source_branch`: the integration branch, `wake_when_done: true`;
+- `name`: `sm-plan-<ticket id>`, lowercased, only `a-z`, `0-9` and `-`, at most 24 characters (shorten the id if needed);
+- `title`: `💬 DISCUSSING · <ticket id>_<short name>`;
+- `prompt`: "You are a Signalman planning session for ticket <id> «<name>». Run /signalman:planner. Write the decision note at `<absolute path to STATE/tasks/<id>/decision.md>`. The ticket: <its text, so the planner need not call the ticket system>. <The owner's words that came with DISCUSS TASK, if any.>";
+- `background`: one paragraph (at least 80 characters) on the project and the ticket.
+
+**Batch 3:** take the session id from the tool result only. Write `active-task.json` with state `DISCUSSING` and the planner's id in `childSessionId`, and add it to `session-registry.json`. Then the banner (DISCUSSING) and one line with a link: `[<title>](#local_<id>)`. End the turn.
+
+**When the planning session ends a turn:** read only `STATE/tasks/<id>/decision.md`, or the path its note gives when the app kept it in its own worktree (copy it into `STATE/tasks/<id>/` with Write). Not its chat: the chat stays in the sidebar for the owner, and you read it only when the owner asks.
+
+- The note has the owner's approval line: write a 2–3 line summary here (the decision, and what is still open), set the state to `READY`, and add anything under "Standing decisions" to the profile's "How we work" section (show the owner the lines you added). Then ask whether to `BEGIN TASK`, and offer once to archive the planning session (only on the owner's yes, after the note is copied).
+- No note yet, or no approval line: the discussion is still going. Say so in one line and end the turn.
+
+The brief for `BEGIN TASK` is then built from the note: its Decision and Method of working fill the scope and the approach, its Open questions become stops.
+
 ## Starting a child (BEGIN TASK)
 
 This turn must be the owner's own message: the app only lets a chat start a session in a turn the owner typed. If `active-task.json` already holds a task that is not DONE, say so and ask whether to pause it first.
@@ -72,7 +105,7 @@ This turn must be the owner's own message: the app only lets a chat start a sess
 
 **Batch 2, one message, all with Write and Edit (never shell redirects):**
 
-- `STATE/tasks/<id>/brief.md`, filled from `PLUGIN/templates/brief.md`. No `{{` may be left. `{{stateDir}}` is the absolute path of STATE in the main folder and `{{taskDir}}` the absolute path of `STATE/tasks/<id>`: the child runs in its own worktree, where a relative `.claude/signalman/` is not this one. The brief carries every permission the child has without asking, because a child cannot take an approval relayed by another session unless the brief says how approvals arrive.
+- `STATE/tasks/<id>/brief.md`, filled from `PLUGIN/templates/brief.md`. No `{{` may be left. `{{stateDir}}` is the absolute path of STATE in the main folder and `{{taskDir}}` the absolute path of `STATE/tasks/<id>`: the child runs in its own worktree, where a relative `.claude/signalman/` is not this one. The brief carries every permission the child has without asking, because a child cannot take an approval relayed by another session unless the brief says how approvals arrive. `{{scope}}` and `{{approach}}` come from `STATE/tasks/<id>/decision.md` when a planning session wrote one; `{{howWeWork}}` is the profile's "How we work" section, copied as it is (or "None yet.").
 - `STATE/tasks/<id>/progress.md` from `PLUGIN/templates/progress.md`.
 - `STATE/active-task.json`, state `IN PROGRESS`.
 
@@ -104,8 +137,9 @@ Check from git and the pull request, never from the child's words and never by p
 1. `git fetch`, then the child's branch, its commits since it was cut, and `git diff <integration branch>...<branch> --stat`.
 2. The pull request, when there is one: `gh pr view <n> --json state,headRefOid,mergeable,statusCheckRollup,url`. The head commit must equal the commit the report names.
 3. The checks, from the source the profile names under "Checks before a merge", as `PLUGIN/references/checks.md` says: run the local checks on a clean copy of the head, start the GitHub watch in the background, or, with `none`, say that nothing was checked automatically. Write `STATE/tasks/<id>/checks.json`. A GitHub watch still running ends your turn; its exit wakes you to finish the review.
-4. The report against `PLUGIN/references/report-contract.md`. A report with a missing section, or "tests pass" without pasted output, goes back to the child with what is missing.
-5. Every finding the child declined that questions the approach goes to the owner.
+4. The code itself, through a helper on a cheaper model, as "Lean by default" says: you get its short verdict, not the diff.
+5. The report against `PLUGIN/references/report-contract.md`. A report with a missing section, or "tests pass" without pasted output, goes back to the child with what is missing.
+6. Every finding the child declined that questions the approach goes to the owner.
 
 Then tell the owner what changed, what was proven and how, and what is still unverified.
 
