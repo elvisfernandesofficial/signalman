@@ -19,7 +19,20 @@ With `--show`: say what you found and the profile you would write, and write not
 
 ## Steps
 
-1. **The repository.** `git rev-parse --show-toplevel` and `git rev-parse --verify HEAD` must pass; otherwise say "Signalman needs a git repository with at least one commit" and stop. Note `git rev-parse --git-common-dir` (in a worktree it is the main checkout's `.git`).
+1. **The repository.** `git rev-parse --show-toplevel` and `git rev-parse --verify HEAD` must pass; otherwise say "Signalman needs a git repository with at least one commit" and stop. Note `git rev-parse --path-format=absolute --git-common-dir` (in a worktree it is the main checkout's `.git`; without the flag the main checkout prints a relative `.git`).
+
+   **Main folder or worktree.** The main folder is the parent directory of that `.git`. Compare it with `--show-toplevel`, with slashes made the same and, on Windows, ignoring case. If they differ, this session runs in a worktree: stop before any question or write (with `--show`, go on reading but still say this first) and tell the owner, in these words or close to them:
+
+   > This session runs in a worktree (`<toplevel>`), not in the project's main folder (`<main folder>`). Signalman's setup and parent must run in the main folder. The app will not let this session write there or move there, and a session started from this one would land in a worktree too, so you need to start one yourself:
+   >
+   > 1. In the Claude desktop app, start a new session in the Code tab.
+   > 2. Pick the folder `<main folder>`.
+   > 3. Make sure the worktree option is off.
+   > 4. In that session, type `/signalman:setup`.
+   >
+   > Meanwhile this session can still run `/signalman:setup --show`, which only reads and writes nothing.
+
+   Give both paths in full, as absolute paths in the owner's system's style.
 2. **Read the project, in one message:** `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/`, `.claude/settings.json`, `package.json` or the stack's equivalent, `.github/workflows/`, `git branch -a`, `git remote -v`, and `STATE/profile.md` if it exists.
 3. **Say what you found**, a few short lines, each marked *found in <file>* or *guess*:
    - integration branch (where ticket branches merge) and production branch (what "promote" means), or that the project has only one;
