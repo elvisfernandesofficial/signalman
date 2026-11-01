@@ -10,7 +10,7 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ### Changed
 
-- The user guide is rewritten in plain words for people who build by talking to Claude: a new quick start (eight steps) and glossary, deep detail moved to a "For the curious" section at the end of each page, and illustrated mock-up screenshots of the app in `guide/images/` on every page.
+- The user guide is rewritten in plain words for people who build by talking to Claude: a new quick start (eight steps) and glossary, deep detail moved to a "For the curious" section at the end of each page, and illustrated mock-up screenshots of the app in `guide/images/` on every page. The quick start and setup now say the session you are in can be the parent when it is on the main folder with the worktree option off.
 
 ## [0.3.0] - 2026-11-01
 
