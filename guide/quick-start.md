@@ -61,7 +61,7 @@ Type:
 Signalman looks at your project, tells you what it found, and asks a question or two. For each one, the first answer, marked **(Recommended)**, is the simple choice: just pick it.
 
 - **Which ticket system?** Pick **None (local files only) (Recommended)**: your tickets are then small text files on your computer. Pick **ClickUp** only if your tickets are there and the ClickUp connector is connected in the app.
-- **Make this folder a git repository?** Only asked if it isn't one yet. Pick **Yes**.
+- **Make this folder a git repository?** Only asked if it isn't one yet. Pick **Yes**. This works even in an empty folder.
 - **A handover file from an earlier setup?** Pick **No**, unless you have one.
 
 ![Setup listing what it found and asking which ticket system the project uses](images/setup-questions.svg)

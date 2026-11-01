@@ -32,13 +32,13 @@ If you get it wrong, Signalman stops before changing anything and tells you exac
 
 Every question puts the simple choice first, marked **(Recommended)**. If you're not sure, pick that one.
 
-**If your folder isn't a git repository yet,** Signalman asks first whether to make it one. Pick **Yes**: it runs `git init` and saves everything in the folder as a first version, leaving out passwords, keys and big generated folders. It never does this without your yes.
+**If your folder isn't a git repository yet,** Signalman asks first whether to make it one. Pick **Yes**: it runs `git init` and saves everything in the folder as a first version, leaving out passwords, keys, big generated folders and its own notes folder. An empty folder works too: the first version is then simply empty. It never does this without your yes.
 
 ![Setup saying the folder isn't a git repository yet and offering to make it one](images/setup-make-repo.svg)
 
 *Illustration: setup offering to make your folder a git repository.*
 
-Then Signalman tells you, in a few short lines, what it found in your project: which [branch](glossary.md#branch) finished work goes to, which branch your users get, how ticket branches are named, and which [checks](glossary.md#checks) must pass. Each line says *found in* a file, or *guess*.
+Then Signalman tells you, in a few short lines and plain words, what it found in your project: which [branch](glossary.md#branch) finished work goes into, which branch your users get, how ticket branches are named, and which [checks](glossary.md#checks) must pass. Each line says *found in* a file, or *guess*. If your project has no rule for branch names, it suggests `ticket/{id}-{short-name}`, for example `ticket/T-001-footer-version`.
 
 Then it asks, in one question box, only what it could not find. It always asks which ticket system you use:
 
@@ -99,13 +99,13 @@ A session the app put in a worktree can't do the parent's job. The app doesn't l
 
 ### Everything setup does, in order
 
-1. **Checks the repository.** It needs a git repository with at least one commit. Without one it offers to make it: `git init`, a `.gitignore` for secrets and generated folders if needed, and a first commit of what's there. Only on your yes; on no, it stops.
+1. **Checks the repository.** It needs a git repository with at least one commit. Without one it offers to make it: `git init`, then at once the exclude line for its own folder (below), so its notes are never saved in the first version, a `.gitignore` for secrets and generated folders if needed, and a first commit of what's there. In an empty folder that first commit is empty (`git commit --allow-empty`). Only on your yes; on no, it stops.
 2. **Reads your project** in one go: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.claude/rules/`, `.claude/settings.json`, `package.json` (or your stack's equivalent), `.github/workflows/`, your branches and remotes, whether the GitHub CLI is signed in (`gh auth status`), and an existing profile if there is one. It also checks, once, whether a newer Signalman is out: it compares `claude plugin details signalman` with the latest release tag on GitHub.
-3. **Tells you what it found**, each line marked *found in &lt;file&gt;* or *guess*: the integration branch (where ticket branches merge) and the production branch (what "promote" means), or that you have only one; how ticket branches are named; the checks that must pass before a merge; whether work goes in through pull requests or local merges; how you promote, and how you confirm a production build; project rules the children must keep.
+3. **Tells you what it found**, in plain words, each line marked *found in &lt;file&gt;* or *guess*: the branch finished work goes into (the integration branch) and the branch your users get (the production branch), or that you have only one; how ticket branches are named (`ticket/{id}-{short-name}` if your project has no rule); the checks that must pass before work goes in; whether work goes in through pull requests or is merged on your computer; how work gets to your users (promotion), and how you confirm it arrived; project rules the children must keep.
 4. **Asks you, in one question box,** only what it could not find, and always the ticket system. The first time, it also asks about a handover file.
 5. **Reads the handover file**, if you have one, as notes only: it fills the profile from it where your project's files left a guess, lists the open work, and shows you what it took before writing.
 6. **For ClickUp:** lists your workspace's spaces, folders and lists, asks which list holds this project's tickets, then reads that list's statuses and asks which mean "in progress", "in review" (or none) and "done". See [Ticket systems](tickets.md).
-7. **Writes the [state folder](glossary.md#state-folder)** (below). A new profile's tone is `plain everyday words`.
+7. **Writes the [state folder](glossary.md#state-folder)** (below), and the exclude line if step 1 didn't already. A new profile's tone is `plain everyday words`. What children may do without asking fits how work goes in: push and open a pull request, or, with merges on your computer, just commit to their own ticket branch.
 8. **Closes** with one line saying Signalman is ready, plus the update notice if there is one.
 
 An existing profile keeps every value you set; setup changes only what you agree to and names each change in one line.
