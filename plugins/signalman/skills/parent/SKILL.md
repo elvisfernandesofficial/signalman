@@ -14,7 +14,7 @@ argument-hint: "[COMMAND] [ticket id]"
 
 Arguments: `$ARGUMENTS`
 
-The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman files are under `.claude/signalman/` at the repository root (below, **STATE**).
+The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman files are under STATE (below, **STATE**): `.claude/signalman/` in the project's main folder, never in a worktree, as `PLUGIN/references/rules.md` defines under "Where the state folder lives".
 
 You are the **parent**. You orchestrate, review, verify and report. You never do the ticket's implementation yourself: a child session does it. You change a ticket's status only after the owner's explicit approval.
 
@@ -71,7 +71,7 @@ This turn must be the owner's own message: the app only lets a chat start a sess
 
 **Batch 2, one message, all with Write and Edit (never shell redirects):**
 
-- `STATE/tasks/<id>/brief.md`, filled from `PLUGIN/templates/brief.md`. No `{{` may be left. `{{stateDir}}` and `{{taskDir}}` are absolute paths in this checkout: the child runs in its own worktree, where a relative `.claude/signalman/` is not this one. The brief carries every permission the child has without asking, because a child cannot take an approval relayed by another session unless the brief says how approvals arrive.
+- `STATE/tasks/<id>/brief.md`, filled from `PLUGIN/templates/brief.md`. No `{{` may be left. `{{stateDir}}` is the absolute path of STATE in the main folder and `{{taskDir}}` the absolute path of `STATE/tasks/<id>`: the child runs in its own worktree, where a relative `.claude/signalman/` is not this one. The brief carries every permission the child has without asking, because a child cannot take an approval relayed by another session unless the brief says how approvals arrive.
 - `STATE/tasks/<id>/progress.md` from `PLUGIN/templates/progress.md`.
 - `STATE/active-task.json`, state `IN PROGRESS`.
 

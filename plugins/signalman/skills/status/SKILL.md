@@ -9,7 +9,7 @@ description: >-
 
 # /signalman:status
 
-The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman files are under `.claude/signalman/` (below, **STATE**).
+The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman files are under STATE (below, **STATE**): `.claude/signalman/` in the project's main folder, never in a worktree, as `PLUGIN/references/rules.md` defines under "Where the state folder lives". Status only reads, so it works from a worktree too: it still reads STATE in the main folder.
 
 A status report changes nothing: no messages to children, no titles, no tickets, no files.
 
