@@ -13,7 +13,7 @@ argument-hint: "[--show]"
 
 Arguments: `$ARGUMENTS`
 
-The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman folder is `.claude/signalman/` at the repository root (below, **STATE**).
+The plugin's files are under `${CLAUDE_PLUGIN_ROOT}` (below, **PLUGIN**). This project's Signalman folder is STATE (below, **STATE**): `.claude/signalman/` in the project's main folder, never in a worktree, as `PLUGIN/references/rules.md` defines under "Where the state folder lives".
 
 With `--show`: say what you found and the profile you would write, and write nothing.
 
