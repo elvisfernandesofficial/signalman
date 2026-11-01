@@ -1,4 +1,4 @@
-{ "BROKEN ON PURPOSE
+{
   "name": "signalman",
   "description": "Signalman: a parent/child session workflow for the Claude desktop app, with owner approval gates, visible state and ticket-system adapters",
   "owner": {
