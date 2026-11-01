@@ -28,7 +28,8 @@ Then open a new session: plugins load when a session starts.
 ## Use
 
 1. In your project, `/signalman:setup` asks which ticket system you use (ClickUp or none) and writes a profile to `.claude/signalman/`, excluded from git.
-2. Talk to the parent with these commands:
+2. In the session that will be the parent, type `/signalman:parent`, or just type one of the commands below: either way loads the parent's instructions.
+3. Talk to the parent with these commands:
 
 | Command | Meaning |
 |---|---|
