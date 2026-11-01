@@ -6,6 +6,17 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-01
+
+### Added
+
+- A GitHub Actions workflow, `validate`, runs both `claude plugin validate --strict` checks on every pull request into `dev` and `main`, and on pushes to them. The profile guide shows a `local + github` example with a picture of a pull request's green check.
+
+### Changed
+
+- The quick start and setup say the session you are in can be the parent when it is on the main folder with the worktree option off.
+- The repository keeps LF line endings everywhere (`.gitattributes`), and Troubleshooting explains the harmless "LF will be replaced by CRLF" warning.
+
 ## [0.4.0] - 2026-11-01
 
 ### Changed
@@ -46,7 +57,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.4.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.4.1...dev
+[0.4.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.1
 [0.4.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.0
 [0.3.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.3.0
 [0.2.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.2.0

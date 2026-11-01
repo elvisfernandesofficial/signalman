@@ -38,7 +38,7 @@ You should see a line that says the [plugin](glossary.md#plugin) was installed. 
 
 ## 3. Open a session on your project's main folder
 
-In the Claude app, go to the **Code** tab and start a **new session**:
+Already in a session on your project's own folder, with the worktree option off? Use that one: it can be the parent too. Otherwise, in the Claude app, go to the **Code** tab and start a **new session**:
 
 - pick your project's own folder (for example `C:\work\my-app`),
 - and make sure the **worktree** option is **off**.

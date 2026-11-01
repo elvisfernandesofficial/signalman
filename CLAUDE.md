@@ -23,6 +23,7 @@ Keep this file at the repository root, not inside `plugins/signalman/`: a `CLAUD
 - `version` lives in `plugin.json` only, never in the marketplace entry. Installed copies stay on their version until it changes, so bump it for every change testers should receive (`0.1.x` while private). A local-path install ignores it. Bump it only in a release (see "Releasing"); a ticket branch never changes it.
 - Every ticket adds a line under `## [Unreleased]` in `CHANGELOG.md`, in the same pull request.
 - A limit of the app goes into `references/app-limits.md`, marked *reported* or *seen* with the date.
+- Every text file is LF, in the repository and in every checkout: `.gitattributes` pins it, so Windows git stops warning that LF will be replaced by CRLF and diffs never show whole files changed by line endings alone.
 
 ## Checks
 
@@ -35,6 +36,8 @@ claude plugin validate . --strict
 ```bash
 claude plugin validate ./plugins/signalman --strict
 ```
+
+CI (`.github/workflows/validate.yml`) runs the same two commands on every pull request into `dev` and `main`, as the `validate` check.
 
 ## Trying it locally
 
