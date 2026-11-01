@@ -22,6 +22,7 @@ The first version: a parent session that runs a project's tickets, one child ses
 - Ticket-system adapters: the five-action contract, ClickUp, and "none".
 - Every child gets its own worktree, cut from the integration branch, so children never overwrite each other's files or switch the branch a plugin loads from (D-20).
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
+- Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
 [Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.1.0...dev
 [0.1.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.1.0
