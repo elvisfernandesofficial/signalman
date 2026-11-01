@@ -6,6 +6,8 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-01
+
 ### Added
 
 - A user guide in `guide/`: install, setup, every command with an example, the lifecycle with its banners and sidebar dots, a first ticket end to end, the profile field by field, child sessions, ticket systems, releases, troubleshooting, limits and an FAQ. The README links each page.
@@ -32,5 +34,6 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.1.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.2.0...dev
+[0.2.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.2.0
 [0.1.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.1.0
