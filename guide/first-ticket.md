@@ -80,7 +80,7 @@ The child works again, and you're back at step 5. Or approve:
 
 ## 7. Merge and close
 
-The parent [merges](glossary.md#merge) the work into `dev`, marks the ticket done, saves the child's report, and the banner turns green: **LIVE ON DEV**. The child's dot turns 🟢.
+The parent [merges](glossary.md#merge) the work into `dev`, marks the ticket done, saves the child's report, and the banner turns green: **LIVE ON DEV**. The child's dot turns 🟢. If your project has only one branch, the banner says **MERGED** instead: the work is already what your users get, and you can skip step 8.
 
 ![The parent's review, you approving, and a green LIVE ON DEV banner](images/review-merge.svg)
 

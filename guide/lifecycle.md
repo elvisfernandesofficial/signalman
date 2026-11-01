@@ -7,21 +7,24 @@ You can always see where a [ticket](glossary.md#ticket) stands, in two places:
 
 ## The banners
 
-![Seven coloured banners, one for each state a ticket can be in](images/banners.svg)
+![Eight coloured banners, one for each state a ticket can be in: purple DISCUSSION, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
 
-*Illustration: the seven banners, top to bottom.*
+*Illustration: the eight banners, top to bottom. You see MERGED only if your project has one branch.*
 
 | Banner | Colour | Means | What you do |
 |---|---|---|---|
-| **DISCUSSION** | Light blue | Just talking. Nothing changes. | Talk it through, then `BEGIN TASK <id>`. |
+| **DISCUSSION** | Purple | Just talking. Nothing changes. | Talk it through, then `BEGIN TASK <id>`. |
 | **IN PROGRESS** | Amber | A [child](glossary.md#child) is working. | Nothing. Wait, or `TASK STATUS`. |
 | **AWAITING YOUR REVIEW** | Blue | A step is done and checked. | **Your turn.** Read the summary, then `APPROVE TASK …` or `REQUEST CHANGES …`. |
 | **PR READY** | Blue | A [pull request](glossary.md#pull-request) is open and ready. | **Your turn**, as above. |
 | **LIVE ON DEV** | Green | [Merged](glossary.md#merge) into `dev`. | Nothing, or [promote](glossary.md#promote) when you want. |
 | **LIVE ON STABLE** | Green, thick border | Live for your users, and checked. | Nothing. `BEGIN NEXT TASK`. |
+| **MERGED** | Green | Only if your project has one branch: the work is in it. It takes the place of LIVE ON DEV and LIVE ON STABLE. | Nothing. `BEGIN NEXT TASK`. |
 | **NOT LIVE / BLOCKED** | Red | Something failed, or there's a question only you can answer. | Read the question and answer it. |
 
 The exact shades follow your app's theme, so they look right in light and dark mode.
+
+**Only one branch?** If your project has just one [branch](glossary.md#branch) (your [profile](profile.md#branches) says production branch `none`), finished work goes straight to what your users get. So you see **MERGED** instead of LIVE ON DEV, and never LIVE ON STABLE: there is nothing to promote.
 
 ## The sidebar
 
@@ -46,7 +49,7 @@ DISCUSSION → IN PROGRESS → AWAITING YOUR REVIEW → LIVE ON DEV → LIVE ON 
                   └── you ask for changes
 ```
 
-Red **BLOCKED** can happen at any step.
+Red **BLOCKED** can happen at any step. With one branch, the last two steps are a single green **MERGED**.
 
 ## Where the work stops for you
 
@@ -76,11 +79,16 @@ Signalman tracks eight states. The banners are a little more precise, because th
 | **IN PROGRESS** | A child is working on its own [branch](glossary.md#branch). The app wakes the parent when the child ends a turn. | IN PROGRESS | 🟠 |
 | **CHANGES REQUESTED** | Your change requests went to the child; it goes back to IN PROGRESS. | IN PROGRESS | 🟠 |
 | **AWAITING REVIEW** | The child finished a stage (an audit, a design, or the work with a pull request) and the parent checked it. | AWAITING YOUR REVIEW or PR READY | 🔵 |
-| **APPROVED** | You approved. The parent does what your words covered: merge, promote, close the ticket. | LIVE ON DEV | 🟢 |
-| **DONE** | The ticket is closed, its report saved, the active ticket cleared. | LIVE ON STABLE | 🟢 |
+| **APPROVED** | You approved. The parent does what your words covered: merge, promote, close the ticket. | LIVE ON DEV (MERGED with one branch) | 🟢 |
+| **DONE** | The ticket is closed, its report saved, the active ticket cleared. | LIVE ON STABLE (MERGED with one branch) | 🟢 |
 | **BLOCKED** | A build or check failed, or the work is stuck on a question only you can answer. The question is written out in full, with the options and how to check each. | NOT LIVE / BLOCKED | 🔴 |
 
 With no active ticket the banner reads `DISCUSSION · no active task`.
+
+Two moments have no banner of their own, to keep the list short:
+
+- **Changes requested.** The child is working again, so you see amber **IN PROGRESS**.
+- **A child needs your decision.** You see blue **AWAITING YOUR REVIEW**, with the question in the banner's detail line: it is your turn, and nothing broke. Red **BLOCKED** is for things that failed or are stuck.
 
 ### What a banner holds
 
@@ -91,7 +99,7 @@ STATE  86abc123 · Fix login on Safari
 Latest: The child opened pull request #42; all checks passed.
 ```
 
-The colours are the app's own: info for DISCUSSION, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the two LIVE banners, and danger (red) for BLOCKED.
+The colours are the app's own: pro (purple) for DISCUSSION, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
 
 ### Who says LIVE ON STABLE
 
