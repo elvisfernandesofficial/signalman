@@ -51,6 +51,12 @@ Keep the form that fits, then add any more:
 - Allow: <rows from authority.md the parent may decide here, or none>
 - Always ask: <extra rows, or none>
 
+## How we work
+
+Standing decisions: what the owner decided once for every ticket, so no one asks again. Planning sessions add to it from their decision notes (the parent shows the owner each line it adds); edit it freely. Every brief carries this section as it is.
+
+- <dated decision, e.g. 2026-11-01: every page that shows something on screen gets a picture of it>
+
 ## Tone
 
 - <plain everyday words (default) | neutral | …>

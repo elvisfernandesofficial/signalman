@@ -6,7 +6,7 @@ This repository is a Claude Code plugin marketplace with one plugin, Signalman. 
 
 - `.claude-plugin/marketplace.json`: the marketplace (name `signalman`), pointing at `./plugins/signalman`.
 - `plugins/signalman/`: the plugin itself. Only this folder is copied to users' machines.
-  - `skills/<name>/SKILL.md`: `parent`, `child`, `setup`, `status`, run as `/signalman:<name>`.
+  - `skills/<name>/SKILL.md`: `parent`, `child`, `planner`, `setup`, `status`, run as `/signalman:<name>`.
   - `references/`: rules, authority table, report contract, app limits. Read by the skills through `${CLAUDE_PLUGIN_ROOT}`.
   - `templates/`: banner, brief, progress, final report, profile, state file shapes.
   - `adapters/`: the ticket-system contract and one file per system.
@@ -147,4 +147,4 @@ The first release, 0.1.0, starts at step 6: `plugin.json` already says `0.1.0` a
    claude plugin details signalman
    ```
 
-   Both updates must succeed, and the details must list all four skills: `parent`, `child`, `setup`, `status`. Then open a new session to load the new version.
+   Both updates must succeed, and the details must list all five skills: `parent`, `child`, `planner`, `setup`, `status`. Then open a new session to load the new version.

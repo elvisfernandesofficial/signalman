@@ -7,13 +7,14 @@ You can always see where a [ticket](glossary.md#ticket) stands, in two places:
 
 ## The banners
 
-![Eight coloured banners, one for each state a ticket can be in: purple DISCUSSION, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
+![Nine coloured banners, one for each state a ticket can be in: purple DISCUSSION and DISCUSSING, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
 
-*Illustration: the eight banners, top to bottom. You see MERGED only if your project has one branch.*
+*Illustration: the nine banners, top to bottom. You see MERGED only if your project has one branch.*
 
 | Banner | Colour | Means | What you do |
 |---|---|---|---|
-| **DISCUSSION** | Purple | Just talking. Nothing changes. | Talk it through, then `BEGIN TASK <id>`. |
+| **DISCUSSION** | Purple | Just talking. Nothing changes. | `DISCUSS TASK <id>` to talk a ticket through, or `BEGIN TASK <id>`. |
+| **DISCUSSING** | Purple, light bulb | A [planning session](glossary.md#planning-session) is open for the ticket. Nothing in your project changes. | Talk there, then approve its [decision note](glossary.md#decision-note). Then `BEGIN TASK <id>` in the parent. |
 | **IN PROGRESS** | Amber | A [child](glossary.md#child) is working. | Nothing. Wait, or `TASK STATUS`. |
 | **AWAITING YOUR REVIEW** | Blue | A step is done and checked. | **Your turn.** Read the summary, then `APPROVE TASK …` or `REQUEST CHANGES …`. |
 | **PR READY** | Blue | A [pull request](glossary.md#pull-request) is open and ready. | **Your turn**, as above. |
@@ -30,6 +31,7 @@ The exact shades follow your app's theme, so they look right in light and dark m
 
 The parent puts a dot and the state in front of each child's title:
 
+- 💬 talking it through (a planning session)
 - 🟠 working
 - 🔵 waiting for you
 - 🟢 finished
@@ -44,10 +46,12 @@ If a title looks out of date, type `TASK STATUS`: it always gives the true state
 ## The steps of a ticket
 
 ```
-DISCUSSION → IN PROGRESS → AWAITING YOUR REVIEW → LIVE ON DEV → LIVE ON STABLE
-                  ↑                  │
-                  └── you ask for changes
+DISCUSSION → DISCUSSING → IN PROGRESS → AWAITING YOUR REVIEW → LIVE ON DEV → LIVE ON STABLE
+                                ↑                  │
+                                └── you ask for changes
 ```
+
+DISCUSSING is optional: you can type `BEGIN TASK` straight away when the ticket is clear.
 
 Red **BLOCKED** can happen at any step. With one branch, the last two steps are a single green **MERGED**.
 
@@ -70,12 +74,13 @@ These are the [gates](glossary.md#gate). The work waits for your words at each o
 
 ### The states behind the banners
 
-Signalman tracks eight states. The banners are a little more precise, because they also say where the code is:
+Signalman tracks nine states. The banners are a little more precise, because they also say where the code is:
 
 | State | What is happening | Banner | Sidebar |
 |---|---|---|---|
 | **DISCUSSION** | The default. No child is working; nothing changes. | DISCUSSION | no dot |
-| **READY** | The scope is agreed and the ticket can start. | DISCUSSION | no dot |
+| **DISCUSSING** | A planning session talks the ticket through with you and writes a decision note. The parent waits and keeps only the note. | DISCUSSING | 💬 |
+| **READY** | The scope is agreed (the decision note is approved) and the ticket can start. | DISCUSSION | no dot |
 | **IN PROGRESS** | A child is working on its own [branch](glossary.md#branch). The app wakes the parent when the child ends a turn. | IN PROGRESS | 🟠 |
 | **CHANGES REQUESTED** | Your change requests went to the child; it goes back to IN PROGRESS. | IN PROGRESS | 🟠 |
 | **AWAITING REVIEW** | The child finished a stage (an audit, a design, or the work with a pull request) and the parent checked it. | AWAITING YOUR REVIEW or PR READY | 🔵 |
@@ -92,14 +97,14 @@ Two moments have no banner of their own, to keep the list short:
 
 ### What a banner holds
 
-Chat text can't be coloured, so the banner is a small drawn panel. It has an icon (speech bubbles, a spinner, an eye with a tick, a pull request, a merge, a rocket, a warning triangle), the state in capitals, the ticket, one line of detail, and a `Latest:` line. The same state follows as plain text, so it is in the transcript too:
+Chat text can't be coloured, so the banner is a small drawn panel. It has an icon (speech bubbles, a light bulb, a spinner, an eye with a tick, a pull request, a merge, a rocket, a warning triangle), the state in capitals, the ticket, one line of detail, and a `Latest:` line. The same state follows as plain text, so it is in the transcript too:
 
 ```
 STATE  86abc123 · Fix login on Safari
 Latest: The child opened pull request #42; all checks passed.
 ```
 
-The colours are the app's own: pro (purple) for DISCUSSION, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
+The colours are the app's own: pro (purple) for DISCUSSION and DISCUSSING, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
 
 ### Who says LIVE ON STABLE
 
@@ -113,7 +118,7 @@ The shape is:
 <dot> <STATE> · <ticket id>_<short ticket name>
 ```
 
-For example `🟠 IN PROGRESS · 86abc123_Fix login on Safari` or `🔴 NOT LIVE / BLOCKED · 86abc123_Fix login on Safari`.
+For example `💬 DISCUSSING · 86abc123_Fix login on Safari`, `🟠 IN PROGRESS · 86abc123_Fix login on Safari` or `🔴 NOT LIVE / BLOCKED · 86abc123_Fix login on Safari`.
 
 The parent changes the title at the moment the state changes, not later: messaging a session that has been idle for a long time can be blocked by the app (see [Troubleshooting](troubleshooting.md#idle-sessions-and-the-cost-guard)). Titles depend on the parent remembering to set them.
 

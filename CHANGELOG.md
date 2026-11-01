@@ -6,6 +6,16 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-01
+
+### Added
+
+- Lean parent mode, to save credits: `DISCUSS TASK` (or "Let's discuss …") now starts a planning session (`/signalman:planner`) that talks the ticket through, changes nothing, and ends with a short decision note you approve. The parent keeps only the note. New purple DISCUSSING banner (💬 in the sidebar), a decision note template, and a "How we work" section in the profile for standing decisions, which every brief carries. New guide page [Saving credits](guide/saving-credits.md), with pictures.
+
+### Changed
+
+- The parent is lean by default: short messages, facts instead of full diffs and logs, code reviews by a helper on a cheaper model, smaller models for simple tickets, and an offer to hand over to a fresh parent after each release. [Commands](guide/commands.md#discuss-task-id) and [Banners, sidebar and the steps of a ticket](guide/lifecycle.md) explain DISCUSSING. Existing profiles without "How we work" keep working: the brief then says "None yet."
+
 ## [0.5.1] - 2026-11-01
 
 ### Fixed
@@ -75,7 +85,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.5.1...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.6.0...dev
+[0.6.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.0
 [0.5.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.1
 [0.5.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.0
 [0.4.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.4.1
