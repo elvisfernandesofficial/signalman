@@ -17,6 +17,7 @@ Written by `/signalman:setup`. Everything specific to this project lives here, n
 
 ## Checks before a merge
 
+- Checks source: <local | github | local + github | none>
 - `<command>`: <what it covers>
 
 ## Promotion

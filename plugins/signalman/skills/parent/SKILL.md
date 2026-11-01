@@ -101,9 +101,10 @@ Update the child's title every time its state changes, at that moment: a session
 Check from git and the pull request, never from the child's words and never by poking a live site:
 
 1. `git fetch`, then the child's branch, its commits since it was cut, and `git diff <integration branch>...<branch> --stat`.
-2. The pull request, when there is one: `gh pr view <n> --json state,headRefOid,mergeable,statusCheckRollup,url`. The head commit must equal the commit the report names, and the checks must have run on it (not only "nothing failed").
-3. The report against `PLUGIN/references/report-contract.md`. A report with a missing section, or "tests pass" without pasted output, goes back to the child with what is missing.
-4. Every finding the child declined that questions the approach goes to the owner.
+2. The pull request, when there is one: `gh pr view <n> --json state,headRefOid,mergeable,statusCheckRollup,url`. The head commit must equal the commit the report names.
+3. The checks, from the source the profile names under "Checks before a merge", as `PLUGIN/references/checks.md` says: run the local checks on a clean copy of the head, start the GitHub watch in the background, or, with `none`, say that nothing was checked automatically. Write `STATE/tasks/<id>/checks.json`. A GitHub watch still running ends your turn; its exit wakes you to finish the review.
+4. The report against `PLUGIN/references/report-contract.md`. A report with a missing section, or "tests pass" without pasted output, goes back to the child with what is missing.
+5. Every finding the child declined that questions the approach goes to the owner.
 
 Then tell the owner what changed, what was proven and how, and what is still unverified.
 
@@ -112,7 +113,7 @@ Then tell the owner what changed, what was proven and how, and what is still unv
 Forward the owner's words to the child with SendMessage, starting `signalman · <COMMAND> · Owner said: «<the owner's words, exactly>»`. Never paraphrase an approval. A successful send means delivered, not read.
 
 After `APPROVE TASK`, do only what the owner's words cover, in this order:
-- **Merge:** when the checks have run and passed on the pull request's head, merge it into the integration branch (or let the child do it, as the profile says). Title `🟢 LIVE ON DEV`.
+- **Merge:** first read the pull request's head again. Merge only when `STATE/tasks/<id>/checks.json` holds a passed record with that same commit for every source the profile names (`PLUGIN/references/checks.md`, "The merge rule"); otherwise run the checks again on the new head. With source `none`, tell the owner that nothing was checked automatically. Then merge it into the integration branch (or let the child do it, as the profile says). Title `🟢 LIVE ON DEV`.
 - **Promote:** only when the owner says "promote". Follow the profile's promotion steps, then confirm the production build and one real check. Only then announce `LIVE ON STABLE` (title `🟢 LIVE ON STABLE`).
 - **Close the ticket:** `set_status` to the adapter's "done" word, `comment` with the pull request and what was verified, `link_pr`. Copy the child's `final-report.md` into `STATE/tasks/<id>/` with Write: the child's worktree goes when its session is archived. Move the task from `active-task.json` to `completed-tasks.json`, and set `active-task.json` to `null`.
 

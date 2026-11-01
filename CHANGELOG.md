@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- A checks contract (`references/checks.md`): before a merge the parent confirms the checks passed on the exact head commit, from the source the profile names (`local`, `github`, `local + github` or `none`), and records the result in `checks.json`. Setup suggests a source; "no checks reported" never counts as a pass (D-23).
+
 ## [0.2.0] - 2026-11-01
 
 ### Added

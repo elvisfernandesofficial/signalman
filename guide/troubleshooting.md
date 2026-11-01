@@ -72,6 +72,26 @@ claude plugin marketplace add elvisfernandesofficial/signalman
 
 Where are its notes? In the child's worktree, at `.claude\signalman\tasks\<id>\progress.md`. The child gives the full path; `git worktree list` in your main folder shows every worktree.
 
+## "GitHub reported no checks"
+
+**What happened:** your profile's checks source includes `github`, but GitHub ran no checks on the pull request's latest commit. The parent counts that as not passed, never as a pass, and does not merge.
+
+**Check, in this order:**
+
+1. **Does the project have CI on GitHub?** Look for files in `.github/workflows/`. If there are none, GitHub has nothing to run: change the checks source in your [profile](profile.md#checks-before-a-merge) to `local` (or `none`).
+2. **Was it too soon?** Right after a push, a workflow can take a moment to start. The parent tries the wait once more by itself, then asks you.
+3. **Do the workflows run on pull requests into this branch?** A workflow that runs only on `push` to `main`, or only for some paths, reports nothing on a ticket's pull request. Open the pull request's Checks tab on GitHub to see what ran.
+
+## A check never finishes
+
+**What happened:** the parent is waiting for GitHub checks that stay pending: a stuck runner, a job waiting for approval, a workflow waiting for a free machine. The parent does not check on it again and again; it waits for the check to end.
+
+**What to do:**
+
+1. Type `TASK STATUS`: it shows which checks are still pending, from GitHub.
+2. Open the pull request's Checks tab on GitHub and see why it waits. Rerun or cancel the job there if it is stuck.
+3. When the check ends, the parent is woken and finishes its review. If you want to stop waiting, tell the parent; it will not merge without the check.
+
 ## The parent stopped after many automated turns
 
 The app delivers at most about ten turns in a row that were started by a child's note, without a word from you. After a run like that, the parent says in one line that your word keeps it going. Type anything, for example `TASK STATUS`.

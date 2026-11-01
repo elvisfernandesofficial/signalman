@@ -41,12 +41,19 @@ Below, each section with an example from a small web app.
 ```markdown
 ## Checks before a merge
 
+- Checks source: local + github
+- `npm ci`: install packages
 - `npm test`: unit tests
 - `npm run lint`: lint over the whole project
 - `npm run build`: the production build
 ```
 
-The commands a child must run and paste the output of, exactly as your CI runs them: the same command, paths and flags. A check over only the touched files does not count. See [Child sessions](children.md#what-counts-as-evidence).
+- **Checks source:** where the parent gets its own proof that the checks passed, before it merges. It never takes the child's word.
+  - `local`: the parent runs the commands below itself, on a clean copy of the pull request's latest commit. Use this when you have no CI, or CI that is not on GitHub (GitLab, a build server).
+  - `github`: the parent waits for your GitHub checks (GitHub Actions or any other app that reports checks on pull requests) to finish on that commit.
+  - `local + github`: both, on the same commit. Setup suggests this when your project has `.github/workflows/`, and `local` otherwise.
+  - `none`: nothing is checked automatically. The parent still reads the child's pasted output, and tells you plainly before every merge that nothing else was checked.
+- **The commands:** what a child must run and paste the output of, and what the parent runs with `local`, exactly as your CI runs them: the same command, paths and flags. A check over only the touched files does not count. The parent's clean copy has only committed files, so put any install or build step a check needs first in the list, as `npm ci` above. See [Child sessions](children.md#how-the-parent-confirms-the-checks).
 
 ## Promotion
 
@@ -165,6 +172,8 @@ Dated corrections learned in this project. When something goes wrong and you wan
 
 ## Checks before a merge
 
+- Checks source: local
+- `npm ci`: install packages
 - `npm test`: unit tests
 - `npm run lint`: lint
 
