@@ -62,6 +62,20 @@ The **integration branch** is where finished tickets go. The **production branch
 
 The commands that must pass before any work is [merged](glossary.md#merge). The **checks source** says where the parent gets its own proof that they passed: `local` (it runs them itself), `github` (it waits for GitHub to run them), `local + github` (both), or `none`.
 
+**Example: a project with GitHub Actions.** Your project has a [CI](glossary.md#ci) file in `.github/workflows/` that runs `npm test` on every [pull request](glossary.md#pull-request). Write the same commands in the profile and pick `local + github`:
+
+```markdown
+- Checks source: local + github
+- `npm ci`: install packages
+- `npm test`: unit tests
+```
+
+Now the parent runs `npm ci` and `npm test` itself, and also waits for the green tick on the pull request page. It merges only when both say "passed" for the same, latest [commit](glossary.md#commit).
+
+![A pull request page on GitHub with one check, "validate", marked with a green tick and "All checks have passed"](images/github-checks.svg)
+
+*Illustration: a pull request on GitHub after its checks passed.*
+
 ## Promotion
 
 ```markdown

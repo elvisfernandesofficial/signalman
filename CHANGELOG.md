@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- A GitHub Actions workflow, `validate`, runs both `claude plugin validate --strict` checks on every pull request into `dev` and `main`, and on pushes to them. The profile guide shows a `local + github` example with a picture of a pull request's green check.
+
 ### Changed
 
 - The quick start and setup say the session you are in can be the parent when it is on the main folder with the worktree option off.

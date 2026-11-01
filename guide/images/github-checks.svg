@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<title>Illustration: a pull request on GitHub with a passed "validate" check</title>
+<rect x="0.5" y="0.5" width="1039" height="559" rx="12" fill="#ffffff" stroke="#cfccc2"/>
+<path d="M0.5 48V12A11.5 11.5 0 0 1 12 0.5H1028A11.5 11.5 0 0 1 1039.5 12V48Z" fill="#efede5"/>
+<line x1="0" y1="48" x2="1040" y2="48" stroke="#e3e0d6"/>
+<circle cx="24" cy="24" r="6" fill="#e0dcd0"/><circle cx="44" cy="24" r="6" fill="#e0dcd0"/><circle cx="64" cy="24" r="6" fill="#e0dcd0"/>
+<rect x="96" y="12" width="760" height="24" rx="12" fill="#ffffff" stroke="#e3e0d6"/>
+<text x="114" y="29" font-size="13" fill="#6f6d66">github.com/you/my-app/pull/42</text>
+<rect x="0.5" y="48.5" width="1039" height="52" fill="#f6f8fa"/>
+<line x1="0" y1="100.5" x2="1040" y2="100.5" stroke="#d0d7de"/>
+<text x="32" y="80" font-size="15" fill="#1f2328"><tspan>you / </tspan><tspan font-weight="600">my-app</tspan></text>
+<text x="32" y="148" font-size="24" fill="#1f2328"><tspan>Fix login on Safari </tspan><tspan fill="#59636e">#42</tspan></text>
+<rect x="32" y="166" width="72" height="28" rx="14" fill="#1f883d"/>
+<text x="68" y="185" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Open</text>
+<text x="118" y="185" font-size="14" fill="#59636e"><tspan>wants to merge 1 commit into </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="13" fill="#0969da">dev</tspan><tspan> from </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="13" fill="#0969da">feat/86abc123_Fix-login</tspan></text>
+<line x1="32" y1="216" x2="1008" y2="216" stroke="#d0d7de"/>
+<text x="32" y="246" font-size="14" fill="#1f2328" font-weight="600">Conversation</text>
+<text x="160" y="246" font-size="14" fill="#59636e">Commits 1</text>
+<text x="262" y="246" font-size="14" fill="#59636e">Checks 1</text>
+<text x="356" y="246" font-size="14" fill="#59636e">Files changed 1</text>
+<rect x="32" y="258" width="104" height="2" fill="#fd8c73"/>
+<rect x="96.5" y="292.5" width="880" height="228" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<circle cx="64" cy="318" r="18" fill="#1f883d"/>
+<path d="M56 318l6 6 11-12" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="324" font-size="16" font-weight="600" fill="#1f2328">All checks have passed</text>
+<text x="120" y="346" font-size="13" fill="#59636e">1 successful check</text>
+<line x1="97" y1="364.5" x2="976" y2="364.5" stroke="#d0d7de"/>
+<rect x="97" y="365" width="879" height="52" fill="#f6f8fa"/>
+<circle cx="128" cy="391" r="9" fill="#1f883d"/>
+<path d="M123.5 391l3 3 6-6" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="396" font-size="14" fill="#1f2328"><tspan font-weight="600">validate / validate</tspan><tspan fill="#59636e"> (pull_request)  Successful in 41s</tspan></text>
+<text x="936" y="396" font-size="13" fill="#0969da" text-anchor="end">Details</text>
+<line x1="97" y1="417.5" x2="976" y2="417.5" stroke="#d0d7de"/>
+<circle cx="128" cy="452" r="9" fill="#1f883d"/>
+<path d="M123.5 452l3 3 6-6" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="457" font-size="14" fill="#1f2328" font-weight="600">No conflicts with base branch</text>
+<rect x="120" y="476" width="148" height="32" rx="6" fill="#1f883d"/>
+<text x="194" y="497" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Merge pull request</text>
+<text x="284" y="497" font-size="13" fill="#59636e">Signalman's parent merges only after you approve.</text>
+</svg>
