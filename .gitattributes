@@ -1,0 +1,14 @@
+# Keep every text file LF, in the repository and in every checkout,
+# whatever the local core.autocrlf setting.
+* text=auto eol=lf
+
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.svg  text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary

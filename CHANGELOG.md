@@ -9,6 +9,7 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 ### Changed
 
 - The quick start and setup say the session you are in can be the parent when it is on the main folder with the worktree option off.
+- The repository keeps LF line endings everywhere (`.gitattributes`), and Troubleshooting explains the harmless "LF will be replaced by CRLF" warning.
 
 ## [0.4.0] - 2026-11-01
 

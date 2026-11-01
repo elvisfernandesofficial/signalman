@@ -73,6 +73,16 @@ git config --global core.longpaths true
 claude plugin marketplace add elvisfernandesofficial/signalman
 ```
 
+## "LF will be replaced by CRLF" on Windows
+
+You may see this in a terminal, or in a child's report, when git saves files in your own project:
+
+```text
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+```
+
+It is harmless: git is only saying it will change how line ends are stored in your copy, not what the file says. Nothing to do. To make it stop, see [line endings](#line-endings-on-windows) below.
+
 ## The banner is missing or plain
 
 If you see only the `STATE` and `Latest:` lines, the drawing failed, but those lines say the same thing. Tell the session: "start with the Signalman banner". Banners only work in the desktop app.
@@ -90,6 +100,10 @@ Write anything to the parent; it gives it room to send again.
 ### On Windows: "Filename too long"
 
 `claude plugin marketplace add` failed because git on Windows has an old limit on path length, and your Claude config folder can be deep. `core.longpaths` lifts it.
+
+### Line endings on Windows
+
+Every line of a text file ends with an invisible mark. Windows uses two characters (CRLF), Mac and Linux one (LF). Git on Windows is often set to swap them as it saves and loads files, and the warning says it is about to. Signalman's own files pin LF with a `.gitattributes` file. If you want the same in your project, ask Claude: *"Add a .gitattributes that keeps line endings LF."*
 
 ### Why the worktree message
 
