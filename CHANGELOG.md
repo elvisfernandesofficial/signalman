@@ -6,6 +6,11 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- Simpler setup for people new to git: "None (local files only)" comes first and is recommended; setup offers to make the folder a git repository (with a first commit) instead of stopping; without a signed-in GitHub CLI it offers local merges; it asks once for a handover file from an earlier setup; new profiles use the tone "plain everyday words".
+- Every NOT LIVE / BLOCKED message ends with one clear next step, and setup and TASK STATUS say once when a newer Signalman is out, with the two update commands (`references/updates.md`). The quick start, setup and troubleshooting pages explain each, with a new picture of the repository offer.
+
 ## [0.4.1] - 2026-11-01
 
 ### Added

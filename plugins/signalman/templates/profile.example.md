@@ -44,7 +44,7 @@ Written by `/signalman:setup`. Everything specific to this project lives here, n
 
 ## Tone
 
-- <neutral (default) | plain everyday words | …>
+- <plain everyday words (default) | neutral | …>
 
 ## Lessons
 

@@ -4,7 +4,9 @@ Find what you see, then do what it says. Most problems are fixed by starting the
 
 ![A red NOT LIVE / BLOCKED banner, with the parent explaining a refused step and three ways forward](images/blocked.svg)
 
-*Illustration: a red BLOCKED banner. The parent always lists your options.*
+*Illustration: a red BLOCKED banner. The parent lists your options, and the last line is the one next step it recommends.*
+
+**Not sure what to do?** Do what the last line of the red message says, starting with "Next step:".
 
 ## "This session runs in a worktree"
 
@@ -18,6 +20,30 @@ You opened setup or the parent in the wrong kind of [session](glossary.md#sessio
 ![Signalman's message in a worktree session, telling you to open the main folder instead](images/setup-worktree-warning.svg)
 
 *Illustration: the worktree message.*
+
+## "This folder isn't a git repository"
+
+Setup asks whether to make it one. Pick **Yes, make it a git repository**: Signalman runs `git init` and saves everything in the folder as a first version. It leaves out passwords, keys and big generated folders (like `node_modules`) and tells you so.
+
+If git then asks who you are, Signalman asks you for a name and email to save versions under. They stay in this project only.
+
+## "The GitHub CLI isn't installed (or isn't signed in)"
+
+Not a problem. Pick **Merge on this computer**: Signalman puts finished work into your project on your computer, without pull requests. To use GitHub pull requests later, ask Claude *"Install the GitHub CLI and sign me in"*, then run `/signalman:setup` again.
+
+## "A newer Signalman is out"
+
+Setup and `TASK STATUS` tell you once when there is a newer version. Paste these two lines into a [terminal](glossary.md#terminal), one at a time:
+
+```bash
+claude plugin marketplace update signalman
+```
+
+```bash
+claude plugin update signalman@signalman
+```
+
+Then start a new session: the new version loads there.
 
 ## "Signalman is not set up in this project yet"
 

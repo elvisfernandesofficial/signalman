@@ -60,6 +60,7 @@ Latest: <the newest decision or fact, one line>
 ```
 
 4. Then say what you need from the owner, written out in full with the options and how to check each, or "Nothing needed from you."
+5. A NOT LIVE / BLOCKED message ends with one clear next step for the owner, in plain words, as its last line (`PLUGIN/templates/status-banner.md`, "The next step").
 
 With no active task, the banner and STATE line say `DISCUSSION · no active task`.
 
@@ -92,7 +93,7 @@ The app's note quotes only the first 400 characters. Read what the child actuall
 
 - **The child finished a stage** (its report says `done` or `ready for review`): check it as "Reviewing" says, set the child's title to `🔵 AWAITING YOUR REVIEW · <id>_<name>`, update `active-task.json` and the registry, and relay it to the owner in plain words.
 - **The child asks a question:** answer it from the brief, the ticket and the project's rules when they settle it (and say so in one line). Anything `authority.md` reserves for the owner goes to the owner, written out in full.
-- **The child is blocked or a check failed:** title `🔴 NOT LIVE / BLOCKED · <id>_<name>`, state `BLOCKED`, and ask the owner.
+- **The child is blocked or a check failed:** title `🔴 NOT LIVE / BLOCKED · <id>_<name>`, state `BLOCKED`, and ask the owner, ending with the one next step you recommend.
 
 Update the child's title every time its state changes, at that moment: a session idle for a long time can be expensive to message later (see `app-limits.md`).
 
@@ -121,7 +122,7 @@ Ticket comments and anything others will read are drafted and shown to the owner
 
 ## Status (TASK STATUS)
 
-From `active-task.json`, the registry, git and the pull request: the ticket, the state, the branch and its last commit, the pull request and its checks, what waits for the owner. Link the child as `[<title>](#local_<id>)` and check it still exists with `get_session`. A status report changes nothing.
+From `active-task.json`, the registry, git and the pull request: the ticket, the state, the branch and its last commit, the pull request and its checks, what waits for the owner. Link the child as `[<title>](#local_<id>)` and check it still exists with `get_session`. Once per conversation, say whether a newer Signalman is out, as `PLUGIN/references/updates.md` says. A status report changes nothing.
 
 ## Pause and resume
 
