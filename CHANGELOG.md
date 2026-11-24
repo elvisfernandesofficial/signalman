@@ -6,6 +6,8 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-24
+
 ### Added
 
 - Signalman frees disk space. Check copies go right after their checks, and closing a ticket keeps the child's report, notes and screenshots, then deletes its installed packages and build output and says how much space came back. New profile lines `Cleanup after task` (`yes`, `no`, `worktrees too`) and `Build output folders`; profiles without them work as `yes`, and completed-task entries without the new `worktree` field are still read. A whole worktree is removed only after asking. New command `/signalman:cleanup` for older projects: it lists only, unless you add `--apply` and say yes. New guide page [Freeing disk space](guide/cleaning-up.md).
@@ -95,7 +97,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.6.1...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.7.0...dev
+[0.7.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.0
 [0.6.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.1
 [0.6.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.0
 [0.5.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.5.1
