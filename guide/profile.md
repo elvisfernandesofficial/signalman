@@ -86,6 +86,15 @@ Now the parent runs `npm ci` and `npm test` itself, and also waits for the green
 
 What the parent does when you say "promote", and the one thing it checks for real before it says LIVE ON STABLE.
 
+## Cleanup
+
+```markdown
+- Cleanup after task: yes
+- Build output folders: dist
+```
+
+Whether Signalman frees disk space when a ticket is closed: `yes`, `no`, or `worktrees too` (it also offers to remove the ticket's [worktree](glossary.md#worktree), and asks you each time). A profile without these lines works as `yes`. See [Freeing disk space](cleaning-up.md).
+
 ## Project rules the children must keep
 
 ```markdown

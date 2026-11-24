@@ -22,6 +22,7 @@ Signalman lets Claude work through your project's to-do list like a small team. 
 - [Banners, sidebar and the steps of a ticket](lifecycle.md): what each colour means and what you do.
 - [Your first ticket, start to finish](first-ticket.md): one ticket, step by step.
 - [The project profile](profile.md): the settings file, and who decides what.
+- [Freeing disk space](cleaning-up.md): what Signalman cleans up by itself, and the cleanup command.
 - [Child sessions](children.md): what a child does and how its work is checked.
 - [Ticket systems](tickets.md): ClickUp, or tickets as text files.
 - [Versions and releases](releases.md): version numbers and updates.

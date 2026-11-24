@@ -26,6 +26,11 @@ Written by `/signalman:setup`. Everything specific to this project lives here, n
 - Production build confirmed by: <e.g. the host's build log, a deploy status check>
 - One real check after promotion: <e.g. open the changed page and confirm X>
 
+## Cleanup
+
+- Cleanup after task: <yes (default) | no | worktrees too>
+- Build output folders: <extra folder names at the project root that a build makes and git ignores, e.g. dist, build; or none>
+
 ## Project rules the children must keep
 
 - Rule files: <CLAUDE.md, .claude/rules/…>

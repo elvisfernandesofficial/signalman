@@ -16,6 +16,8 @@ The parent answers what the brief, the ticket, the project's rules or the code a
 | `ticket-status` | Changing a ticket's status | Owner's approval, then the parent |
 | `post-comment` | Posting a ticket comment or review reply others will read | Owner, unless the profile allows it |
 | `ui-design` | UI and visual design choices | Owner |
+| `cleanup` | Deleting check copies, and a closed ticket's installed packages and build output, exactly as `references/cleanup.md` allows and the profile's `Cleanup after task` says | Parent |
+| `remove-worktree` | Removing a finished worktree (`references/cleanup.md`) | Owner, each time |
 | `destructive` | Deleting branches, files or data; force-pushing; resetting | Owner |
 | `outside-folder` | Writing outside the project folder; new clones or worktrees | Owner |
 | `install-software` | Installing software or downloading files | Owner |
@@ -30,4 +32,4 @@ The parent answers what the brief, the ticket, the project's rules or the code a
 - **Allow:** owner rows the parent may decide in this project (for example `post-comment` for a team that wants comments posted as work goes).
 - **Always ask:** extra rows the project wants asked.
 
-`credentials`, `settings` and `destructive` can never be handed to the parent.
+`credentials`, `settings`, `destructive` and `remove-worktree` can never be handed to the parent.
