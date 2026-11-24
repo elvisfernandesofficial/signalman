@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- Signalman frees disk space. Check copies go right after their checks, and closing a ticket keeps the child's report, notes and screenshots, then deletes its installed packages and build output and says how much space came back. New profile lines `Cleanup after task` (`yes`, `no`, `worktrees too`) and `Build output folders`; profiles without them work as `yes`, and completed-task entries without the new `worktree` field are still read. A whole worktree is removed only after asking. New command `/signalman:cleanup` for older projects: it lists only, unless you add `--apply` and say yes. New guide page [Freeing disk space](guide/cleaning-up.md).
+
 ## [0.6.1] - 2026-11-01
 
 ### Changed

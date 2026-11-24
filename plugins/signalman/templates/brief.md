@@ -31,7 +31,7 @@ You are the Signalman child session for this ticket. Run `/signalman:child` firs
 - Project folder: your own worktree, the one the app gave you (`git rev-parse --show-toplevel`). Work only there. Never switch branches in the parent's checkout, `{{projectRoot}}`.
 - Branch: in your worktree, cut `{{branch}}` from the latest `{{integrationBranch}}` (fetch first when it has a remote). Pull request back into `{{integrationBranch}}`.
 - Parent's state folder: `{{stateDir}}`. This brief: `{{taskDir}}/brief.md`. Both are absolute paths in the project's main folder, where STATE always lives; read them, never write there (the app blocks a worktree session from writing into another checkout).
-- Your files: `.claude/signalman/tasks/{{ticketId}}/progress.md` (notes as you go) and `.claude/signalman/tasks/{{ticketId}}/final-report.md` (your report), inside your own worktree. Never commit them: add files by name, never `git add -A` or `git add .`. Give both absolute paths in your final message.
+- Your files: `.claude/signalman/tasks/{{ticketId}}/progress.md` (notes as you go) and `.claude/signalman/tasks/{{ticketId}}/final-report.md` (your report), inside your own worktree, with screenshots in `.claude/signalman/tasks/{{ticketId}}/screenshots/`. Never commit them: add files by name, never `git add -A` or `git add .`. Give both absolute paths in your final message.
 
 ## Rules
 

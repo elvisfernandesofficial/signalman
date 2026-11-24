@@ -20,10 +20,11 @@ One command goes in a [planning session](glossary.md#planning-session), not the 
 |---|---|---|
 | [`CLOSE DISCUSSION`](#close-discussion) | End the talk: the planning session writes the decision note for you to approve | No: only the note is written |
 
-Two more:
+Three more:
 
 - `/signalman:parent` wakes the parent without a command. It answers with the current [banner](glossary.md#banner).
 - `/signalman:status` shows the same as `TASK STATUS`, in any session on the main folder.
+- [`/signalman:cleanup`](cleaning-up.md) lists old folders that take up disk space. It deletes nothing unless you add `--apply` and then say yes.
 
 The examples below use a ClickUp ticket `86abc123` named «Fix login on Safari». With no ticket system, ids look like `T-001`.
 
@@ -191,5 +192,6 @@ signalman · APPROVE TASK · Owner said: «merge and close the ticket»
 - `promote` follows your profile's promotion steps. The parent then confirms the production build and does one real check; only then does it say LIVE ON STABLE.
 - `close the ticket` sets the ticket to "done", posts a comment with the pull request and what was verified, and links the pull request.
 - When the ticket is closed, the parent copies the child's report into `.claude/signalman/tasks/<id>/`, moves the ticket to `completed-tasks.json` and clears the active ticket.
+- After closing, it [frees disk space](cleaning-up.md) and says how much.
 
 **`PAUSE TASK` / `RESUME TASK`** change the child's state and the state note in `active-task.json`. `RESUME TASK` tells the child to read its notes and go on, and restores the state from before the pause.
