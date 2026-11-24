@@ -75,7 +75,7 @@ Your projects keep their Signalman notes (the `.claude/signalman/` folder). Dele
 
 - **What the two install commands do.** The first adds Signalman's [marketplace](glossary.md#marketplace) (the list of Signalman versions). The second installs the [plugin](glossary.md#plugin) from it. `--scope user` installs it for you in every project.
 - **Why the desktop app.** Signalman uses the app's own tools to start sessions, draw banners and set sidebar titles (see [Limits](limits.md)).
-- **Checking from a terminal.** `claude plugin details signalman` should list the five skills `parent`, `child`, `planner`, `setup` and `status`.
+- **Checking from a terminal.** `claude plugin details signalman` should list the six skills `parent`, `child`, `planner`, `setup`, `status` and `cleanup`.
 - **Why "Filename too long".** Git on Windows has an old limit on path length, and your Claude config folder can be deep. `core.longpaths` lifts it.
 - **Private repository access.** Either `gh auth login` followed by `gh auth setup-git`, or an SSH key that GitHub knows.
 - **Updating.** The first update command fetches the list of released versions, the second updates your installed copy. Sessions already running keep the old version until you start a new one.

@@ -78,7 +78,7 @@ Design notes for people working on Signalman: [docs/handover.md](docs/handover.m
 ```
 .claude-plugin/marketplace.json   the marketplace
 plugins/signalman/
-  skills/      parent, child, planner, setup, status
+  skills/      parent, child, planner, setup, status, cleanup
   references/  rules, authority, report contract, app limits
   templates/   banner, brief, progress, final report, profile
   adapters/    contract, clickup, none

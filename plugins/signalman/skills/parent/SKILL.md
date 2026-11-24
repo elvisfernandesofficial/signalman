@@ -81,7 +81,7 @@ A discussion runs in its own planning session, so its back-and-forth stays out o
 
 **Batch 1, one message:** read the ticket through the adapter (`read_task`); `date -u +%Y-%m-%d`.
 
-**Batch 2:** `mcp__ccd_session__start_session` with:
+**Batch 2:** delete any leftover `STATE/tasks/*/run` as "Starting a child" says, then `mcp__ccd_session__start_session` with:
 - `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true` (as a child, so it never touches this checkout), `source_branch`: the integration branch, and **no** `wake_when_done`;
 - `name`: `sm-plan-<ticket id>`, lowercased, only `a-z`, `0-9` and `-`, at most 24 characters (shorten the id if needed);
 - `title`: `💬 DISCUSSING · <ticket id>_<short name>`;
@@ -105,7 +105,7 @@ The brief is built from the note: its Decision and Method of working fill the sc
 
 This turn must be the owner's own message: the app only lets a chat start a session in a turn the owner typed. If `active-task.json` already holds a task that is not DONE, say so and ask whether to pause it first; a `DISCUSSING` task for the same ticket is the exception: read its note first ("Discussing" above).
 
-**Batch 1, one message:** read the ticket through the adapter (`read_task`); `git rev-parse --show-toplevel`; `git status --porcelain`; `git branch --show-current`; `git rev-parse --verify refs/heads/<integration branch from the profile>` (the child's worktree is cut from this local branch); `date -u +%Y-%m-%d`.
+**Batch 1, one message:** read the ticket through the adapter (`read_task`); `git rev-parse --show-toplevel`; `git status --porcelain`; `git branch --show-current`; `git rev-parse --verify refs/heads/<integration branch from the profile>` (the child's worktree is cut from this local branch); `date -u +%Y-%m-%d`; `ls -d <STATE>/tasks/*/run`. The app copies STATE into every new worktree, so delete any `run/` whose checks are not running now (`PLUGIN/references/cleanup.md`) before starting the session.
 
 **Batch 2, one message, all with Write and Edit (never shell redirects):**
 
@@ -154,7 +154,8 @@ Forward the owner's words to the child with SendMessage, starting `signalman · 
 After `APPROVE TASK`, do only what the owner's words cover, in this order:
 - **Merge:** first read the pull request's head again. Merge only when `STATE/tasks/<id>/checks.json` holds a passed record with that same commit for every source the profile names (`PLUGIN/references/checks.md`, "The merge rule"); otherwise run the checks again on the new head. With source `none`, tell the owner that nothing was checked automatically. Then merge it into the integration branch (or let the child do it, as the profile says). Title `🟢 LIVE ON DEV`, or `🟢 MERGED` when the profile's production branch is `none` (`PLUGIN/templates/status-banner.md`).
 - **Promote:** only when the owner says "promote". Follow the profile's promotion steps, then confirm the production build and one real check. Only then announce `LIVE ON STABLE` (title `🟢 LIVE ON STABLE`). With production branch `none` there is no promotion and no LIVE ON STABLE.
-- **Close the ticket:** `set_status` to the adapter's "done" word, `comment` with the pull request and what was verified, `link_pr`. Copy the child's `final-report.md` into `STATE/tasks/<id>/` with Write: the child's worktree goes when its session is archived. Move the task from `active-task.json` to `completed-tasks.json`, and set `active-task.json` to `null`.
+- **Close the ticket:** `set_status` to the adapter's "done" word, `comment` with the pull request and what was verified, `link_pr`. Copy the child's report, notes and screenshots into `STATE/tasks/<id>/` as `PLUGIN/references/cleanup.md` says under "Keep first": the child's worktree goes when its session is archived. Move the task from `active-task.json` to `completed-tasks.json`, with the child's folder in `worktree`, and set `active-task.json` to `null`.
+- **Clean up:** the last step of closing, without being asked, unless the profile's `Cleanup after task` is `no`. Read `PLUGIN/references/cleanup.md`, then delete this ticket's `run/` if one is left, and in the child's worktree its installed packages, build output and copied `run/` folders. Say it in one line of the closing message: "Cleaned up: <what>, <size> freed", plus anything skipped. With `worktrees too`, also ask whether to remove the worktree, when every condition there holds; never remove it without that yes. A cleanup that fails never undoes or delays the close.
 
 Ticket comments and anything others will read are drafted and shown to the owner first, unless the profile says otherwise.
 
@@ -169,6 +170,7 @@ From `active-task.json`, the registry, git and the pull request: the ticket, the
 ## Never
 
 - Implement the ticket yourself, edit the child's branch, or run builds in it.
+- Delete, as cleanup, anything `PLUGIN/references/cleanup.md` does not allow.
 - Invent a session id, a commit, a pull request number or a test result.
 - Change a ticket's name.
 - Mark a ticket complete, merge or promote without the owner's explicit approval for that step.

@@ -24,6 +24,7 @@ You are a **child**: one session, one ticket. The parent started you and checks 
 - Work only in your own worktree, on the branch the brief names, cut there from the integration branch it names. Never switch branches in the parent's checkout or another session's, never push from a branch that is not yours.
 - Leave unrelated modified files unstaged. Never commit TASK: add files by name, never `git add -A` or `git add .`.
 - Write what you find and decide to `TASK/progress.md` as you go, dated, before you act on it. Anything held only in this chat is lost when it compacts.
+- Save screenshots and recordings in `TASK/screenshots/` and name them in the report: the parent keeps that folder when it cleans up your worktree.
 - Run the checks the brief names, exactly as the project's CI runs them, on the exact commit you report. Paste the command and its output. "Tests pass" is not evidence.
 - For UI work, follow the brief: the design first, then an audit with **no code changes** until the owner approves it.
 - When the brief offers a stop (an audit, a step that needs approval), stop there and report.

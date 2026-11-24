@@ -34,7 +34,7 @@ The parent runs the profile's check commands itself, on a clean copy of the head
 1. Take the head: `gh pr view <n> --json headRefOid`, or `git rev-parse <ticket branch>` after `git fetch`.
 2. Make a clean copy in `STATE/tasks/<id>/run/`: empty that folder, then `git archive <sha> | tar -x -C <that folder>`. Never run checks in a child's worktree (it may hold uncommitted files) or in the main folder (its branch is not the ticket's). The folder is inside STATE, so it stays out of git and inside the project folder.
 3. Run each check command from the profile, from the copy's root, exactly as written there, one at a time. Keep each one's exit code, the last lines of its output and the time.
-4. Write the `local` record.
+4. Write the `local` record, then delete `run/` at once, passed or failed, as `references/cleanup.md` says ("Deleting"). The next review makes it again.
 
 A copy from `git archive` has only committed files: no installed packages, no build output, no `.env`. If a check needs an install or a build first, that step belongs in the profile's check commands, in order, so it runs here too. A check that cannot run in a clean copy is a finding for the owner, not a reason to run it elsewhere.
 
