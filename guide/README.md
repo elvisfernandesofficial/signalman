@@ -1,10 +1,10 @@
 # The Signalman user guide
 
-Signalman lets Claude work through your project's to-do list like a small team. One [session](glossary.md#session), the **parent**, acts as the project manager. For each [ticket](glossary.md#ticket) it starts a **child** session that does the work. You, the **owner**, type short commands and say yes or no at each step. Coloured [banners](glossary.md#banner) and dots in the sidebar always show you where things stand.
+Signalman lets Claude work through your project's to-do list like a small team. One [session](glossary.md#session), the **parent**, acts as the project manager. For each [ticket](glossary.md#ticket) it starts a **child** session that does the work. You, the **owner**, type short commands and say yes or no at each step. A [status line](glossary.md#status-line) and coloured dots in the sidebar always show you where things stand.
 
-![Nine coloured banners, for the steps of a ticket](images/banners.svg)
+![The nine status lines, for the steps of a ticket](images/states.svg)
 
-*Illustration: the nine banners you will see.*
+*Illustration: the nine status lines you will see.*
 
 ## Start here
 
@@ -19,7 +19,7 @@ Signalman lets Claude work through your project's to-do list like a small team. 
 - [Coming from another setup?](switching-to-signalman.md): start a new parent and take a handover from your old manager chat.
 - [Set up a project](setup.md): run `/signalman:setup` once per project.
 - [Commands](commands.md): everything you can type to the parent, with examples.
-- [Banners, sidebar and the steps of a ticket](lifecycle.md): what each colour means and what you do.
+- [Status line, sidebar and the steps of a ticket](lifecycle.md): what each colour means and what you do.
 - [Your first ticket, start to finish](first-ticket.md): one ticket, step by step.
 - [The project profile](profile.md): the settings file, and who decides what.
 - [Freeing disk space](cleaning-up.md): what Signalman cleans up by itself, and the cleanup command.

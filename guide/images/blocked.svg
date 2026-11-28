@@ -26,20 +26,17 @@
 <text x="496" y="423.0" font-size="12" fill="#6f6d66">Worktree: off</text>
 <circle cx="974" cy="418.0" r="13" fill="#d97757"/>
 <path d="M974 424.0V412.0M969 417.0L974 412.0L979 417.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
-<rect x="338.5" y="72.5" width="653" height="99" rx="8" fill="#fbe9e9" stroke="#ec8f8f" stroke-width="1"/>
-<g transform="translate(354,86) scale(1.1)" fill="none" stroke="#9a2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.4 3.9L2.2 17.6A1.9 1.9 0 0 0 3.8 20.4h16.4a1.9 1.9 0 0 0 1.6-2.8L13.6 3.9a1.9 1.9 0 0 0-3.2 0z"/><path d="M12 16.5h.01"/></g>
-<text x="394" y="105" font-size="16" font-weight="600" letter-spacing="0.6" fill="#9a2626">NOT LIVE / BLOCKED</text>
-<text x="587" y="105" font-size="14" fill="#9a2626">86abc123 · Fix login on Safari</text>
-<text x="394" y="124" font-size="13" fill="#9a2626"><tspan>The app refused a step: git push.</tspan></text>
-<line x1="394" y1="135" x2="976" y2="135" stroke="#9a2626" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="155" font-size="13" fill="#9a2626"><tspan font-weight="600">Latest:</tspan><tspan> The child cannot push its branch.</tspan></text>
-<text x="338" y="203.1" font-size="14" fill="#1f1e1b"><tspan>The app's auto mode stopped the child from pushing its branch. What do you want?</tspan></text>
-<text x="360" y="232.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Allow it:</tspan><tspan> open the child and tell it, in your own words, to push. The app will ask you</tspan></text>
-<text x="360" y="253.1" font-size="14" fill="#1f1e1b"><tspan>to allow it.</tspan></text>
-<text x="342" y="232.1" font-size="14" fill="#6f6d66">1.</text>
-<text x="360" y="278.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Do it yourself:</tspan><tspan> run </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">git push -u origin feat/86abc123_Fix-login-on-Safari</tspan><tspan> in a</tspan></text>
-<text x="360" y="299.1" font-size="14" fill="#1f1e1b"><tspan>terminal, then tell me it is done.</tspan></text>
-<text x="342" y="278.1" font-size="14" fill="#6f6d66">2.</text>
-<text x="360" y="324.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Skip it:</tspan><tspan> type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">REQUEST CHANGES</tspan><tspan> and say what to do instead.</tspan></text>
-<text x="342" y="324.1" font-size="14" fill="#6f6d66">3.</text>
+<rect x="338" y="72" width="654" height="80.3" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="97.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔴 NOT LIVE / BLOCKED · 86abc123 · Fix login on Safari</text>
+<text x="352" y="117.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: The child cannot push its branch.</text>
+<text x="352" y="137.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">The app refused a step: git push.</text>
+<text x="338" y="184.4" font-size="14" fill="#1f1e1b"><tspan>The app's auto mode stopped the child from pushing its branch. What do you want?</tspan></text>
+<text x="360" y="213.4" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Allow it:</tspan><tspan> open the child and tell it, in your own words, to push. The app will ask you</tspan></text>
+<text x="360" y="234.4" font-size="14" fill="#1f1e1b"><tspan>to allow it.</tspan></text>
+<text x="342" y="213.4" font-size="14" fill="#6f6d66">1.</text>
+<text x="360" y="259.4" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Do it yourself:</tspan><tspan> run </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">git push -u origin feat/86abc123_Fix-login-on-Safari</tspan><tspan> in a</tspan></text>
+<text x="360" y="280.4" font-size="14" fill="#1f1e1b"><tspan>terminal, then tell me it is done.</tspan></text>
+<text x="342" y="259.4" font-size="14" fill="#6f6d66">2.</text>
+<text x="360" y="305.4" font-size="14" fill="#1f1e1b"><tspan font-weight="600">Skip it:</tspan><tspan> type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">REQUEST CHANGES</tspan><tspan> and say what to do instead.</tspan></text>
+<text x="342" y="305.4" font-size="14" fill="#6f6d66">3.</text>
 </svg>

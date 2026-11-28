@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="888" viewBox="0 0 820 888" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="819" height="887" rx="12" fill="#ffffff" stroke="#cfccc2"/>
+<rect x="20.5" y="20.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="45.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  💬 DISCUSSING · 86abc123 · Fix login on Safari</text>
+<text x="36" y="65.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Planning session started.</text>
+<text x="36" y="85.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">A planning session is open. Type CLOSE DISCUSSION there when you're done.</text>
+<rect x="20.5" y="116.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="141.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  💬 DISCUSSION CLOSED · 86abc123 · Fix login on Safari</text>
+<text x="36" y="161.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: You approved the note.</text>
+<text x="36" y="181.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Decision note approved. Next: BEGIN TASK 86abc123 in the parent.</text>
+<rect x="20.5" y="212.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="237.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🟠 IN PROGRESS · 86abc123 · Fix login on Safari</text>
+<text x="36" y="257.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: The child started.</text>
+<text x="36" y="277.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">A child is working on branch feat/86abc123_Fix-login-on-Safari.</text>
+<rect x="20.5" y="308.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="333.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔵 AWAITING YOUR REVIEW · 86abc123 · Fix login on Safari</text>
+<text x="36" y="353.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: 1 file changed, 214 tests passed.</text>
+<text x="36" y="373.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">The work is checked. Your turn to look.</text>
+<rect x="20.5" y="404.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="429.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔵 PR READY · 86abc123 · Fix login on Safari</text>
+<text x="36" y="449.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: All checks passed.</text>
+<text x="36" y="469.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Pull request #42 is open into dev.</text>
+<rect x="20.5" y="500.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="525.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🟢 LIVE ON DEV · 86abc123 · Fix login on Safari</text>
+<text x="36" y="545.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Ticket closed, report saved.</text>
+<text x="36" y="565.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Merged into dev.</text>
+<rect x="20.5" y="596.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="621.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🟢 LIVE ON STABLE · 86abc123 · Fix login on Safari</text>
+<text x="36" y="641.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Safari login works on the live site.</text>
+<text x="36" y="661.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Promoted to main. Live build confirmed, one real check passed.</text>
+<rect x="20.5" y="692.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="717.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🟢 MERGED · 86abc124 · Add a footer</text>
+<text x="36" y="737.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Ticket closed, report saved.</text>
+<text x="36" y="757.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Only one branch: merged into main, so it is live.</text>
+<rect x="20.5" y="788.5" width="779" height="80" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="36" y="813.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔴 NOT LIVE / BLOCKED · 86abc123 · Fix login on Safari</text>
+<text x="36" y="833.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Waiting for your answer.</text>
+<text x="36" y="853.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">A check failed: npm test, 2 failed.</text>
+</svg>

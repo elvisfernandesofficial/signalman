@@ -2,17 +2,13 @@
 
 The words this guide uses, each in one plain sentence. Other pages link here the first time they use a word.
 
-![A sidebar with a parent session and three child sessions, and a banner in the chat](images/sidebar.svg)
+![A sidebar with a parent session and three child sessions, and a status line in the chat](images/sidebar.svg)
 
-*Illustration: several of these words on one screen: the sessions in the sidebar (a parent and three children), a banner, and a ticket.*
+*Illustration: several of these words on one screen: the sessions in the sidebar (a parent and three children), a status line, and a ticket.*
 
 ## App
 
 The Claude desktop app, where you talk to Claude; Signalman works in its **Code** tab.
-
-## Banner
-
-The coloured box at the top of each Signalman message that tells you the state of a ticket at a glance.
 
 ## Branch
 
@@ -105,6 +101,10 @@ One conversation with Claude in the app, listed in the sidebar on the left.
 ## State folder
 
 The folder `.claude/signalman/` in your main folder, where Signalman keeps its notes about your project, on your computer only.
+
+## Status line
+
+The two plain lines at the top of each Signalman message, `STATE …` and `Latest: …`, with a coloured dot that tells you the state of a ticket at a glance.
 
 ## Terminal
 

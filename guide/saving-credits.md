@@ -16,9 +16,9 @@ Signalman keeps the parent's chat short. This is called **lean mode**, and it is
 - **Decisions you make once are written down once.** Things you decide for every ticket ("every page gets a picture") go into your [profile](profile.md)'s "How we work" section. Every child gets them, so nobody has to ask again.
 - **The parent reads facts, not piles of text.** It looks at which files changed and whether the [checks](glossary.md#checks) passed, not at every line of code.
 - **A cheaper helper reads the code.** When a child is done, a helper on a smaller model reads the changes and gives the parent a short verdict.
-- **Short messages.** The banner, two lines, and what the parent needs from you. While you're only talking, not even the banner.
+- **Short messages.** Two plain status lines and what the parent needs from you. No drawn pictures: they would cost tokens on every message.
 
-![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a purple DISCUSSION CLOSED banner that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
+![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a 💬 DISCUSSION CLOSED status line that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
 
 *Illustration: the talk stays in the planning session; only the note goes to the parent.*
 

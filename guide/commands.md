@@ -22,7 +22,7 @@ One command goes in a [planning session](glossary.md#planning-session), not the 
 
 Three more:
 
-- `/signalman:parent` wakes the parent without a command. It answers with the current [banner](glossary.md#banner).
+- `/signalman:parent` wakes the parent without a command. It answers with the current [status line](glossary.md#status-line).
 - `/signalman:status` shows the same as `TASK STATUS`, in any session on the main folder.
 - [`/signalman:cleanup`](cleaning-up.md) lists old folders that take up disk space. It deletes nothing unless you add `--apply` and then say yes.
 
@@ -34,11 +34,11 @@ The examples below use a ClickUp ticket `86abc123` named «Fix login on Safari»
 
 Talk a ticket through before any work starts. **Nothing in your project changes.** You can also just write "Let's discuss 86abc123".
 
-The parent doesn't hold the talk in its own chat. It starts a **[planning session](glossary.md#planning-session)** for it: a new session in the sidebar with a 💬 and a purple **DISCUSSING** banner. Click it and talk there. It reads the ticket and your code, suggests a way, and answers your questions.
+The parent doesn't hold the talk in its own chat. It starts a **[planning session](glossary.md#planning-session)** for it: a new session in the sidebar with a 💬 and the state 💬 **DISCUSSING**. Click it and talk there. It reads the ticket and your code, suggests a way, and answers your questions.
 
-The talk is quiet: after its first message, the planning session answers in plain text, with no banner. And the parent hears nothing of it, so your messages there never wake the parent or make its chat longer.
+The talk is quiet: after its first message, the planning session answers in plain text, with no status line. And the parent hears nothing of it, so your messages there never wake the parent or make its chat longer.
 
-![The parent answering DISCUSS TASK with a purple banner and a link to the new planning session](images/discuss-task.svg)
+![The parent answering DISCUSS TASK with a 💬 DISCUSSING status line and a link to the new planning session](images/discuss-task.svg)
 
 *Illustration: the parent starts a planning session.*
 
@@ -46,11 +46,11 @@ The talk is quiet: after its first message, the planning session answers in plai
 
 When you're done talking, type `CLOSE DISCUSSION` **in the planning session**. Only you can close it. The planning session then writes a short **[decision note](glossary.md#decision-note)**: what you decided, why, how the work will go, and what is still open. Then it asks you to approve it:
 
-![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a purple DISCUSSION CLOSED banner that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
+![A planning session: plain-text talk, you typing CLOSE DISCUSSION, the question "Approve this decision note?", and a 💬 DISCUSSION CLOSED status line that says to type BEGIN TASK in the parent](images/discuss-planning.svg)
 
 *Illustration: you close the discussion, approve the note, and the planning session sends you back to the parent.*
 
-Pick **Approve**, or **Change something** and say what. Once you approve, the planning session shows a purple **DISCUSSION CLOSED** banner and tells you the next step: go back to the parent and type `BEGIN TASK <id>`. The parent reads only the note, sums it up in two or three lines, and starts the work.
+Pick **Approve**, or **Change something** and say what. Once you approve, the planning session shows 💬 **DISCUSSION CLOSED** and tells you the next step: go back to the parent and type `BEGIN TASK <id>`. The parent reads only the note, sums it up in two or three lines, and starts the work.
 
 If you type `BEGIN TASK` before closing, the parent starts nothing and tells you to close the discussion first.
 
@@ -62,9 +62,9 @@ Why a separate session? Every message you send makes the parent re-read its whol
 
 Starts one child session that does the ticket. You must type this yourself.
 
-The parent answers with an amber **IN PROGRESS** banner and a link to the child. A new session appears in the sidebar with a 🟠 dot. The ticket's status becomes "in progress".
+The parent answers with 🟠 **IN PROGRESS** and a link to the child. A new session appears in the sidebar with a 🟠 dot. The ticket's status becomes "in progress".
 
-![You typing BEGIN TASK and the parent answering with an amber IN PROGRESS banner and a link to the child](images/begin-task.svg)
+![You typing BEGIN TASK and the parent answering with an 🟠 IN PROGRESS status line and a link to the child](images/begin-task.svg)
 
 *Illustration: starting a ticket.*
 
@@ -84,7 +84,7 @@ The parent checks the child's work itself, never just taking the child's word fo
 
 The parent also does this by itself each time a child says it's done.
 
-![The parent's review, you approving, and a green LIVE ON DEV banner](images/review-merge.svg)
+![The parent's review, you approving, and a 🟢 LIVE ON DEV status line](images/review-merge.svg)
 
 *Illustration: a review (top), then an approval.*
 
@@ -94,7 +94,7 @@ Write what you want changed after the command, in your own words:
 
 > **You:** REQUEST CHANGES Also make the refresh cookie secure, and add a test for it.
 >
-> **Parent:** *(amber IN PROGRESS banner)* Sent your words to the child. Nothing needed from you.
+> **Parent:** *(🟠 IN PROGRESS)* Sent your words to the child. Nothing needed from you.
 
 The parent passes on your words **exactly as you wrote them**. The child works again and reports when done.
 
@@ -105,13 +105,13 @@ You say yes. Add **how far** the parent may go, because it does only what your w
 | You type | The parent |
 |---|---|
 | `APPROVE TASK` | accepts this step and tells the child. Nothing is [merged](glossary.md#merge). |
-| `APPROVE TASK merge` | also merges the work into `dev`, once its checks passed. Banner: 🟢 **LIVE ON DEV** (🟢 **MERGED** if your project has [only one branch](lifecycle.md#the-banners)). |
-| `APPROVE TASK merge and promote` | also [promotes](glossary.md#promote) it to `main`, what your users get, then checks it really works there. Banner: **LIVE ON STABLE**. With only one branch there is nothing to promote. |
+| `APPROVE TASK merge` | also merges the work into `dev`, once its checks passed. State: 🟢 **LIVE ON DEV** (🟢 **MERGED** if your project has [only one branch](lifecycle.md#the-status-line)). |
+| `APPROVE TASK merge and promote` | also [promotes](glossary.md#promote) it to `main`, what your users get, then checks it really works there. State: 🟢 **LIVE ON STABLE**. With only one branch there is nothing to promote. |
 | `APPROVE TASK merge and close the ticket` | also marks the ticket done, with a comment that links the pull request. |
 
 > **You:** APPROVE TASK merge and close the ticket
 >
-> **Parent:** *(green LIVE ON DEV banner)* Merged #42 into `dev`. Ticket set to "complete", with a comment linking #42. Report saved. Not promoted: say "promote" when you want that.
+> **Parent:** *(🟢 LIVE ON DEV)* Merged #42 into `dev`. Ticket set to "complete", with a comment linking #42. Report saved. Not promoted: say "promote" when you want that.
 
 Ticket comments are shown to you as drafts first, unless your [profile](profile.md) allows posting them.
 
@@ -142,14 +142,14 @@ If the child session is gone (archived or deleted), the parent says so and offer
 
 ### How every answer starts
 
-Every answer from the parent starts with a banner, then two lines like these, then what it needs from you (or "Nothing needed from you."). The one exception is plain talk with no ticket under way (DISCUSSION): then you get just the two lines, no banner.
+Every answer from the parent starts with two plain lines like these, then what it needs from you (or "Nothing needed from you."). The dot is the same as in the sidebar. With no ticket under way (DISCUSSION) there is no dot.
 
 ```
-STATE  86abc123 · Fix login on Safari
+STATE  🔵 AWAITING YOUR REVIEW · 86abc123 · Fix login on Safari
 Latest: The child opened pull request #42; all checks passed.
 ```
 
-See [Banners, sidebar and the steps of a ticket](lifecycle.md).
+See [Status line, sidebar and the steps of a ticket](lifecycle.md).
 
 ### What each command does in detail
 
@@ -161,7 +161,7 @@ See [Banners, sidebar and the steps of a ticket](lifecycle.md).
 2. writes the child's brief (`.claude/signalman/tasks/86abc123/brief.md`), its own notes file, and the active ticket;
 3. starts the child in a new [worktree](glossary.md#worktree), named `sm-86abc123` and titled `🟠 IN PROGRESS · 86abc123_Fix login on Safari`, on the branch `feat/86abc123_Fix-login-on-Safari` from `dev`;
 4. sets the ticket to your "in progress" status word;
-5. answers with the IN PROGRESS banner and the link, then ends its turn. When the child ends a turn, the app wakes the parent.
+5. answers with 🟠 IN PROGRESS and the link, then ends its turn. When the child ends a turn, the app wakes the parent.
 
 It changes: a new child session and worktree, the brief and state files, the ticket's status.
 

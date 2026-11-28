@@ -83,7 +83,7 @@ It only reads your project. It never runs your checks or builds, never changes `
 
 ## Next
 
-Read [Banners, sidebar and the steps of a ticket](lifecycle.md), then run [your first ticket](first-ticket.md).
+Read [Status line, sidebar and the steps of a ticket](lifecycle.md), then run [your first ticket](first-ticket.md).
 
 ## For the curious
 

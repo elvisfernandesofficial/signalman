@@ -8,7 +8,7 @@
     {
       "name": "signalman",
       "source": "./plugins/signalman",
-      "description": "One parent session turns tickets into work, starts one child session per ticket, checks every claim against git and asks the owner at each gate. State shows as coloured banners and sidebar titles."
+      "description": "One parent session turns tickets into work, starts one child session per ticket, checks every claim against git and asks the owner at each gate. State shows as a plain status line and sidebar titles."
     }
   ]
 }

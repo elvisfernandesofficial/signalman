@@ -30,13 +30,10 @@
 <path d="M974 395.0V383.0M969 388.0L974 383.0L979 388.0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
 <rect x="881" y="72" width="111" height="43" rx="14" fill="#efede5"/>
 <text x="897" y="98" font-size="14" fill="#1f1e1b"><tspan>TASK STATUS</tspan></text>
-<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#e9edfc" stroke="#8ea2ec" stroke-width="1"/>
-<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#2a3f9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M11 18.9C6.9 18.6 4 16 2 12c2.4-4 5.6-6 10-6s7.6 2 10 6"/><path d="M15 19l2 2 4-4"/></g>
-<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#2a3f9e">AWAITING YOUR REVIEW</text>
-<text x="606" y="170" font-size="14" fill="#2a3f9e">86abc124 · Show the version in the footer</text>
-<text x="394" y="189" font-size="13" fill="#2a3f9e"><tspan>Pull request #43: test passed, lint passed.</tspan></text>
-<line x1="394" y1="200" x2="976" y2="200" stroke="#2a3f9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="220" font-size="13" fill="#2a3f9e"><tspan font-weight="600">Latest:</tspan><tspan> Waiting for you: REVIEW TASK or APPROVE TASK.</tspan></text>
-<text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan>Also running: 86abc123 · Fix login on Safari (IN PROGRESS).</tspan></text>
-<text x="338" y="297.1" font-size="14" fill="#1f1e1b"><tspan>Finished: 86abc125 · Add a dark mode switch, merged into </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">dev</tspan><tspan>.</tspan></text>
+<rect x="338" y="137" width="654" height="80.3" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="162.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔵 AWAITING YOUR REVIEW · 86abc124 · Show the version in the footer</text>
+<text x="352" y="182.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Waiting for you: REVIEW TASK or APPROVE TASK.</text>
+<text x="352" y="202.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Pull request #43: test passed, lint passed.</text>
+<text x="338" y="249.4" font-size="14" fill="#1f1e1b"><tspan>Also running: 86abc123 · Fix login on Safari (IN PROGRESS).</tspan></text>
+<text x="338" y="278.4" font-size="14" fill="#1f1e1b"><tspan>Finished: 86abc125 · Add a dark mode switch, merged into </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">dev</tspan><tspan>.</tspan></text>
 </svg>

@@ -8,11 +8,11 @@ A [child](glossary.md#child) is one Claude [session](glossary.md#session) that d
 2. Does exactly what was asked, nothing more. Other ideas go into its report as suggestions.
 3. Runs your project's [checks](glossary.md#checks) and keeps their real output.
 4. Opens a [pull request](glossary.md#pull-request) with its work.
-5. Writes a report, ends with a banner, and waits.
+5. Writes a report, starts it with its status line, and waits.
 
 ![A child's PR READY message with the checks it ran pasted below](images/child-report.svg)
 
-*Illustration: a child reporting back with a PR READY banner and its checks.*
+*Illustration: a child reporting back with 🔵 PR READY and its checks.*
 
 For design work, the child shows you a design first and changes no code until you approve it.
 
@@ -48,7 +48,7 @@ The parent never takes the child's word for anything. "Tests pass" doesn't count
 4. Writes what it finds and decides into its notes as it goes, before acting on it.
 5. Runs the checks your profile names, on the exact [commit](glossary.md#commit) it reports, and keeps their output.
 6. Pushes its branch and opens a pull request into the integration branch, when the brief allows it.
-7. Writes its report, ends its turn with a banner, and waits.
+7. Writes its report, starts it with its status line, and waits.
 
 When the brief offers a stop (an audit, a design, a step that needs your approval), the child stops there and reports. For UI work it does the design first, then an audit with no code changes until you approve it.
 
@@ -134,10 +134,10 @@ The parent merges only when that file shows a pass, from every source your profi
 
 ### How a child's message starts
 
-Every final message from a child starts with its banner, then:
+Every final message from a child starts with its status line:
 
 ```
-STATE  86abc123 · Fix login on Safari
+STATE  🔵 PR READY · 86abc123 · Fix login on Safari
 Latest: Pull request #42 is open; all checks passed.
 ```
 

@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- No more banners. The parent, children, planning sessions and `TASK STATUS` no longer draw a coloured box on every message, which cost tokens each turn. Every message now starts with two plain lines, `STATE  <dot> <STATE> · <ticket>` and `Latest: …`, with the same coloured dot as the sidebar. `templates/status-banner.md` is now `templates/status-line.md`. The guide's pictures and [lifecycle page](guide/lifecycle.md) show the new line. Nothing to change in your project: update and open a new session.
+
 ## [0.7.0] - 2026-11-24
 
 ### Added

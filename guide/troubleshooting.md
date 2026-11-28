@@ -2,9 +2,9 @@
 
 Find what you see, then do what it says. Most problems are fixed by starting the right session, or by typing `TASK STATUS`.
 
-![A red NOT LIVE / BLOCKED banner, with the parent explaining a refused step and three ways forward](images/blocked.svg)
+![A 🔴 NOT LIVE / BLOCKED status line, with the parent explaining a refused step and three ways forward](images/blocked.svg)
 
-*Illustration: a red BLOCKED banner. The parent lists your options, and the last line is the one next step it recommends.*
+*Illustration: a 🔴 BLOCKED status line. The parent lists your options, and the last line is the one next step it recommends.*
 
 **Not sure what to do?** Do what the last line of the red message says, starting with "Next step:".
 
@@ -51,7 +51,7 @@ The parent found no profile, so it starts setup by itself. If you expected one, 
 
 ## A step was refused in auto mode
 
-In auto mode, the app checks each action and can refuse one it thinks needs a person, for example sending work to GitHub or merging. You'll see a red **NOT LIVE / BLOCKED** banner with the step that was refused.
+In auto mode, the app checks each action and can refuse one it thinks needs a person, for example sending work to GitHub or merging. You'll see 🔴 **NOT LIVE / BLOCKED** with the step that was refused.
 
 - **To allow it:** open the session that was refused and tell it, in your own words, to do the step. The app will ask you to allow it.
 - **Or do it yourself:** run the command the report gives in a [terminal](glossary.md#terminal), then tell the parent it's done.
@@ -109,9 +109,9 @@ warning: in the working copy of 'README.md', LF will be replaced by CRLF the nex
 
 It is harmless: git is only saying it will change how line ends are stored in your copy, not what the file says. Nothing to do. To make it stop, see [line endings](#line-endings-on-windows) below.
 
-## The banner is missing or plain
+## A coloured box appears at the top
 
-If you see only the `STATE` and `Latest:` lines, the drawing failed, but those lines say the same thing. Tell the session: "start with the Signalman banner". Banners only work in the desktop app.
+Signalman shows the state as two plain lines (`STATE …` and `Latest: …`), not as a drawn box. A session that still draws one runs an older Signalman: [update it](updating.md), then open a new session.
 
 ## A sidebar title is wrong or old
 
@@ -161,6 +161,6 @@ Right after a push, a workflow can take a moment to start. A workflow that runs 
 
 The app delivers at most about ten turns in a row started by a child's note, without a word from you; after such a run the parent says in one line that your word keeps it going. It also allows about ten messages from a chat to other sessions for each message you write; the parent keeps its messages to children few and complete, and tells you when it is close to the limit.
 
-### Banners and titles
+### Status lines and titles
 
-The banner is a small panel the session draws with the app's widget tool. Titles are set by the parent whenever a state changes. The parent always trusts git and the pull request over its own files, and tells you where they differ: for example, if `completed-tasks.json` says merged but git shows no merge commit, it says so.
+The status line is plain text, so it costs almost nothing and is in the transcript. Titles are set by the parent whenever a state changes. The parent always trusts git and the pull request over its own files, and tells you where they differ: for example, if `completed-tasks.json` says merged but git shows no merge commit, it says so.
