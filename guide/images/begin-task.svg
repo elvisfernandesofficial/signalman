@@ -28,17 +28,11 @@
 <path d="M974 492.29999999999995V480.29999999999995M969 485.29999999999995L974 480.29999999999995L979 485.29999999999995" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
 <rect x="824" y="72" width="168" height="43" rx="14" fill="#efede5"/>
 <text x="840" y="98" font-size="14" fill="#1f1e1b"><tspan>BEGIN TASK 86abc123</tspan></text>
-<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#fbefd9" stroke="#e9a23b" stroke-width="1"/>
-<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#7c4a06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/></g>
-<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#7c4a06">IN PROGRESS</text>
-<text x="517" y="170" font-size="14" fill="#7c4a06">86abc123 · Fix login on Safari</text>
-<text x="394" y="189" font-size="13" fill="#7c4a06"><tspan>A child is working on branch feat/86abc123_Fix-login-on-Safari, from dev.</tspan></text>
-<line x1="394" y1="200" x2="976" y2="200" stroke="#7c4a06" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="220" font-size="13" fill="#7c4a06"><tspan font-weight="600">Latest:</tspan><tspan> The child started.</tspan></text>
-<rect x="338" y="253" width="654" height="60" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
-<text x="352" y="278.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  86abc123 · Fix login on Safari</text>
-<text x="352" y="298.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: The child started.</text>
-<text x="338" y="344.4" font-size="14" fill="#1f1e1b"><tspan>Started </tspan><tspan fill="#2563c9" text-decoration="underline">IN PROGRESS · 86abc123_Fix login on Safari</tspan><tspan> (click to open it). The ticket is now</tspan></text>
-<text x="338" y="365.4" font-size="14" fill="#1f1e1b"><tspan>"in progress".</tspan></text>
-<text x="338" y="394.4" font-size="14" fill="#1f1e1b"><tspan>Nothing needed from you. I will tell you when the child is done.</tspan></text>
+<rect x="338" y="137" width="654" height="80.3" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="162.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🟠 IN PROGRESS · 86abc123 · Fix login on Safari</text>
+<text x="352" y="182.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: The child started.</text>
+<text x="352" y="202.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">A child is working on branch feat/86abc123_Fix-login-on-Safari, from dev.</text>
+<text x="338" y="249.2" font-size="14" fill="#1f1e1b"><tspan>Started </tspan><tspan fill="#2563c9" text-decoration="underline">IN PROGRESS · 86abc123_Fix login on Safari</tspan><tspan> (click to open it). The ticket is now</tspan></text>
+<text x="338" y="270.2" font-size="14" fill="#1f1e1b"><tspan>"in progress".</tspan></text>
+<text x="338" y="299.2" font-size="14" fill="#1f1e1b"><tspan>Nothing needed from you. I will tell you when the child is done.</tspan></text>
 </svg>

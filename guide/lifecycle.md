@@ -1,29 +1,34 @@
-# Banners, sidebar and the steps of a ticket
+# Status line, sidebar and the steps of a ticket
 
 You can always see where a [ticket](glossary.md#ticket) stands, in two places:
 
-- a coloured **[banner](glossary.md#banner)** at the top of every Signalman message;
-- a coloured **dot** in front of each child's title in the sidebar.
+- a **[status line](glossary.md#status-line)** at the top of every Signalman message, with a coloured dot;
+- the same coloured **dot** in front of each child's title in the sidebar.
 
-## The banners
+## The status line
 
-![Nine coloured banners: purple DISCUSSING and DISCUSSION CLOSED, amber IN PROGRESS, two blue review banners, green LIVE ON DEV, LIVE ON STABLE and MERGED, red NOT LIVE / BLOCKED](images/banners.svg)
+Every Signalman message starts with two plain lines, for example:
 
-*Illustration: the nine banners, top to bottom. You see MERGED only if your project has one branch.*
+```
+STATE  🔵 PR READY · 86abc123 · Fix login on Safari
+Latest: All checks passed.
+```
 
-| Banner | Colour | Means | What you do |
-|---|---|---|---|
-| **DISCUSSING** | Purple, light bulb | A [planning session](glossary.md#planning-session) is open for the ticket. Nothing in your project changes. You see it once in the parent and once at the top of the planning session; after that the talk is plain text. | Talk there. When you're done, type `CLOSE DISCUSSION` there. |
-| **DISCUSSION CLOSED** | Purple, tick | You closed the discussion and approved its [decision note](glossary.md#decision-note). Only the planning session shows it. | Go back to the parent and type `BEGIN TASK <id>`. |
-| **IN PROGRESS** | Amber | A [child](glossary.md#child) is working. | Nothing. Wait, or `TASK STATUS`. |
-| **AWAITING YOUR REVIEW** | Blue | A step is done and checked. | **Your turn.** Read the summary, then `APPROVE TASK …` or `REQUEST CHANGES …`. |
-| **PR READY** | Blue | A [pull request](glossary.md#pull-request) is open and ready. | **Your turn**, as above. |
-| **LIVE ON DEV** | Green | [Merged](glossary.md#merge) into `dev`. | Nothing, or [promote](glossary.md#promote) when you want. |
-| **LIVE ON STABLE** | Green, thick border | Live for your users, and checked. | Nothing. `BEGIN NEXT TASK`. |
-| **MERGED** | Green | Only if your project has one branch: the work is in it. It takes the place of LIVE ON DEV and LIVE ON STABLE. | Nothing. `BEGIN NEXT TASK`. |
-| **NOT LIVE / BLOCKED** | Red | Something failed, or there's a question only you can answer. | Read the question and answer it. |
+![The nine status lines, from DISCUSSING to NOT LIVE / BLOCKED](images/states.svg)
 
-The exact shades follow your app's theme, so they look right in light and dark mode.
+*Illustration: the nine status lines, top to bottom. You see MERGED only if your project has one branch.*
+
+| State | Means | What you do |
+|---|---|---|
+| 💬 **DISCUSSING** | A [planning session](glossary.md#planning-session) is open for the ticket. Nothing in your project changes. You see it once in the parent and once at the top of the planning session; after that the talk is plain text. | Talk there. When you're done, type `CLOSE DISCUSSION` there. |
+| 💬 **DISCUSSION CLOSED** | You closed the discussion and approved its [decision note](glossary.md#decision-note). Only the planning session shows it. | Go back to the parent and type `BEGIN TASK <id>`. |
+| 🟠 **IN PROGRESS** | A [child](glossary.md#child) is working. | Nothing. Wait, or `TASK STATUS`. |
+| 🔵 **AWAITING YOUR REVIEW** | A step is done and checked. | **Your turn.** Read the summary, then `APPROVE TASK …` or `REQUEST CHANGES …`. |
+| 🔵 **PR READY** | A [pull request](glossary.md#pull-request) is open and ready. | **Your turn**, as above. |
+| 🟢 **LIVE ON DEV** | [Merged](glossary.md#merge) into `dev`. | Nothing, or [promote](glossary.md#promote) when you want. |
+| 🟢 **LIVE ON STABLE** | Live for your users, and checked. | Nothing. `BEGIN NEXT TASK`. |
+| 🟢 **MERGED** | Only if your project has one branch: the work is in it. It takes the place of LIVE ON DEV and LIVE ON STABLE. | Nothing. `BEGIN NEXT TASK`. |
+| 🔴 **NOT LIVE / BLOCKED** | Something failed, or there's a question only you can answer. | Read the question and answer it. |
 
 **Only one branch?** If your project has just one [branch](glossary.md#branch) (your [profile](profile.md#branches) says production branch `none`), finished work goes straight to what your users get. So you see **MERGED** instead of LIVE ON DEV, and never LIVE ON STABLE: there is nothing to promote.
 
@@ -72,15 +77,15 @@ These are the [gates](glossary.md#gate). The work waits for your words at each o
 
 ## For the curious
 
-### The states behind the banners
+### The states behind the status line
 
-Signalman tracks nine states. The banners are a little more precise, because they also say where the code is:
+Signalman tracks nine states. The status line is a little more precise, because it also says where the code is:
 
-| State | What is happening | Banner | Sidebar |
+| State | What is happening | Status line | Sidebar |
 |---|---|---|---|
-| **DISCUSSION** | The default. No child is working; nothing changes. | none (two plain lines) | no dot |
+| **DISCUSSION** | The default. No child is working; nothing changes. | DISCUSSION, no dot | no dot |
 | **DISCUSSING** | A planning session talks the ticket through with you and, when you type `CLOSE DISCUSSION`, writes a decision note. The parent hears nothing until you type `BEGIN TASK`, then reads only the note. | DISCUSSING, then DISCUSSION CLOSED in the planning session | 💬 |
-| **READY** | The scope is agreed (the decision note is approved) and the ticket can start. | none (two plain lines) | no dot |
+| **READY** | The scope is agreed (the decision note is approved) and the ticket can start. | READY, no dot | no dot |
 | **IN PROGRESS** | A child is working on its own [branch](glossary.md#branch). The app wakes the parent when the child ends a turn. | IN PROGRESS | 🟠 |
 | **CHANGES REQUESTED** | Your change requests went to the child; it goes back to IN PROGRESS. | IN PROGRESS | 🟠 |
 | **AWAITING REVIEW** | The child finished a stage (an audit, a design, or the work with a pull request) and the parent checked it. | AWAITING YOUR REVIEW or PR READY | 🔵 |
@@ -88,23 +93,16 @@ Signalman tracks nine states. The banners are a little more precise, because the
 | **DONE** | The ticket is closed, its report saved, the active ticket cleared. | LIVE ON STABLE (MERGED with one branch) | 🟢 |
 | **BLOCKED** | A build or check failed, or the work is stuck on a question only you can answer. The question is written out in full, with the options and how to check each. | NOT LIVE / BLOCKED | 🔴 |
 
-While you're only talking (DISCUSSION), the parent draws no banner, so plain talk stays light: you see just the two lines, for example `STATE  DISCUSSION · no active task`.
+While you're only talking (DISCUSSION), the line has no dot: `STATE  DISCUSSION · no active task`.
 
-Two moments have no banner of their own, to keep the list short:
+Two moments have no status of their own, to keep the list short:
 
 - **Changes requested.** The child is working again, so you see amber **IN PROGRESS**.
-- **A child needs your decision.** You see blue **AWAITING YOUR REVIEW**, with the question in the banner's detail line: it is your turn, and nothing broke. Red **BLOCKED** is for things that failed or are stuck.
+- **A child needs your decision.** You see blue **AWAITING YOUR REVIEW**, with the question right below the status line: it is your turn, and nothing broke. Red **BLOCKED** is for things that failed or are stuck.
 
-### What a banner holds
+### Why plain text
 
-Chat text can't be coloured, so the banner is a small drawn panel. It has an icon (a light bulb, a tick, a spinner, an eye with a tick, a pull request, a merge, a rocket, a warning triangle), the state in capitals, the ticket, one line of detail, and a `Latest:` line. The same state follows as plain text, so it is in the transcript too:
-
-```
-STATE  86abc123 · Fix login on Safari
-Latest: The child opened pull request #42; all checks passed.
-```
-
-The colours are the app's own: pro (purple) for DISCUSSING and DISCUSSION CLOSED, warning (amber) for IN PROGRESS, accent (blue) for the two review banners, success (green) for the LIVE banners and MERGED, and danger (red) for BLOCKED.
+Earlier versions drew a coloured box at the top of each message. Every box was drawn again on every turn and cost tokens, so the state is now plain text with the same coloured dot as the sidebar. It is also in the transcript, so you can search it.
 
 ### Who says LIVE ON STABLE
 

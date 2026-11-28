@@ -8,7 +8,7 @@ This repository is a Claude Code plugin marketplace with one plugin, Signalman. 
 - `plugins/signalman/`: the plugin itself. Only this folder is copied to users' machines.
   - `skills/<name>/SKILL.md`: `parent`, `child`, `planner`, `setup`, `status`, `cleanup`, run as `/signalman:<name>`.
   - `references/`: rules, authority table, report contract, app limits. Read by the skills through `${CLAUDE_PLUGIN_ROOT}`.
-  - `templates/`: banner, brief, progress, final report, profile, state file shapes.
+  - `templates/`: status line, brief, progress, final report, profile, state file shapes.
   - `adapters/`: the ticket-system contract and one file per system.
 - `docs/`: design notes for people working on Signalman. Not shipped.
 
