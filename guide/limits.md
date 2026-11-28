@@ -4,7 +4,7 @@ What Signalman can't do yet, or does in a particular way because of how the Clau
 
 ![A sidebar with the parent and three children: one amber, one blue, one green](images/sidebar.svg)
 
-*Illustration: the sidebar titles and banners need the desktop app.*
+*Illustration: the sidebar titles need the desktop app.*
 
 ## What Signalman can't do yet
 
@@ -12,7 +12,6 @@ What Signalman can't do yet, or does in a particular way because of how the Clau
 - **Two ticket systems:** ClickUp, or none (text files). GitHub Issues, Jira and Monday.com are planned.
 - **Its rules are instructions, not locks.** "Children never mark a ticket done" is something the sessions follow, not something the app enforces.
 - **Sidebar titles depend on the parent** remembering to change them. `TASK STATUS` always gives the true state.
-- **Banner colours come from the app's theme.** Signalman can't pick its own colours.
 
 ## How the app shapes the work
 
@@ -26,7 +25,7 @@ What Signalman can't do yet, or does in a particular way because of how the Clau
 
 Some of these limits were measured on other projects and are still being re-checked for Signalman.
 
-- **Why desktop only.** Starting child sessions, the coloured banners and the sidebar titles use the desktop app's own tools. In a plain terminal Signalman would need a text-only status line, which isn't built yet.
+- **Why desktop only.** Starting child sessions and the sidebar titles use the desktop app's own tools. In a plain terminal the status line would still work, but there would be nothing to start sessions or set titles with.
 - **Rules as words.** A later add-on with hooks could enforce the hard rules, and could set sidebar titles automatically.
 - **You type every start.** The app lets a chat start a new session only in a turn you typed. So a child is never started from a turn the app opened on its own (for example when a child's note woke the parent).
 - **The main folder.** A session the app put in a [worktree](glossary.md#worktree) can't write the main folder or move there, and the sessions it starts land in worktrees too. Signalman spots this and tells you to start a session on the main folder yourself. See [Set up a project](setup.md#why-the-main-folder).

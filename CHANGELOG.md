@@ -6,6 +6,12 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-11-28
+
+### Changed
+
+- No more banners. The parent, children, planning sessions and `TASK STATUS` no longer draw a coloured box on every message, which cost tokens each turn. Every message now starts with two plain lines, `STATE  <dot> <STATE> · <ticket>` and `Latest: …`, with the same coloured dot as the sidebar. `templates/status-banner.md` is now `templates/status-line.md`. The guide's pictures and [lifecycle page](guide/lifecycle.md) show the new line. Nothing to change in your project: update and open a new session.
+
 ## [0.7.0] - 2026-11-24
 
 ### Added
@@ -97,7 +103,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.7.0...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.7.1...dev
+[0.7.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.1
 [0.7.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.0
 [0.6.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.1
 [0.6.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.0

@@ -1,6 +1,6 @@
 # Signalman
 
-Signalman lets Claude work through your project's tickets like a small team, inside the Claude desktop app. One session plans and checks, one session per ticket does the work, and you say yes or no at every step while coloured banners and sidebar dots show where everything stands.
+Signalman lets Claude work through your project's tickets like a small team, inside the Claude desktop app. One session plans and checks, one session per ticket does the work, and you say yes or no at every step while a status line and coloured sidebar dots show where everything stands.
 
 ![A sidebar with a parent session and three children marked amber, blue and green](guide/images/sidebar.svg)
 
@@ -58,7 +58,7 @@ Each one with an example: [Commands](guide/commands.md).
 - [Coming from another setup?](guide/switching-to-signalman.md)
 - [Set up a project](guide/setup.md)
 - [Commands](guide/commands.md)
-- [Banners, sidebar and the steps of a ticket](guide/lifecycle.md)
+- [Status line, sidebar and the steps of a ticket](guide/lifecycle.md)
 - [Your first ticket, start to finish](guide/first-ticket.md)
 - [The project profile](guide/profile.md)
 - [Child sessions](guide/children.md)
@@ -80,7 +80,7 @@ Design notes for people working on Signalman: [docs/handover.md](docs/handover.m
 plugins/signalman/
   skills/      parent, child, planner, setup, status, cleanup
   references/  rules, authority, report contract, app limits
-  templates/   banner, brief, progress, final report, profile
+  templates/   status line, brief, progress, final report, profile
   adapters/    contract, clickup, none
 guide/         the user guide (not shipped)
 docs/          design notes (not shipped)

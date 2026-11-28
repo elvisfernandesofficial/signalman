@@ -15,10 +15,10 @@ A status report changes nothing: no messages to children, no titles, no tickets,
 
 **One message of reads:** `STATE/profile.md`, `STATE/active-task.json`, `STATE/session-registry.json`, `STATE/completed-tasks.json`; `git fetch` then `git log -1 --format="%h %s" <branch>` for the active branch; `gh pr list --head <branch> --json number,url,state,headRefOid,statusCheckRollup` when the profile says the project uses pull requests; `mcp__ccd_session_mgmt__get_session` for the active child (load it with ToolSearch first if it is listed only by name); once per conversation, the two version reads in `PLUGIN/references/updates.md`.
 
-Then, starting with the banner and STATE lines as `PLUGIN/templates/status-banner.md` says:
+Then, starting with the STATE lines as `PLUGIN/templates/status-line.md` says (no banner, no `show_widget`):
 
 - **Active task:** ticket id and name (as a link when the adapter gives one), state, branch and its last commit, the pull request with each check by name, and the child as `[<title>](#local_<id>)` with whether it still exists.
-- **What waits for the owner**, written out in full, or "Nothing needed from you." When the state is NOT LIVE / BLOCKED, end with the one next step, as `PLUGIN/templates/status-banner.md` says.
+- **What waits for the owner**, written out in full, or "Nothing needed from you." When the state is NOT LIVE / BLOCKED, end with the one next step, as `PLUGIN/templates/status-line.md` says.
 - **Other children** in the registry whose state is not DONE, one line each.
 - **Finished:** the last three entries of `completed-tasks.json`, one line each.
 - **A newer Signalman**, once per conversation, in the words of `PLUGIN/references/updates.md`, when one is out.

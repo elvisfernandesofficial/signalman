@@ -40,7 +40,7 @@ With ClickUp, use a ticket that is already in your list, with its ClickUp id.
 
 The parent starts a [planning session](glossary.md#planning-session) for the ticket: a new session in the sidebar with a 💬. Open it and talk there. It reads the ticket, looks at your code, and suggests how to do it. Nothing changes. Agree what is in, what is out, and how you'll know it's done.
 
-![You typing DISCUSS TASK and the parent answering with a purple DISCUSSING banner and a link to the planning session](images/discuss-task.svg)
+![You typing DISCUSS TASK and the parent answering with a 💬 DISCUSSING status line and a link to the planning session](images/discuss-task.svg)
 
 *Illustration: the parent starts a planning session, here for a different ticket.*
 
@@ -50,9 +50,9 @@ When you're done, type `CLOSE DISCUSSION` there. The planning session writes a s
 
 > **You:** BEGIN TASK T-001
 
-You see an amber **IN PROGRESS** banner and a link to the [child](glossary.md#child). A new session appears in the sidebar: `🟠 IN PROGRESS · T-001_Show the version in the footer`.
+You see 🟠 **IN PROGRESS** and a link to the [child](glossary.md#child). A new session appears in the sidebar: `🟠 IN PROGRESS · T-001_Show the version in the footer`.
 
-![You typing BEGIN TASK and the parent answering with an amber IN PROGRESS banner and a link to the child](images/begin-task.svg)
+![You typing BEGIN TASK and the parent answering with an 🟠 IN PROGRESS status line and a link to the child](images/begin-task.svg)
 
 *Illustration: starting a ticket.*
 
@@ -60,13 +60,13 @@ The child works in its own copy of the project. You can open it and watch, or le
 
 ## 5. The child reports
 
-When it's done, the child saves its work, opens a [pull request](glossary.md#pull-request), and ends with a blue **PR READY** banner and the output of the checks it ran.
+When it's done, the child saves its work, opens a [pull request](glossary.md#pull-request), and ends with 🔵 **PR READY** and the output of the checks it ran.
 
 ![A child's PR READY message with the checks it ran pasted below](images/child-report.svg)
 
 *Illustration: a child's report.*
 
-The parent then checks that work itself, and tells you under a blue **AWAITING YOUR REVIEW** banner what changed, what was proven, and what isn't proven yet. The child's dot turns 🔵.
+The parent then checks that work itself, and tells you under 🔵 **AWAITING YOUR REVIEW** what changed, what was proven, and what isn't proven yet. The child's dot turns 🔵.
 
 If the child had a question, the parent answers it when your project's rules settle it, and brings it to you when only you can decide.
 
@@ -82,9 +82,9 @@ The child works again, and you're back at step 5. Or approve:
 
 ## 7. Merge and close
 
-The parent [merges](glossary.md#merge) the work into `dev`, marks the ticket done, saves the child's report, and the banner turns green: **LIVE ON DEV**. The child's dot turns 🟢. If your project has only one branch, the banner says **MERGED** instead: the work is already what your users get, and you can skip step 8.
+The parent [merges](glossary.md#merge) the work into `dev`, marks the ticket done, saves the child's report, and the state turns green: 🟢 **LIVE ON DEV**. The child's dot turns 🟢. If your project has only one branch, it says 🟢 **MERGED** instead: the work is already what your users get, and you can skip step 8.
 
-![The parent's review, you approving, and a green LIVE ON DEV banner](images/review-merge.svg)
+![The parent's review, you approving, and a 🟢 LIVE ON DEV status line](images/review-merge.svg)
 
 *Illustration: review, approval and merge.*
 
@@ -102,7 +102,7 @@ You can archive the finished child session whenever you like: its report is alre
 
 ## If something goes wrong
 
-A red **NOT LIVE / BLOCKED** banner means a check failed or the work is stuck. The parent writes out the question with your options. See [Troubleshooting](troubleshooting.md).
+🔴 **NOT LIVE / BLOCKED** means a check failed or the work is stuck. The parent writes out the question with your options. See [Troubleshooting](troubleshooting.md).
 
 ## For the curious
 

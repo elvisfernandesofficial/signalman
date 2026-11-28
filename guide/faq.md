@@ -50,7 +50,7 @@ Never in chat. ClickUp is reached through the app's connector, which holds its o
 Not without asking you first, and never outside your project folder without asking.
 
 **What does "LIVE ON STABLE" mean?**
-The work reached your users, the live version was confirmed, and one real check passed. Only the parent says it. If your project has only one branch you never see it: a green **MERGED** banner means the work is in.
+The work reached your users, the live version was confirmed, and one real check passed. Only the parent says it. If your project has only one branch you never see it: 🟢 **MERGED** means the work is in.
 
 **A child said "tests pass". Is that enough?**
 No. A check counts only with its real output pasted. The parent sends back a report without it. See [Child sessions](children.md#how-its-work-is-checked).

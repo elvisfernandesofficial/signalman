@@ -27,18 +27,15 @@
 <path d="M974 513.3V501.29999999999995M969 506.29999999999995L974 501.29999999999995L979 506.29999999999995" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
 <rect x="881" y="72" width="111" height="43" rx="14" fill="#efede5"/>
 <text x="897" y="98" font-size="14" fill="#1f1e1b"><tspan>TASK STATUS</tspan></text>
-<rect x="338.5" y="137.5" width="653" height="99" rx="8" fill="#f3ebfd" stroke="#c2a3ee" stroke-width="1"/>
-<g transform="translate(354,151) scale(1.1)" fill="none" stroke="#5a2a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14l-3-3h-7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1z"/><path d="M14 15v2a1 1 0 0 1-1 1H6l-3 3V11a1 1 0 0 1 1-1h2"/></g>
-<text x="394" y="170" font-size="16" font-weight="600" letter-spacing="0.6" fill="#5a2a9e">DISCUSSION</text>
-<text x="507" y="170" font-size="14" fill="#5a2a9e">no active task</text>
-<text x="394" y="189" font-size="13" fill="#5a2a9e"><tspan>No child is working.</tspan></text>
-<line x1="394" y1="200" x2="976" y2="200" stroke="#5a2a9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="220" font-size="13" fill="#5a2a9e"><tspan font-weight="600">Latest:</tspan><tspan> Last finished: 86abc125 · Add a dark mode switch.</tspan></text>
-<text x="338" y="268.1" font-size="14" fill="#1f1e1b"><tspan font-weight="600">A newer Signalman is out</tspan><tspan> (you have 0.4.1, the latest is 0.5.0). To update, run these in a</tspan></text>
-<text x="338" y="289.1" font-size="14" fill="#1f1e1b"><tspan>terminal, one at a time:</tspan></text>
-<rect x="338" y="303.0" width="654" height="60" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
-<text x="352" y="328.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">claude plugin marketplace update signalman</text>
-<text x="352" y="348.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">claude plugin update signalman@signalman</text>
-<text x="338" y="394.4" font-size="14" fill="#1f1e1b"><tspan>Then open a new session, or type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">/reload-plugins</tspan><tspan>. Best between tickets: no child is</tspan></text>
-<text x="338" y="415.4" font-size="14" fill="#1f1e1b"><tspan>working now, so now is a good time.</tspan></text>
+<rect x="338" y="137" width="654" height="80.3" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="162.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  DISCUSSION · no active task</text>
+<text x="352" y="182.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Last finished: 86abc125 · Add a dark mode switch.</text>
+<text x="352" y="202.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">No child is working.</text>
+<text x="338" y="249.4" font-size="14" fill="#1f1e1b"><tspan font-weight="600">A newer Signalman is out</tspan><tspan> (you have 0.4.1, the latest is 0.5.0). To update, run these in a</tspan></text>
+<text x="338" y="270.4" font-size="14" fill="#1f1e1b"><tspan>terminal, one at a time:</tspan></text>
+<rect x="338" y="284.3" width="654" height="60" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="309.4" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">claude plugin marketplace update signalman</text>
+<text x="352" y="329.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">claude plugin update signalman@signalman</text>
+<text x="338" y="375.7" font-size="14" fill="#1f1e1b"><tspan>Then open a new session, or type </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">/reload-plugins</tspan><tspan>. Best between tickets: no child is</tspan></text>
+<text x="338" y="396.7" font-size="14" fill="#1f1e1b"><tspan>working now, so now is a good time.</tspan></text>
 </svg>

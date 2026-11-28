@@ -26,24 +26,18 @@
 <text x="706" y="598.55" font-size="12" fill="#6f6d66">Worktree: on</text>
 <circle cx="974" cy="593.55" r="13" fill="#d97757"/>
 <path d="M974 599.55V587.55M969 592.55L974 587.55L979 592.55" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
-<rect x="338.5" y="72.5" width="653" height="99" rx="8" fill="#e9edfc" stroke="#8ea2ec" stroke-width="1"/>
-<g transform="translate(354,86) scale(1.1)" fill="none" stroke="#2a3f9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="M14 9l-3-3 3-3"/></g>
-<text x="394" y="105" font-size="16" font-weight="600" letter-spacing="0.6" fill="#2a3f9e">PR READY</text>
-<text x="487" y="105" font-size="14" fill="#2a3f9e">86abc123 · Fix login on Safari</text>
-<text x="394" y="124" font-size="13" fill="#2a3f9e"><tspan>Pull request #42 is open into dev.</tspan></text>
-<line x1="394" y1="135" x2="976" y2="135" stroke="#2a3f9e" stroke-opacity="0.45" stroke-width="0.7"/>
-<text x="394" y="155" font-size="13" fill="#2a3f9e"><tspan font-weight="600">Latest:</tspan><tspan> All checks passed on commit a1b2c3d.</tspan></text>
-<rect x="338" y="188" width="654" height="60" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
-<text x="352" y="213.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  86abc123 · Fix login on Safari</text>
-<text x="352" y="233.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: Pull request #42 is open; all checks passed.</text>
-<text x="338" y="279.4" font-size="14" fill="#1f1e1b"><tspan>Pull request: </tspan><tspan fill="#2563c9" text-decoration="underline">github.com/acme/my-app/pull/42</tspan><tspan>. Changed: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan> (+3 −1).</tspan></text>
-<text x="338" y="308.4" font-size="14" fill="#1f1e1b"><tspan>Checks, run on commit </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">a1b2c3d</tspan><tspan>:</tspan></text>
-<rect x="338" y="322.3" width="654" height="121" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
-<text x="352" y="347.4" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm test</text>
-<text x="352" y="367.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Tests: 214 passed, 214 total</text>
-<text x="352" y="387.8" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
-<text x="352" y="407.9" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm run lint</text>
-<text x="352" y="428.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">✔ 0 problems</text>
-<text x="338" y="473.1" font-size="13" fill="#6f6d66"><tspan>My notes and report: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="12" fill="#a23a2a">.claude\signalman\tasks\86abc123\</tspan><tspan> in this worktree.</tspan></text>
-<text x="338" y="501.7" font-size="14" fill="#1f1e1b"><tspan>Nothing needed. Waiting for the parent's review.</tspan></text>
+<rect x="338" y="72" width="654" height="80.3" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="97.1" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">STATE  🔵 PR READY · 86abc123 · Fix login on Safari</text>
+<text x="352" y="117.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Latest: All checks passed on commit a1b2c3d.</text>
+<text x="352" y="137.3" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Pull request #42 is open into dev.</text>
+<text x="338" y="184.2" font-size="14" fill="#1f1e1b"><tspan>Pull request: </tspan><tspan fill="#2563c9" text-decoration="underline">github.com/acme/my-app/pull/42</tspan><tspan>. Changed: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">auth/session.ts</tspan><tspan> (+3 −1).</tspan></text>
+<text x="338" y="213.2" font-size="14" fill="#1f1e1b"><tspan>Checks, run on commit </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#a23a2a">a1b2c3d</tspan><tspan>:</tspan></text>
+<rect x="338" y="227.1" width="654" height="121" rx="8" fill="#f4f2ec" stroke="#e3e0d6"/>
+<text x="352" y="252.2" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm test</text>
+<text x="352" y="272.4" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">Tests: 214 passed, 214 total</text>
+<text x="352" y="292.6" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve"></text>
+<text x="352" y="312.7" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#6f6d66" xml:space="preserve">&gt; npm run lint</text>
+<text x="352" y="332.9" font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="13" fill="#1f1e1b" xml:space="preserve">✔ 0 problems</text>
+<text x="338" y="377.9" font-size="13" fill="#6f6d66"><tspan>My notes and report: </tspan><tspan font-family="Consolas, 'SF Mono', Menlo, 'Courier New', monospace" font-size="12" fill="#a23a2a">.claude\signalman\tasks\86abc123\</tspan><tspan> in this worktree.</tspan></text>
+<text x="338" y="406.5" font-size="14" fill="#1f1e1b"><tspan>Nothing needed. Waiting for the parent's review.</tspan></text>
 </svg>

@@ -68,7 +68,7 @@ Signalman looks at your project, tells you what it found, and asks a question or
 
 *Illustration: setup's question about the ticket system.*
 
-If something goes wrong later, Signalman shows a red banner, and its last line always says what to do next.
+If something goes wrong later, Signalman shows 🔴 BLOCKED, and its last line always says what to do next.
 
 ## 5. Write your first ticket
 
@@ -92,9 +92,9 @@ Type:
 BEGIN TASK T-001
 ```
 
-The parent starts a [child](glossary.md#child) session that does the work, and shows you an amber **IN PROGRESS** [banner](glossary.md#banner) with a link to it. You can watch the child, or do something else.
+The parent starts a [child](glossary.md#child) session that does the work, and shows you 🟠 **IN PROGRESS** in its [status line](glossary.md#status-line), with a link to it. You can watch the child, or do something else.
 
-![You typing BEGIN TASK and the parent answering with an amber IN PROGRESS banner and a link to the child](images/begin-task.svg)
+![You typing BEGIN TASK and the parent answering with an 🟠 IN PROGRESS status line and a link to the child](images/begin-task.svg)
 
 *Illustration: starting a ticket. Here the ticket comes from ClickUp, so its id looks different.*
 
@@ -114,9 +114,9 @@ If you are happy, type:
 APPROVE TASK merge and close the ticket
 ```
 
-The parent puts the work into your project, closes the ticket, and the banner turns green: **LIVE ON DEV**. If you want something changed instead, type `REQUEST CHANGES` and say what, in your own words.
+The parent puts the work into your project, closes the ticket, and the state turns green: 🟢 **LIVE ON DEV**. If you want something changed instead, type `REQUEST CHANGES` and say what, in your own words.
 
-![The parent's review, you approving, and a green LIVE ON DEV banner](images/review-merge.svg)
+![The parent's review, you approving, and a 🟢 LIVE ON DEV status line](images/review-merge.svg)
 
 *Illustration: approving and merging a ticket.*
 
