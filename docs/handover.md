@@ -1,8 +1,6 @@
 # Handover: a shareable parent/child session workflow for Claude Code
 
-Written 2026-11-01 from the fernandes.studio project. Hand this file to the first session of the new project. It says what we want to build, what already exists and works (in fernandes.studio), the design decisions made so far, and how to start.
-
-Where this file lives: `C:\work\fernandes.studio\.claude\orchestration\handover-orchestration-project.md` (git-excluded). Copy it into the new project folder.
+Written 2026-11-01 from an earlier project of the owner's ("the first project" below). Hand this file to the first session of the new project. It says what we want to build, what already exists and works (in the first project), the design decisions made so far, and how to start.
 
 ---
 
@@ -12,7 +10,7 @@ One **parent** session (the project manager) turns tickets into work. It starts 
 
 ## 2. Decisions already made (by the owner, 2026-11-01)
 
-- Free for everyone. Licence: MIT recommended (Apache 2.0 is the alternative; decide at launch).
+- Free for everyone. Licence: MIT (chosen 2026-12-24).
 - **Private GitHub repository first, public on launch.**
 - **Desktop app first** (Claude desktop app, Code tab). Terminal support later.
 - Packaging: a **Skill** is the core, shipped as an installable **plugin** from the GitHub repo. An optional **Mod** (sidebar and hooks) comes later. Not an MCP (it cannot add the app's session tools) and not an Agent (children are separate sessions, not short helpers). Check the current plugin install steps before settling the layout.
@@ -21,7 +19,7 @@ One **parent** session (the project manager) turns tickets into work. It starts 
 - Do not put "Claude" first in the project name (trademark). "for Claude Code" as a description is fine.
 - **Name: Signalman** (chosen by the owner 2026-11-01). Meaning: signals show the state (banners, sidebar colours), a signalman's stop and go is the owner's approval gates, and a signalman passes messages along the line (parent and children). Checked on GitHub and by web search: no Claude Code project uses the name (the GitHub repositories called Signalman are a Rails tool, a Morse code app and small libraries). Second choice: Branchlight. Rejected as taken: Baton (10+ Claude Code projects), Cairn, Tally, Tandem, Relay, Handoff, Standup, Beacon, Bosun, Signalbot (a popular Signal messenger bot framework), Rootsignal (an AI agent reliability platform). Still to check before launch: the exact name in the app's `/plugin` list, a domain, and a trademark search. A longer repository name such as `signalman-for-claude-code` is an option to help people find it.
 
-## 3. What we built (in fernandes.studio) and how it works
+## 3. What we built (in the first project) and how it works
 
 ### 3.1 Roles
 
@@ -187,7 +185,7 @@ A hook in the app blocks a message to a session that has been idle for over a da
 
 ## 4. Generic core versus project profile
 
-Everything specific to fernandes.studio must stay out of the shared skill and move into a per-project "profile" made by a setup step and into the project's own CLAUDE.md.
+Everything specific to the first project must stay out of the shared skill and move into a per-project "profile" made by a setup step and into the project's own CLAUDE.md.
 
 | Stays in the shared core | Goes in the project profile |
 |---|---|
@@ -219,7 +217,7 @@ Planned adapters: ClickUp, GitHub Issues, Jira, Monday.com, and "none" (everythi
 ```
 signalman/
   README.md              what it is, what is different, screenshots of banners and sidebar
-  LICENSE                MIT (recommended)
+  LICENSE                MIT
   skills/
     parent-session/SKILL.md     the parent role, commands, lifecycle, rules
     child-session/SKILL.md      the child role, report format
@@ -265,7 +263,7 @@ What looks new in ours: the owner's approval gates, parent verification against 
 
 ## 9. Build order
 
-1. First version: the skills, templates, the ClickUp adapter and the "none" adapter, taken from what is above with every fernandes.studio specific moved into a profile example.
+1. First version: the skills, templates, the ClickUp adapter and the "none" adapter, taken from what is above with everything specific to the first project moved into a profile example.
 2. **Prove it on a different project** (a second, unrelated repo) before calling it general. That test finds what is still hard-wired.
 3. Add GitHub Issues, Jira and Monday adapters.
 4. Optional Mod: sidebar state set automatically, and hooks that enforce the hard rules.
@@ -294,7 +292,6 @@ First message to paste into the new session:
 ## 11. Open points
 
 - The name is decided (Signalman); the launch-time checks in section 2 remain.
-- Licence at launch: MIT or Apache 2.0.
 - How the plugin should be packaged and installed (verify the current steps).
 - Whether to add the optional Mod before or after launch.
 - Whether the banner style (colours, icons) should be configurable.

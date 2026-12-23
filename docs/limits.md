@@ -1,6 +1,6 @@
 # Limits to state honestly
 
-These go into the README at launch.
+The README shows the main ones, and `guide/limits.md` has them all for users.
 
 - **Desktop app only** in version 1. Starting child sessions and sidebar titles use the app's own tools. The status line is plain text and would work anywhere.
 - **Sidebar titles depend on the model** remembering to change them. A later Mod could set them automatically.

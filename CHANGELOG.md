@@ -6,6 +6,14 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- Signalman is free to use under the MIT licence: a `LICENSE` file in the repository and in the plugin, and `license` in `plugin.json`. The README now lists the main limits.
+
+### Changed
+
+- The README and the [install page](guide/install.md) no longer ask for access to a private repository. Names of the owner's other projects are gone from the app limits and design notes.
+
 ## [0.7.1] - 2026-11-28
 
 ### Changed

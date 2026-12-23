@@ -7,7 +7,6 @@
 - **A project that is a git [repository](glossary.md#repository)** with at least one [commit](glossary.md#commit).
 - **The GitHub CLI (`gh`), signed in**, if your project uses [pull requests](glossary.md#pull-request) on GitHub.
 - **For ClickUp:** the ClickUp [connector](glossary.md#connector), connected in the app. Signalman never asks for your ClickUp password or token. Without a ticket system you need nothing extra.
-- **While Signalman's repository is private:** access to it from your computer. Ask Claude to *"sign the GitHub CLI in and set it up for git"*, or run `gh auth login` and then `gh auth setup-git` yourself.
 
 ## Install
 
@@ -77,6 +76,5 @@ Your projects keep their Signalman notes (the `.claude/signalman/` folder). Dele
 - **Why the desktop app.** Signalman uses the app's own tools to start sessions and set sidebar titles (see [Limits](limits.md)).
 - **Checking from a terminal.** `claude plugin details signalman` should list the six skills `parent`, `child`, `planner`, `setup`, `status` and `cleanup`.
 - **Why "Filename too long".** Git on Windows has an old limit on path length, and your Claude config folder can be deep. `core.longpaths` lifts it.
-- **Private repository access.** Either `gh auth login` followed by `gh auth setup-git`, or an SSH key that GitHub knows.
 - **Updating.** The first update command fetches the list of released versions, the second updates your installed copy. Sessions already running keep the old version until you start a new one.
 - **Uninstalling.** The first command removes the plugin, the second forgets the marketplace. The `.claude/signalman/` folders are not part of your repository (see [Set up a project](setup.md#for-the-curious)), so you can delete them or keep them in case you install again.

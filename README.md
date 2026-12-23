@@ -6,7 +6,7 @@ Signalman lets Claude work through your project's tickets like a small team, ins
 
 *Illustration: a parent and three child sessions in the app's sidebar. 🟠 working, 🔵 waiting for you, 🟢 finished.*
 
-Status: early development, private.
+Status: early development. Free to use, under the [MIT licence](LICENSE).
 
 ## Start here
 
@@ -18,7 +18,6 @@ Status: early development, private.
 - A project that is a git repository with at least one commit.
 - Setup and the parent run in a session on the project's **main folder**, with the app's worktree option **off**. Signalman checks this and tells you what to do if it's wrong.
 - For ClickUp: the ClickUp connector, connected in the app.
-- While this repository is private: access to it from your computer (`gh auth login`, then `gh auth setup-git`, or an SSH key).
 
 ## Install
 
@@ -33,6 +32,16 @@ claude plugin install signalman@signalman --scope user
 ```
 
 Then open a new session in the app. More, including updates: [Install, update and uninstall](guide/install.md).
+
+## Limits
+
+- **Desktop app only.** It doesn't work in a plain terminal or an IDE yet.
+- **Two ticket systems:** ClickUp, or none (text files). GitHub Issues, Jira and Monday.com are planned.
+- **Its rules are instructions, not locks.** "Children never mark a ticket done" is something the sessions follow, not something the app enforces.
+- **You type every start.** A new child only starts from a message you typed yourself (`BEGIN TASK`).
+- **Sidebar titles depend on the parent** remembering to change them. `TASK STATUS` always gives the true state.
+
+All of them, with the reasons: [Limits](guide/limits.md).
 
 ## The commands
 
