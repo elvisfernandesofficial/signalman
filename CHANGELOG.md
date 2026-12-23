@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- An icon for the plugin: a signal with the amber, blue and green state colours (`.claude-plugin/icon.png`).
+
 ## [1.0.0] - 2026-12-24
 
 The first public version.
