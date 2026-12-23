@@ -43,6 +43,16 @@ Then open a new session in the app. More, including updates: [Install, update an
 
 All of them, with the reasons: [Limits](guide/limits.md).
 
+## Privacy
+
+Signalman has no server: its author receives nothing from you or your projects, and there is no tracking.
+
+- **On your computer:** ticket details, notes and reports are saved in your project's `.claude/signalman/` folder. They can include names or emails if your tickets do.
+- **ClickUp**, only if you choose it: Signalman reads your tickets and updates them through your own ClickUp connector.
+- **GitHub**, if your project uses it: Signalman pushes branches, and opens, reads and merges pull requests, with your own git and GitHub sign-in. It also checks GitHub for a newer version of Signalman.
+
+Everything in full: [Privacy policy](PRIVACY.md).
+
 ## The commands
 
 | Type | What happens |
