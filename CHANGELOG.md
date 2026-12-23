@@ -9,6 +9,7 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 ### Changed
 
 - The [privacy policy](PRIVACY.md) no longer has a section about age.
+- The README says what Signalman runs on your computer.
 
 ## [1.0.2] - 2026-12-24
 
