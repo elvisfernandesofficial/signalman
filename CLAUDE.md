@@ -20,7 +20,7 @@ Keep this file at the repository root, not inside `plugins/signalman/`: a `CLAUD
 - Ticket-system logic goes only in `adapters/`. The core uses the five actions in `adapters/contract.md`.
 - Skill descriptions are YAML block scalars (`description: >-`). Keep the command words (BEGIN TASK and the rest) in the parent skill's description so it triggers on them.
 - Reference other plugin files from a skill as `${CLAUDE_PLUGIN_ROOT}/…`. It is substituted in skill text, but not set for Bash commands.
-- `version` lives in `plugin.json` only, never in the marketplace entry. Installed copies stay on their version until it changes, so bump it for every change testers should receive (`0.1.x` while private). A local-path install ignores it. Bump it only in a release (see "Releasing"); a ticket branch never changes it.
+- `version` lives in `plugin.json` only, never in the marketplace entry. Installed copies stay on their version until it changes, so bump it for every change testers should receive. A local-path install ignores it. Bump it only in a release (see "Releasing"); a ticket branch never changes it.
 - Every ticket adds a line under `## [Unreleased]` in `CHANGELOG.md`, in the same pull request.
 - A limit of the app goes into `references/app-limits.md`, marked *reported* or *seen* with the date.
 - Every text file is LF, in the repository and in every checkout: `.gitattributes` pins it, so Windows git stops warning that LF will be replaced by CRLF and diffs never show whole files changed by line endings alone.
@@ -53,13 +53,11 @@ A marketplace added from a local path loads the plugin in place: edits apply at 
 
 ## Releasing
 
-Ticket branches merge into `dev`. A release is a pull request from `dev` into `main`, and `main` is what users install. Versions follow semantic versioning, below `1.0.0` while the repository is private, `1.0.0` at public launch (D-21). Only a release changes `version`; children never do.
+Ticket branches merge into `dev`. A release is a pull request from `dev` into `main`, and `main` is what users install. Versions follow semantic versioning, and `1.0.0` is the first public version (D-21). Only a release changes `version`; children never do.
 
 A release never breaks the files a project already has in `.claude/signalman/` (profile, state files, tickets, reports). If a release changes their shape, the skills still read the old shape, and the version's `CHANGELOG.md` section says so.
 
 Below, `X.Y.Z` is the new version. Work in a worktree of your own, never in `C:\work\signalman` (the plugin loads from there, D-20).
-
-The first release, 0.1.0, starts at step 6: `plugin.json` already says `0.1.0` and `CHANGELOG.md` already has its dated section.
 
 1. Cut the release branch from `dev`:
 

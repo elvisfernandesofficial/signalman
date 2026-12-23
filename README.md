@@ -6,7 +6,7 @@ Signalman lets Claude work through your project's tickets like a small team, ins
 
 *Illustration: a parent and three child sessions in the app's sidebar. 🟠 working, 🔵 waiting for you, 🟢 finished.*
 
-Status: early development. Free to use, under the [MIT licence](LICENSE).
+Free to use, under the [MIT licence](LICENSE).
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Limits of the Claude desktop app that shape the workflow
 
-Some of these come from other projects' measurements (marked *reported*) and have not been re-measured for Signalman yet. Re-check them before launch and move each to *seen* with the date.
+Some of these come from other projects' measurements (marked *reported*) and have not been re-measured for Signalman yet. When you re-measure one, move it to *seen* with the date.
 
 | Limit | What Signalman does | Source |
 |---|---|---|
