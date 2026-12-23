@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Changed
+
+- The [privacy policy](PRIVACY.md) no longer has a section about age.
+
 ## [1.0.2] - 2026-12-24
 
 ### Added

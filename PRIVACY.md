@@ -32,10 +32,6 @@ These companies handle data under their own privacy policies.
 
 Nothing. There is no Signalman service, account, analytics or tracking, so there is nothing for the author to keep, share or sell.
 
-## Children
-
-Signalman is a tool for building software and isn't intended for anyone under 18.
-
 ## Changes and questions
 
 Changes to this policy are published on this page, and its history is public on GitHub. Questions: [open an issue](https://github.com/elvisfernandesofficial/signalman/issues). Issues are public, so please leave personal details out.
