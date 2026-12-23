@@ -6,6 +6,12 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-24
+
+### Added
+
+- A [privacy policy](PRIVACY.md), linked from `plugin.json` and a new Privacy section in the README. It says what Signalman reads and stores, and what it sends to ClickUp and GitHub.
+
 ## [1.0.1] - 2026-12-24
 
 ### Added
@@ -121,7 +127,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v1.0.1...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v1.0.2...dev
+[1.0.2]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v1.0.2
 [1.0.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v1.0.1
 [1.0.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v1.0.0
 [0.7.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.1
