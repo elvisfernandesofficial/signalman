@@ -4,19 +4,19 @@ Numbered, newest at the bottom. Each says what was decided, by whom, and why. Se
 
 ## Before the repository (owner, 2026-11-01)
 
-- **D-01 · Free for everyone.** Licence MIT recommended, Apache 2.0 the alternative; decided at launch. No `LICENSE` file until then.
+- **D-01 · Free for everyone.** Licence: MIT, chosen by the owner on 2026-12-24 (Apache 2.0 was the alternative). `LICENSE` is at the repository root and, because only the plugin folder is copied to users, also in `plugins/signalman/`; `plugin.json` says `"license": "MIT"`.
 - **D-02 · Private GitHub repository first, public on launch.**
 - **D-03 · Desktop app first** (Claude desktop app, Code tab). Terminal support later.
 - **D-04 · A plugin of skills is the core.** An optional Mod (automatic sidebar state, hooks that enforce the hard rules) comes later. Not an MCP server (it cannot add the app's session tools) and not an agent (children are separate sessions).
 - **D-05 · Ticket systems through adapters,** never in the core.
 - **D-06 · State per project,** in the project's own folder, git-excluded. Nothing global.
-- **D-07 · Name: Signalman.** "Claude" never first in the name. Launch checks still open: the `/plugin` list, a domain, a trademark search.
+- **D-07 · Name: Signalman.** "Claude" never first in the name. No domain or trademark search: the owner decided on 2026-12-24 that a free add-on inside Claude doesn't need them.
 - **D-08 · Generic core, project profile.** Everything specific to one project goes in its profile.
 
 ## Scaffolding (2026-11-01)
 
 - **D-09 · The repository is its own marketplace, the plugin in a subfolder.** `.claude-plugin/marketplace.json` at the root points at `./plugins/signalman`. Only the plugin folder is copied to users, and the repository keeps its own `CLAUDE.md` and `docs/` (a `CLAUDE.md` at a plugin root is not loaded and fails strict validation). Install id: `signalman@signalman`. Proposed after reading baton and orchestrate and the current plugin docs; accepted by the owner.
-- **D-10 · State folder `.claude/signalman/`,** not `.claude/orchestration/` as in fernandes.studio, so it cannot clash with other tools. Excluded in `<git-common-dir>/info/exclude`, not the shared `.gitignore`.
+- **D-10 · State folder `.claude/signalman/`,** not `.claude/orchestration/` as in the project it came from, so it cannot clash with other tools. Excluded in `<git-common-dir>/info/exclude`, not the shared `.gitignore`.
 - **D-11 · Four skills:** `parent`, `child`, `setup`, `status`. Shorter than the handover's `parent-session` and `child-session`. `status` is separate so `TASK STATUS` can never change anything.
 - **D-12 · Approvals travel quoted.** The parent forwards the owner's approvals as `signalman · APPROVE TASK · Owner said: «…»`. From orchestrate's lesson: a worker rightly refused an approval that came from another session and not from the human.
 - **D-13 · A report contract with required sections** (`references/report-contract.md`), from orchestrate. The parent sends back any report with a missing section. This turns "real test evidence" into something the parent can check.
@@ -54,7 +54,7 @@ Numbered, newest at the bottom. Each says what was decided, by whom, and why. Se
 
 ## Status line (2026-11-28)
 
-- **D-27 · No banners: the state is a plain status line.** The owner asked on 2026-11-01 for no visual banners in any Signalman session, because each one cost tokens on every turn. That choice was kept only in one machine's notes, so other projects still drew them (seen 2026-11-28 in dianamitecreations, a PR READY box). Every skill and the brief now say never to call `show_widget` or `mcp__visualize__read_me`, and every final message starts with `STATE  <emoji> <STATE> · <ticket id> · <short name>` and `Latest:`, using the sidebar's emoji for colour (`templates/status-line.md`). DISCUSSION and READY have no emoji; a planning session still writes the lines only on its first and closing message. Replaces the banner parts of the handover; the sidebar titles are unchanged.
+- **D-27 · No banners: the state is a plain status line.** The owner asked on 2026-11-01 for no visual banners in any Signalman session, because each one cost tokens on every turn. That choice was kept only in one machine's notes, so other projects still drew them (seen 2026-11-28 in another project, a PR READY box). Every skill and the brief now say never to call `show_widget` or `mcp__visualize__read_me`, and every final message starts with `STATE  <emoji> <STATE> · <ticket id> · <short name>` and `Latest:`, using the sidebar's emoji for colour (`templates/status-line.md`). DISCUSSION and READY have no emoji; a planning session still writes the lines only on its first and closing message. Replaces the banner parts of the handover; the sidebar titles are unchanged.
 
 ## Borrowed, and from where
 

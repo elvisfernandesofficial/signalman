@@ -10,7 +10,7 @@ Signalman gets better over time. Each finished version is a [release](glossary.m
 
 - The **last** number goes up (`0.3.0` → `0.3.1`): fixes and small changes.
 - The **middle** number goes up (`0.3.1` → `0.4.0`): new features, or something works differently.
-- The **first** number becomes `1` at the public launch. Until then versions stay below `1.0.0`.
+- The **first** number goes up (`1.4.0` → `2.0.0`): a big change to how you use Signalman. `1.0.0` is the first public version.
 
 To see which version you have, in a [terminal](glossary.md#terminal):
 

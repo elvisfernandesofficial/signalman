@@ -1,10 +1,11 @@
 {
   "name": "signalman",
   "displayName": "Signalman",
-  "version": "0.7.1",
+  "version": "1.0.0",
   "description": "A parent/child session workflow for the Claude desktop app: one parent per project turns tickets into work, one child session per ticket does it, the owner approves at every gate, and the state shows as a plain status line and sidebar titles. Works with ClickUp or no ticket system; more adapters to come.",
   "author": {
     "name": "Elvis"
   },
+  "license": "MIT",
   "keywords": ["workflow", "tickets", "sessions", "approval", "desktop-app"]
 }
