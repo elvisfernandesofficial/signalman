@@ -6,6 +6,10 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ## [Unreleased]
 
+### Added
+
+- A [privacy policy](PRIVACY.md), linked from `plugin.json` and a new Privacy section in the README. It says what Signalman reads and stores, and what it sends to ClickUp and GitHub.
+
 ## [1.0.1] - 2026-12-24
 
 ### Added
