@@ -10,7 +10,7 @@ Numbered, newest at the bottom. Each says what was decided, by whom, and why. Se
 - **D-04 · A plugin of skills is the core.** An optional Mod (automatic sidebar state, hooks that enforce the hard rules) comes later. Not an MCP server (it cannot add the app's session tools) and not an agent (children are separate sessions).
 - **D-05 · Ticket systems through adapters,** never in the core.
 - **D-06 · State per project,** in the project's own folder, git-excluded. Nothing global.
-- **D-07 · Name: Signalman.** "Claude" never first in the name. Launch checks still open: the `/plugin` list, a domain, a trademark search.
+- **D-07 · Name: Signalman.** "Claude" never first in the name. No domain or trademark search: the owner decided on 2026-12-24 that a free add-on inside Claude doesn't need them.
 - **D-08 · Generic core, project profile.** Everything specific to one project goes in its profile.
 
 ## Scaffolding (2026-11-01)

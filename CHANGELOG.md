@@ -1,10 +1,14 @@
 # Changelog
 
-What changed in each version of the Signalman plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): below 1.0.0 while the plugin is private, 1.0.0 at public launch.
+What changed in each version of the Signalman plugin. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): 1.0.0 is the first public version.
 
 Every ticket adds a line under **Unreleased**. A release moves those lines into a dated version section.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-24
+
+The first public version.
 
 ### Added
 
@@ -12,7 +16,7 @@ Every ticket adds a line under **Unreleased**. A release moves those lines into 
 
 ### Changed
 
-- The README and the [install page](guide/install.md) no longer ask for access to a private repository. Names of the owner's other projects are gone from the app limits and design notes.
+- The README and the [install page](guide/install.md) no longer ask for access to a private repository, and the install page lists all six commands. Names of the owner's other projects are gone from the app limits and design notes.
 
 ## [0.7.1] - 2026-11-28
 
@@ -111,7 +115,8 @@ The first version: a parent session that runs a project's tickets, one child ses
 - The release process: this changelog, the "Releasing" steps in `CLAUDE.md`, and a "Versions and updates" section in the README (D-21).
 - Setup and the parent check that they run in the project's main folder, not a worktree. In a worktree they stop before asking or writing anything and tell you, step by step, how to start a session on the main folder.
 
-[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v0.7.1...dev
+[Unreleased]: https://github.com/elvisfernandesofficial/signalman/compare/signalman--v1.0.0...dev
+[1.0.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v1.0.0
 [0.7.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.1
 [0.7.0]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.7.0
 [0.6.1]: https://github.com/elvisfernandesofficial/signalman/releases/tag/signalman--v0.6.1

@@ -32,7 +32,7 @@ Installing does nothing to your projects by itself. Signalman only starts workin
 
 ### Check that it worked
 
-In a new session, type `/signalman:`. The app should offer four choices: `parent`, `child`, `setup` and `status`.
+In a new session, type `/signalman:`. The app should offer six choices: `parent`, `child`, `planner`, `setup`, `status` and `cleanup`.
 
 ### "Filename too long" on Windows
 
