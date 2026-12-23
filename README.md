@@ -43,6 +43,16 @@ Then open a new session in the app. More, including updates: [Install, update an
 
 All of them, with the reasons: [Limits](guide/limits.md).
 
+## What Signalman runs
+
+Signalman is only instructions (skills): no code of its own, no hooks and no MCP servers. It asks Claude to do these things on your computer, under your normal Claude permissions:
+
+- run `git`, and GitHub's `gh` if your project uses it;
+- run your project's own check commands, the ones in your [profile](guide/profile.md);
+- start and message other Claude sessions, one per ticket;
+- delete installed packages and build output of finished tickets, unless you [turn that off](guide/cleaning-up.md);
+- check GitHub for a newer version of Signalman.
+
 ## Privacy
 
 Signalman has no server: its author receives nothing from you or your projects, and there is no tracking.
